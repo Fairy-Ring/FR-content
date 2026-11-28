@@ -1,7 +1,7 @@
 // CANDIDATE: OSRS Wiki Dust devil before the 15 September 2016 loot rework.
 // https://oldschool.runescape.wiki/w/Dust_devil?oldid=2522716
-// Keep the 110/128 explicitly weighted common slots and 1/32768 chainbody.
-// UNKNOWN: 11/128 gem access inferred from the later table; six slots remain empty.
+// Keep the 91/128 explicitly weighted common slots and 1/32768 chainbody from oldid=2522716.
+// UNKNOWN: 19/128 herb share and 11/128 gem share taken from the later table (oldid=15386431); 7 slots remain empty.
 // https://oldschool.runescape.wiki/w/Dust_devil?oldid=15386431
 // No post-rework gear/rune buffs, Catacombs tertiary, or modern keys.
 [ai_queue3,slayer_dustdevil]

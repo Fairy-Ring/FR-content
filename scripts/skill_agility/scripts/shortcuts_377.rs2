@@ -6,7 +6,8 @@
 // UNKNOWN: original animation timing and failure rates/damage. The favourable
 // reconstruction is successful traversal without invented damage. Motion below
 // uses named engineering delays; it does not claim authentic original timing.
-// Refusals follow the existing shortcut message convention, not period dialogue.
+// UNKNOWN: refusal wording below (Agility level and quest gates) has no period
+// source and is an engineering placeholder.
 
 [aploc1,obstacle_pipe_9293]
 ~shortcut_377_pair(70, 0_45_153_6_7, 0_45_153_12_7, human_doublepipesqueeze, 0, 2);
@@ -52,7 +53,7 @@
 [aploc1,log_balance_9324] ~shortcut_377_sinclair_log;
 
 [proc,shortcut_377_sinclair_log]
-~shortcut_377_pair(48, 0_42_56_34_8, 0_42_56_34_12, human_walk_logbalance, 0, 3);
+~shortcut_377_pair(48, 0_42_56_34_8, 0_42_56_34_12, human_walk_logbalance, 0, 4);
 
 [oploc1,crevice_9325]
 ~shortcut_377_pair(42, 0_47_153_20_14, 0_47_153_27_14, human_into_sidestep, 0, 1);
@@ -73,13 +74,16 @@ if (coordx(loc_coord) = 2769) {
 [aploc1,log_balance_9330] ~shortcut_377_ardougne_log;
 
 [proc,shortcut_377_ardougne_log]
-~shortcut_377_pair(33, 0_40_52_38_8, 0_40_52_42_8, human_walk_logbalance, 40, 3);
+~shortcut_377_pair(33, 0_40_52_38_8, 0_40_52_42_8, human_walk_logbalance, 40, 4);
 
 // CANDIDATE 65 Agility, 0 XP and Priest in Peril completion:
 // https://oldschool.runescape.wiki/w/Ornate_railing?oldid=15167927.
 // m53_54: the southern railing's immediate eastern tile is blocked cliff;
 // the lower path resumes at (3426,3478), not (3425,3476).
-[aploc1,ornate_railing]
+[oploc1,ornate_railing] ~shortcut_377_ornate_railing;
+[aploc1,ornate_railing] ~shortcut_377_ornate_railing;
+
+[proc,shortcut_377_ornate_railing]
 if (%priestperil < ^priestperil_complete) {
     mes("You need to complete Priest in Peril to use this shortcut.");
     return;
@@ -95,7 +99,7 @@ if (%priestperil < ^priestperil_complete) {
 
 // CANDIDATE 46/66 Agility, 10 XP: Shortcuts oldid=2464237 and
 // https://oldschool.runescape.wiki/w/Jutting_wall_(Zanaris)?oldid=14519789.
-// Keep both advanced obstacles from m37_68; the second was removed in 2016.
+// CANDIDATE inference: both advanced walls in m37_68 use level 66.
 [oploc1,jutting_wall_12127]
 switch_coord (loc_coord) {
     case 0_37_68_32_51 : ~shortcut_377_pair(46, 0_37_68_32_50, 0_37_68_32_52, human_into_sidestep, 100, 1);

@@ -59,16 +59,10 @@
 //   Cooked giant crab meat oldid 15373794: five bites of 2 Hitpoints.
 //
 // Not given a heal, so none is applied:
-//   chompy_cooked (7228) is not cooked_chompy (2878). 2878 is category meat,
-//   10kg, examine "It might look delicious to an ogre", and already heals 10.
-//   7228 is the spit-roast sibling of chompy_burned, 1kg, examine "Roasted chompy
-//   bird." The Cooked chompy page is item 2878. UNKNOWN heal.
-//   banana_left has Eat and examine "Mmm this looks tasty." No wiki page states
-//   a heal. UNKNOWN heal.
-//   Braindeath 'rum' oldid 15184575 says it heals some hitpoints and gives no
-//   number. UNKNOWN heal. The same page's drains are used. The 2013-11-06 text
-//   (oldid 175220) listed Defence at 5% and did not list Ranged; the current
-//   page is Defence -10% and adds Ranged -5%. Current page used.
+//   Braindeath 'rum' oldid 175220 (2013-11-06 earliest OSRS Wiki revision):
+//   heals some hitpoints (no number given; UNKNOWN heal, 0 applied), drains
+//   Attack, Defence, Prayer, Magic, Agility and Herblore by 5%, and boosts
+//   Strength +3 and Mining +1.
 //
 // Refusals, item kept:
 //   Watermelon oldid 15364391 / slice page: an unsliced watermelon cannot be eaten.
@@ -80,10 +74,9 @@
 //   Dwarven rock cake oldid 15363072, ids 7509 and 7510: Eat depletes 1 hitpoint
 //   above 2, does nothing at or below 2, and does not destroy the cake. Guzzle
 //   is a later option; these objects have only Eat. No eat sentence on the page.
-//   display_tea is Cup of tea (unobtainable item) oldid 15190074. No drink effect
-//   is described, so it is not given the real cup of tea's heal. Nothing is printed.
-//
 // Excluded, no trigger:
+//   chompy_cooked (7228), display_tea (712), banana_left (3177): unobtainable
+//   or unsourced display/anim items; normal accounts cannot reach them.
 //   poh_* drinks: out of era.
 //   evil_bob_cooked_fish_*: intentionally not eaten. Fishlike thing oldid 15184369:
 //   "It looks vile and smells even worse. You're not eating that!"
@@ -123,7 +116,6 @@
 [opheld1,bowl_tuna+sweetcorn] @player_consume_item(consume_377_apply, 2, 3);
 
 [opheld1,cave_eel] @player_consume_item(consume_377_apply, 2, 3);
-[opheld1,chompy_cooked] @player_consume_item(consume_377_apply, 2, 3);
 [opheld1,cooked_chicken_undead] @player_consume_item(consume_377_apply, 2, 3);
 [opheld1,cooked_meat_undead] @player_consume_item(consume_377_apply, 2, 3);
 [opheld1,elid_choc_ice] @player_consume_item(consume_377_apply, 2, 3);
@@ -138,7 +130,6 @@
 [opheld1,tbw_spider_on_shaft_cooked] @player_consume_item(consume_377_apply, 2, 3);
 [opheld1,pest_field_ration] @player_consume_item(consume_377_apply, 2, 3);
 [opheld1,village_rare_tuber] @player_consume_item(consume_377_apply, 2, 3);
-[opheld1,banana_left] @player_consume_item(consume_377_apply, 2, 3);
 [opheld1,100_jubbly_meat_cooked] @player_consume_item(consume_377_apply, 2, 3);
 [opheld1,hundred_ilm_cooked_stuffed_snake] @player_consume_item(consume_377_apply, 2, 3);
 [opheld1,hundred_ilm_red_banana] @player_consume_item(consume_377_apply, 2, 3);
@@ -158,7 +149,6 @@
 [opheld1,super_kebab] @player_consume_item(consume_377_super_kebab, 2, 3);
 
 [opheld1,watermelon] @consume_377_watermelon;
-[opheld1,display_tea] @consume_377_display_tea;
 [opheld1,ratcatchers_poisonedcheese] @consume_377_poisoned_cheese;
 [opheld1,hundred_dwarf_asgarnian_ale] @consume_377_asgoldian_ale;
 [opheld1,hundred_dwarf_hot_rockcake] @consume_377_rockcake;
@@ -223,7 +213,6 @@ switch_obj($item) {
     case cave_eel :
         $roll = ~random_range(8, 12);
         ~consume_377_food($item, null, $roll, 0, "");
-    case chompy_cooked : ~consume_377_food($item, null, 0, 0, "");
     case cooked_chicken_undead : ~consume_377_food($item, null, 1, 0, "You eat the chicken. It tastes absolutely disgusting.");
     case cooked_meat_undead : ~consume_377_food($item, null, 1, 0, "You eat the meat. It tastes absolutely disgusting.");
     case elid_choc_ice : ~consume_377_food($item, null, 7, 0, "");
@@ -248,7 +237,6 @@ switch_obj($item) {
     case village_rare_tuber :
         ~consume_377_food($item, null, 12, 0, "You eat the tuber. Hmmm, peculiar taste! It heals some run energy. It heals some health anyway.");
         healenergy(5000);
-    case banana_left : ~consume_377_food($item, null, 0, 0, "");
     case 100_jubbly_meat_cooked : ~consume_377_food($item, null, 15, 0, "");
     case hundred_ilm_cooked_stuffed_snake : ~consume_377_food($item, null, 20, 0, "You eat the stuffed snake-it's quite a meal! It tastes like chicken.");
     case hundred_ilm_red_banana : ~consume_377_food($item, null, 5, 0, "You eat the red banana. It's tastier than your average banana.");
@@ -279,13 +267,12 @@ stat_drain(defence, 3, 6);
 stat_drain(attack, 3, 0);
 
 [label,consume_377_fever_rum]
-// CANDIDATE: Braindeath 'rum' oldid 15184575. Crunching sound, so eat not liquid.
+// CANDIDATE: Braindeath 'rum' oldid 175220 (2013-11-06). Crunching sound, so eat not liquid.
 // Heal amount is UNKNOWN and is not applied.
 ~consume_377_drink(fever_rum, 0, "With a sense of impending doom you drink the 'rum'. You try very hard not to die.", eat, 0);
-stat_drain(defence, 0, 10);
+stat_drain(defence, 0, 5);
 stat_drain(attack, 0, 5);
 stat_drain(prayer, 0, 5);
-stat_drain(ranged, 0, 5);
 stat_drain(magic, 0, 5);
 stat_drain(agility, 0, 5);
 stat_drain(herblore, 0, 5);
@@ -312,10 +299,6 @@ if ($roll < 20) {
 
 [label,consume_377_watermelon]
 // Cannot be eaten whole. No eat-click sentence is on the wiki page.
-return;
-
-[label,consume_377_display_tea]
-// Unobtainable display cup. No sourced drink effect.
 return;
 
 [label,consume_377_poisoned_cheese]

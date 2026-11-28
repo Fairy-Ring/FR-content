@@ -1,6 +1,6 @@
-// Packed opheld1 checks for the revision-377 foods in consume_377.rs2, and
-// Diango's holiday reclaim. Run after the orchestrator packs:
-//   node --import tsx tests/slice3-unknowns/test_n507_n191_consume_holiday.mjs
+// Packed opheld1 checks for the revision-377 foods in consume_377.rs2.
+// Run after the orchestrator packs:
+//   node --import tsx tests/slice3-unknowns/test_n507_consume.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -61,15 +61,10 @@ assert.match(diangoSource, /\[opheld1,horsey_brown\]/);
 const load = async rel => (await import(pathToFileURL(path.join(engine, 'src', rel)).href)).default;
 const World = await load('engine/World.ts');
 const Player = await load('engine/entity/Player.ts');
-const { NetworkPlayer } = await import(pathToFileURL(path.join(engine, 'src/engine/entity/NetworkPlayer.ts')).href);
-const Npc = await load('engine/entity/Npc.ts');
-const { EntityLifeCycle } = await import(pathToFileURL(path.join(engine, 'src/engine/entity/EntityLifeCycle.ts')).href);
 const ScriptProvider = await load('engine/script/ScriptProvider.ts');
 const ScriptRunner = await load('engine/script/ScriptRunner.ts');
 const ScriptState = await load('engine/script/ScriptState.ts');
 const ServerTriggerType = await load('engine/script/ServerTriggerType.ts');
-const PauseHandler = await load('network/game/client/handler/ResumePauseButtonHandler.ts');
-const ResumePauseButton = await load('network/game/client/model/ResumePauseButton.ts');
 const { PlayerStatMap } = await import(pathToFileURL(path.join(engine, 'src/engine/entity/PlayerStat.ts')).href);
 const types = {};
 for (const name of ['VarPlayerType', 'VarBitType', 'VarNpcType', 'VarSharedType', 'NpcType', 'LocType', 'SeqType', 'SpotanimType', 'InvType', 'ObjType', 'FontType', 'Component', 'DbRowType', 'DbTableType', 'EnumType', 'ParamType', 'CategoryType', 'StructType', 'MesanimType']) {
@@ -104,16 +99,9 @@ const id = (kind, name) => {
     return value;
 };
 const invId = id('InvType', 'inv');
-const bankId = id('InvType', 'bank');
-const wornId = id('InvType', 'worn');
 const eatDelayVarp = id('VarPlayerType', 'eat_delay');
 const actionDelayVarp = id('VarPlayerType', 'action_delay');
-const yoyoUnlock = id('VarPlayerType', 'xmas_yoyo_unlocked');
-const easter2005 = id('VarPlayerType', 'easter_2005');
 const humanEat = id('SeqType', 'human_eat');
-const multi2 = id('Component', 'multi2');
-const multi3 = id('Component', 'multi3');
-const diangoId = id('NpcType', 'aprilfoolshorsesalesman');
 const soundIds = new Map([...fs.readFileSync(path.join(content, 'pack/synth.pack'), 'utf8').matchAll(/^(\d+)=(.+)$/gm)].map(match => [match[2].trim(), Number(match[1])]));
 const eatSound = soundIds.get('eat');
 const liquidSound = soundIds.get('liquid');
@@ -143,16 +131,15 @@ const melon = obj('watermelon');
 const melonSlice = obj('watermelon_slice');
 const cheese = obj('ratcatchers_poisonedcheese');
 const crab = [5, 4, 3, 2, 1].map(stage => obj(`hundred_pirate_giant_crab_meat_${stage}`));
-const yoyo = obj('xmas_yoyo');
-const yoyoWorn = obj('xmas_yoyoworn');
-const chicken = obj('rubber_chicken');
+const asgoldianAle = obj('hundred_dwarf_asgarnian_ale');
+const hotRockCake = obj('hundred_dwarf_hot_rockcake');
+const coolRockCake = obj('hundred_dwarf_cool_rockcake');
+const superKebab = obj('super_kebab');
 
 World.currentTick = 100;
 World.gameMap.init();
 let serial = 0;
 let clock = 100;
-let npcSerial = 0;
-const pauseHandler = new PauseHandler();
 
 function setTick(tick) {
     clock = tick;
@@ -165,9 +152,11 @@ function freshTick() {
 function player(name) {
     const slot = ++serial;
     const p = new Player(`${name}_${slot}`, BigInt(slot), BigInt(slot));
-    p.uid = slot;
+    p.uid = ((slot << 11) | slot) >>> 0;
     p.pid = slot;
     p.slot = slot;
+    p.isActive = true;
+    World.players[slot] = p;
     p.vars.fill(0);
     p.packets = [];
     p.messages = [];
@@ -304,10 +293,10 @@ inventory(rumEater).add(rum.id, 1);
 freshTick();
 eat(rumEater, rum);
 assert.equal(level(rumEater, HITPOINTS), 40, 'fever rum heal is not invented');
-assert.equal(level(rumEater, DEFENCE), 36, 'fever rum Defence -10%');
-for (const skill of [ATTACK, PRAYER, RANGED, MAGIC, AGILITY, HERBLORE]) {
-    assert.equal(level(rumEater, skill), 38, 'fever rum 5% drain');
+for (const skill of [ATTACK, DEFENCE, PRAYER, MAGIC, AGILITY, HERBLORE]) {
+    assert.equal(level(rumEater, skill), 38, 'fever rum 5% drain (2013 oldid 175220)');
 }
+assert.equal(level(rumEater, RANGED), 40, 'fever rum 2013 oldid 175220 does not drain Ranged');
 assert.equal(level(rumEater, STRENGTH), 43, 'fever rum Strength +3');
 assert.equal(level(rumEater, MINING), 41, 'fever rum Mining +1');
 assert.deepEqual(contents(rumEater), [], 'fever rum is consumed');
@@ -357,127 +346,40 @@ for (let stage = 0; stage < crab.length; stage += 1) {
 assert.deepEqual(contents(crabEater), [], 'last crab bite is consumed');
 assert.equal(crabEater.messages.at(-1), 'You eat the cooked crab meat.');
 
-function dialoguePlayer(name) {
-    const slot = ++serial;
-    const p = new NetworkPlayer(name, BigInt(slot), BigInt(10000 + slot), { uuid: `offline-diango-${slot}` });
-    p.pid = slot;
-    p.slot = slot;
-    p.uid = slot;
-    p.level = 0;
-    p.x = 3093;
-    p.z = 3245;
-    p.isActive = true;
-    p.vars.fill(0);
-    p.packets = [];
-    p.messages = [];
-    p.write = packet => p.packets.push(packet);
-    p.messageGame = text => p.messages.push(String(text));
-    p.wrappedMessageGame = p.messageGame;
-    p.getInventory(invId);
-    p.getInventory(bankId);
-    p.getInventory(wornId);
-    World.players[slot] = p;
-    return p;
-}
-function startDiango(p) {
-    const type = types.NpcType.get(diangoId);
-    const npc = new Npc(0, 3094, 3245, type.size, type.size, EntityLifeCycle.RESPAWN, ++npcSerial, diangoId, type.blockwalk);
-    npc.isActive = true;
-    npc.lastMovement = -100;
-    p.target = npc;
-    p.targetOp = ServerTriggerType.OPNPC1 - 7;
-    const script = p.getOpTrigger();
-    assert.equal(script?.name, '[opnpc1,aprilfoolshorsesalesman]');
-    const state = ScriptRunner.init(script, p, npc);
-    p.executeScript(state, true);
-    assert.notEqual(state.execution, ScriptState.ABORTED, 'Diango talk aborted on entry');
-    return state;
-}
-function resume(p, state, choice) {
-    assert.equal(state.execution, ScriptState.PAUSEBUTTON, 'expected a dialogue pause');
-    if (p.modalChat === multi2 || p.modalChat === multi3) {
-        const menu = p.modalChat === multi2 ? 'multi2' : 'multi3';
-        p.lastCom = id('Component', `${menu}:com_${choice}`);
-        assert.ok(pauseHandler.handle(new ResumePauseButton(p.lastCom), p), 'choice was rejected');
-    } else {
-        assert.equal(choice, null, 'a choice was supplied for a Continue pause');
-        assert.ok(pauseHandler.handle(new ResumePauseButton(0), p), 'Continue was rejected');
-    }
-    assert.notEqual(state.execution, ScriptState.ABORTED, 'dialogue aborted after resume');
-}
-function advance(p, state) {
-    if (state.execution === ScriptState.SUSPENDED || state.execution === ScriptState.NPC_SUSPENDED) {
-        World.currentTick = Math.max(World.currentTick + 1, p.delayedUntil ?? 0);
-        p.delayed = false;
-        p.executeScript(state, true, true);
-        return;
-    }
-    assert.equal(state.execution, ScriptState.PAUSEBUTTON, `unexpected dialogue state ${state.execution}`);
-    resume(p, state, null);
-}
-function menuOf(p, state) {
-    for (let steps = 0; steps < 20; steps += 1) {
-        if (state.execution === ScriptState.PAUSEBUTTON && (p.modalChat === multi2 || p.modalChat === multi3)) return p.modalChat;
-        advance(p, state);
-    }
-    assert.fail('Diango did not open a menu');
-}
-function finishAfterChoice(p, state, choice) {
-    resume(p, state, choice);
-    for (let steps = 0; state.execution !== ScriptState.FINISHED && steps < 30; steps += 1) {
-        assert.notEqual(state.execution, ScriptState.ABORTED, 'Diango dialogue aborted');
-        if (state.execution === ScriptState.PAUSEBUTTON && (p.modalChat === multi2 || p.modalChat === multi3)) {
-            assert.fail('a second menu was not part of this case');
-        }
-        advance(p, state);
-    }
-    assert.equal(state.execution, ScriptState.FINISHED, 'Diango dialogue did not finish');
+const aleRefusal = player('asgoldian-ale');
+inventory(aleRefusal).add(asgoldianAle.id, 1);
+freshTick();
+eat(aleRefusal, asgoldianAle);
+assert.deepEqual(contents(aleRefusal), [[asgoldianAle.id, 1]], 'Asgoldian ale is not consumed');
+assert.equal(aleRefusal.messages.at(-1), "I don't think I'd like gold in beer thanks. Leave it for the dwarves.");
+
+for (const cake of [hotRockCake, coolRockCake]) {
+    const above2 = player(`${cake.name}-above2`);
+    above2.levels[HITPOINTS] = 10;
+    inventory(above2).add(cake.id, 1);
+    freshTick();
+    eat(above2, cake);
+    assert.equal(level(above2, HITPOINTS), 9, `${cake.name} damages 1 above 2 HP`);
+    assert.deepEqual(contents(above2), [[cake.id, 1]], `${cake.name} is kept after bite`);
+
+    const at2 = player(`${cake.name}-at2`);
+    at2.levels[HITPOINTS] = 2;
+    inventory(at2).add(cake.id, 1);
+    freshTick();
+    eat(at2, cake);
+    assert.equal(level(at2, HITPOINTS), 2, `${cake.name} does not damage at 2 HP`);
+    assert.deepEqual(contents(at2), [[cake.id, 1]], `${cake.name} is kept at 2 HP`);
 }
 
-const ineligible = dialoguePlayer('ineligible');
-const ineligibleState = startDiango(ineligible);
-assert.equal(menuOf(ineligible, ineligibleState), multi2, 'a player with no holiday unlock keeps the two-option horsey menu');
-finishAfterChoice(ineligible, ineligibleState, 2);
-assert.deepEqual(contents(ineligible), [], 'ineligible talk gives no holiday item');
-
-const yoyoReclaim = dialoguePlayer('yoyo');
-yoyoReclaim.setVar(yoyoUnlock, 1);
-const yoyoState = startDiango(yoyoReclaim);
-assert.equal(menuOf(yoyoReclaim, yoyoState), multi3, 'a lost yo-yo adds the holiday check');
-finishAfterChoice(yoyoReclaim, yoyoState, 3);
-assert.deepEqual(contents(yoyoReclaim), [[yoyo.id, 1]], 'Diango returns the yo-yo');
-
-function assertSkip(name, place) {
-    const p = dialoguePlayer(name);
-    p.setVar(yoyoUnlock, 1);
-    place(p);
-    const state = startDiango(p);
-    assert.equal(menuOf(p, state), multi2, `${name} already owns a yo-yo, so reclaim is skipped`);
-    finishAfterChoice(p, state, 2);
-    assert.equal(inventory(p).getItemIndex(yoyo.id) === -1 ? 0 : 1, name === 'owned-inv' ? 1 : 0, `${name} does not receive another yo-yo`);
-    if (name === 'owned-inv') assert.deepEqual(contents(p), [[yoyo.id, 1]]);
-}
-assertSkip('owned-inv', p => inventory(p).add(yoyo.id, 1));
-assertSkip('owned-bank', p => p.invSet(bankId, yoyo.id, 1, 0));
-assertSkip('owned-worn-form', p => p.invSet(wornId, yoyoWorn.id, 1, 0));
-
-const chickenReclaim = dialoguePlayer('chicken');
-chickenReclaim.setVar(easter2005, 1);
-const chickenState = startDiango(chickenReclaim);
-assert.equal(menuOf(chickenReclaim, chickenState), multi3, 'a lost rubber chicken adds the holiday check');
-finishAfterChoice(chickenReclaim, chickenState, 3);
-assert.deepEqual(contents(chickenReclaim), [[chicken.id, 1]], 'Diango returns the rubber chicken');
-
-const chickenOwned = dialoguePlayer('chicken-owned');
-chickenOwned.setVar(easter2005, 2);
-inventory(chickenOwned).add(chicken.id, 1);
-const chickenOwnedState = startDiango(chickenOwned);
-assert.equal(menuOf(chickenOwned, chickenOwnedState), multi2, 'easter_2005 > 0 with the chicken already owned skips reclaim');
-finishAfterChoice(chickenOwned, chickenOwnedState, 2);
-assert.deepEqual(contents(chickenOwned), [[chicken.id, 1]], 'an owned rubber chicken is not duplicated');
+const kebabEater = player('super-kebab');
+inventory(kebabEater).add(superKebab.id, 1);
+freshTick();
+eat(kebabEater, superKebab);
+assert.deepEqual(contents(kebabEater), [], 'super kebab is consumed');
+assert.ok(kebabEater.messages.includes('You eat the extra-hot kebab.'), 'super kebab opening line');
+assert.equal(kebabEater.animations.length, 1, 'super kebab eat animation');
 
 console.log('PASS no duplicate opheld1 triggers');
-console.log('PASS summer pie chain, wild/garden/admiral boosts, tuna potato, chilli bowl, bandit brew, fever rum, watermelon, crab bites');
-console.log('PASS Diango yo-yo and rubber chicken reclaim, including owned skips');
-console.log('RESULT PASS n507 n191 consume and holiday reclaim');
+console.log('PASS summer pie chain, wild/garden/admiral boosts, tuna potato, chilli bowl, bandit brew, 2013 fever rum, watermelon, crab bites, rock cakes, super kebab, refusals');
+console.log('RESULT PASS n507 consume');
 process.exit(0);

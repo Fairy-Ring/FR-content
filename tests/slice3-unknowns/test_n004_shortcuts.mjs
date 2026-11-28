@@ -89,7 +89,7 @@ const cases = [
         banks: [p0(3149, 3363), p0(3154, 3363)], locs: [p0(x, 3363)], approach: p0(3148, 3363), stones: true })),
     { name: 'crevice', level: 62, xp: 0,
         banks: [p0(2730, 10008), p0(2735, 10008)], locs: [p0(2731, 10008), p0(2734, 10008)] },
-    ...['log_balance_9322', 'log_balance_9323', 'log_balance_9324'].map((name, index) => ({ name, level: 48, xp: 0, ap: true,
+    ...['log_balance_9322', 'log_balance_9323', 'log_balance_9324'].map((name, index) => ({ name, level: 48, xp: 0, ap: true, log: true,
         banks: [p0(2722, 3592), p0(2722, 3596)], locs: [p0(2722, 3595 - index)], approach: p0(2722, 3591), bridge: 'm42_56' })),
     { name: 'crevice_9325', level: 42, xp: 0,
         banks: [p0(3028, 9806), p0(3035, 9806)], locs: [p0(3029, 9806), p0(3034, 9806)] },
@@ -97,7 +97,7 @@ const cases = [
         banks: [p0(2768, 10002), p0(2770, 10002)], locs: [p0(2769, 10002)] },
     { name: 'strange_floor_9326', level: 81, xp: 0,
         banks: [p0(2773, 10003), p0(2775, 10003)], locs: [p0(2774, 10003)] },
-    ...['log_balance_9328', 'log_balance_9329', 'log_balance_9330'].map((name, index) => ({ name, level: 33, xp: 40, ap: true,
+    ...['log_balance_9328', 'log_balance_9329', 'log_balance_9330'].map((name, index) => ({ name, level: 33, xp: 40, ap: true, log: true,
         banks: [p0(2598, 3336), p0(2602, 3336)], locs: [p0(2599 + index, 3336)], approach: p0(2597, 3336), bridge: 'm40_52' })),
     { name: 'ornate_railing', level: 65, xp: 0, ap: true, quest: 'priestperil', stage: 'priestperil_complete',
         banks: [p0(3423, 3476), p0(3426, 3478)], locs: [p0(3424, 3476)] },
@@ -156,6 +156,7 @@ function fixture(shortcut, position, agility = shortcut.level) {
     p.messages = [];
     p.moves = [];
     p.animations = [];
+    p.walkAnims = [];
     p.packets = [];
     p.write = packet => p.packets.push(packet);
     p.messageGame = text => p.messages.push(String(text));
@@ -170,9 +171,18 @@ function fixture(shortcut, position, agility = shortcut.level) {
         this.animations.push([sequence, delay]);
         return animate.call(this, sequence, delay);
     };
+    const buildApp = p.buildAppearance;
+    p.buildAppearance = function (inv) {
+        this.walkAnims.push(this.walkanim);
+        return buildApp.call(this, inv);
+    };
     World.players[slot] = p;
     World.playerLoop.add(hash, p);
-    if (shortcut.quest) p.setVar(id('VarPlayerType', shortcut.quest), constants.get(shortcut.stage));
+    if (shortcut.quest) {
+        const varp = types.VarPlayerType.getId(shortcut.quest);
+        if (varp >= 0) p.setVar(varp, constants.get(shortcut.stage));
+        else p.setVarBit(id('VarBitType', shortcut.quest), constants.get(shortcut.stage));
+    }
     return p;
 }
 function release(p) {
@@ -260,7 +270,13 @@ for (const shortcut of cases) {
                 walkable(tile(p));
                 assert.equal(p.stats[PlayerStat.AGILITY] - before, shortcut.xp);
                 assert.equal(p.levels[PlayerStat.HITPOINTS], health, 'UNKNOWN favourable default does not invent damage');
-                assert.ok(p.animations.length > 0, 'production movement animation');
+                if (shortcut.log) {
+                    const logWalk = id('SeqType', 'human_walk_logbalance');
+                    assert.ok(p.walkAnims.includes(logWalk), 'log balance sets human_walk_logbalance BAS');
+                    assert.notEqual(p.walkanim, logWalk, 'log balance restores normal BAS after crossing');
+                } else {
+                    assert.ok(p.animations.length > 0, 'production movement animation');
+                }
                 assert.deepEqual(p.moves.at(-1), shortcut.banks[1 - side]);
                 if (shortcut.stones) {
                     assert.deepEqual(p.moves, (side === 0 ? [3150, 3151, 3152, 3153, 3154] : [3153, 3152, 3151, 3150, 3149]).map(x => p0(x, 3363)), 'all four original stones are crossed in order');
@@ -270,7 +286,9 @@ for (const shortcut of cases) {
         if (shortcut.quest) check(`${label} side ${side}: quest gate refuses immediately before admission/completion`, () => {
             const p = fixture(shortcut, shortcut.banks[side]);
             const before = p.stats[PlayerStat.AGILITY];
-            p.setVar(id('VarPlayerType', shortcut.quest), constants.get(shortcut.stage) - 1);
+            const varp = types.VarPlayerType.getId(shortcut.quest);
+            if (varp >= 0) p.setVar(varp, constants.get(shortcut.stage) - 1);
+            else p.setVarBit(id('VarBitType', shortcut.quest), constants.get(shortcut.stage) - 1);
             try {
                 click(p, locFor(shortcut, side));
                 settle(p);
