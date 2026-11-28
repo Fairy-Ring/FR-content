@@ -46,6 +46,7 @@ if($total = 0) {
     cleartimer(macro_cube_add);
     return;
 }
+// UNKNOWN engineering safeguard: pause replication while another random event is active.
 if (%macro_event > 0) {
     return;
 }
@@ -64,6 +65,7 @@ def_int $free_slot = -1;
 if($total = 0) {
     cleartimer(macro_cube_split);
 }
+// UNKNOWN engineering safeguard: pause stack splitting while another random event is active.
 if (%macro_event > 0) {
     return;
 }

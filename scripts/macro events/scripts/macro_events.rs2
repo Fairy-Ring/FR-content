@@ -133,7 +133,7 @@ if (~in_castlewars_game(coord) = true | ~in_castlewars_waitingroom(coord) = true
 if (%macro_event > 0) {
     return(false);
 }
-// Do not admit a second random event while the player is carrying Strange Box(es).
+// UNKNOWN admission policy: do not admit a second random event while carrying Strange Box(es).
 if (inv_total(inv, macro_cube) > 0) {
     return(false);
 }
