@@ -1,0 +1,371 @@
+// N507. Revision-377 Eat/Drink items with no consume_table row and no opheld1.
+// Delays follow consume.rs2: a full pie uses 0 and the half (next stage piedish)
+// uses 1, other food and drinks use 2, and a successful bite adds 3 to
+// %action_delay via @player_consume_item. Eating does not call p_stopaction;
+// that command is not on the consume path. Replacement follows
+// consume_effect_stat2: inv_delslot, then inv_add of the next stage.
+// Presentation follows consume_effect_stat / consume_effect_sound:
+// anim(human_eat, 0), sound_synth(eat, 0, 0) for food, sound_synth(liquid, 1, 0)
+// for an ordinary drink. Unsourced eat text uses the product fallback
+// "You eat the <name>." / "You drink the <name>."
+//
+// Values are CANDIDATE from the OSRS Wiki pages named below (rvprop=ids|timestamp|content).
+// A number the page does not give is not applied, and is marked UNKNOWN.
+//
+// Pies, each bite, pie dish after the second bite:
+//   Garden pie oldid 15242180 (2026-06-29): 6 Hitpoints, Farming +3.
+//   Fish pie oldid 15322208 (2026-08-27): 6 Hitpoints, Fishing +3.
+//   Admiral pie oldid 15379998 (2026-10-23): 8 Hitpoints, Fishing +5.
+//   Wild pie oldid 15369834 (2026-10-10): 11 Hitpoints, Slayer +5, Ranged +4.
+//   Summer pie oldid 15369837 (2026-10-10): 11 Hitpoints, Agility +5, 10% run
+//   energy. The page attaches "per bite" to the Agility boost; heal is explicit
+//   per bite. Energy is applied on each bite, the same consumption.
+//   healenergy(1000) is 10% (engine healenergy: 1000=10%).
+// Potatoes:
+//   Baked potato oldid 15375025: 4. Potato with butter oldid 15313256: 14.
+//   Potato with cheese oldid 15183795: 16. Chilli potato oldid 15185174: 14.
+//   Egg potato oldid 15372686: 16. Mushroom potato oldid 15185157: 20.
+//   Tuna potato oldid 15292986: 22.
+// Bowls, empty bowl returned (these are bowl foods; the brief requires bowl_empty):
+//   Minced meat oldid 15187456: 2. Spicy sauce oldid 15185176: 2.
+//   Chilli con carne oldid 15185175: 5. Egg and tomato oldid 15185171: 8.
+//   Scrambled egg oldid 15185172: 5. Mushroom & onion oldid 15185158: 11.
+//   Fried mushrooms oldid 15183906: 5. Fried onions oldid 15185160: 5.
+//   Sweetcorn (bowl) oldid 15352048: 1+10% of Hitpoints, same as cooked sweetcorn.
+//   Chopped tuna oldid 15185366: 10. Tuna and corn oldid 15185800: 13.
+// Other:
+//   Cave eel oldid 15394667: 8 to 12. Uniform via ~random_range.
+//   Cooked chicken (undead) oldid 15373781: 1, "You eat the chicken. It tastes absolutely disgusting."
+//   Cooked meat (undead) oldid 15373783: 1, "You eat the meat. It tastes absolutely disgusting."
+//   Choc-ice oldid 15183954: 7.
+//   Giant frog legs oldid 15302603: 6, "You eat the giant frog legs. They're a bit chewy."
+//   Frog spawn oldid 15326632: 3 to 6, "You eat the frogspawn. Yuck."
+//   Papaya fruit oldid 15184339: 8 Hitpoints and 5% run energy (healenergy 500).
+//   Strawberry oldid 15285885: 1 + 6% of Hitpoints.
+//   Cooked sweetcorn oldid 15238979: 1+10% of total Hitpoints, rounded down.
+//   Watermelon slice oldid 15410877: cannot eat a whole watermelon; a slice heals
+//   1+5% and says "You eat the slice of watermelon."
+//   Roast rabbit oldid 15373788: 7.
+//   Spider on stick oldid 15373791: 7 to 10, "You eat the spider. Mmmm, crunchy!", stick returned.
+//   Spider on shaft oldid 15373792: 7 to 10, shaft destroyed.
+//   Field ration oldid 15363041: 10.
+//   Gout tuber oldid 15351998: 12 Hitpoints, 50% run energy, sourced message.
+//   Cooked jubbly oldid 15373799: 15.
+//   Stuffed snake oldid 15375989: 20, sourced message (em dash written as a hyphen;
+//   the 377 string charset is printable ASCII).
+//   Red banana oldid 15184440 message; Sliced red banana oldid 15184441: both heal 5.
+//   Tchiki monkey nuts oldid 15184444: 5. Tchiki nut paste oldid 15184445: 5.
+//   Cooked fishcake oldid 15327899: 11.
+//   Cooked giant crab meat oldid 15373794: five bites of 2 Hitpoints.
+//
+// Not given a heal, so none is applied:
+//   chompy_cooked (7228) is not cooked_chompy (2878). 2878 is category meat,
+//   10kg, examine "It might look delicious to an ogre", and already heals 10.
+//   7228 is the spit-roast sibling of chompy_burned, 1kg, examine "Roasted chompy
+//   bird." The Cooked chompy page is item 2878. UNKNOWN heal.
+//   banana_left has Eat and examine "Mmm this looks tasty." No wiki page states
+//   a heal. UNKNOWN heal.
+//   Braindeath 'rum' oldid 15184575 says it heals some hitpoints and gives no
+//   number. UNKNOWN heal. The same page's drains are used. The 2013-11-06 text
+//   (oldid 175220) listed Defence at 5% and did not list Ranged; the current
+//   page is Defence -10% and adds Ranged -5%. Current page used.
+//
+// Refusals, item kept:
+//   Watermelon oldid 15364391 / slice page: an unsliced watermelon cannot be eaten.
+//   The eat-click sentence is not on either page, so none is printed.
+//   Poisoned cheese oldid 15352022. No opheld1 in the ratcatch scripts; those
+//   use the cheese on a rat hole. "Um... let me think about this one. No! That would be stupid."
+//   Asgoldian ale oldid 15182701, the coin ale (examine "There appears to be a
+//   coin in the bottom"): "I don't think I'd like gold in beer thanks. Leave it for the dwarves."
+//   Dwarven rock cake oldid 15363072, ids 7509 and 7510: Eat depletes 1 hitpoint
+//   above 2, does nothing at or below 2, and does not destroy the cake. Guzzle
+//   is a later option; these objects have only Eat. No eat sentence on the page.
+//   display_tea is Cup of tea (unobtainable item) oldid 15190074. No drink effect
+//   is described, so it is not given the real cup of tea's heal. Nothing is printed.
+//
+// Excluded, no trigger:
+//   poh_* drinks: out of era.
+//   evil_bob_cooked_fish_*: intentionally not eaten. Fishlike thing oldid 15184369:
+//   "It looks vile and smells even worse. You're not eating that!"
+//   easter06_egg_* and easter_egg_2005_*: not a simple sourced heal. Deep blue
+//   sweets oldid 15350760 has a sticky-sweet message and a steam effect, and
+//   they melted after the event.
+
+[opheld1,garden_pie] @player_consume_item(consume_377_apply, 0, 3);
+[opheld1,fish_pie] @player_consume_item(consume_377_apply, 0, 3);
+[opheld1,admiral_pie] @player_consume_item(consume_377_apply, 0, 3);
+[opheld1,wild_pie] @player_consume_item(consume_377_apply, 0, 3);
+[opheld1,summer_pie] @player_consume_item(consume_377_apply, 0, 3);
+[opheld1,half_garden_pie] @player_consume_item(consume_377_apply, 1, 3);
+[opheld1,half_fish_pie] @player_consume_item(consume_377_apply, 1, 3);
+[opheld1,half_admiral_pie] @player_consume_item(consume_377_apply, 1, 3);
+[opheld1,half_wild_pie] @player_consume_item(consume_377_apply, 1, 3);
+[opheld1,half_summer_pie] @player_consume_item(consume_377_apply, 1, 3);
+
+[opheld1,potato_baked] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,potato_butter] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,potato_cheese] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,potato_chilli+carne] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,potato_egg+tomato] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,potato_mushroom+onion] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,potato_tuna+sweetcorn] @player_consume_item(consume_377_apply, 2, 3);
+
+[opheld1,bowl_carne] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,bowl_chilli] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,bowl_chilli+carne] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,bowl_egg+tomato] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,bowl_egg_scrambled] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,bowl_mushroom+onion] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,bowl_mushroom_fried] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,bowl_onion_fried] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,bowl_sweetcorn] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,bowl_tuna] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,bowl_tuna+sweetcorn] @player_consume_item(consume_377_apply, 2, 3);
+
+[opheld1,cave_eel] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,chompy_cooked] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,cooked_chicken_undead] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,cooked_meat_undead] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,elid_choc_ice] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,giant_frog_legs] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,giant_frogspawn] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,papaya] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,strawberry] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,sweetcorn_cooked] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,watermelon_slice] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,spit_roasted_rabbit_meat] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,tbw_spider_on_stick_cooked] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,tbw_spider_on_shaft_cooked] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,pest_field_ration] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,village_rare_tuber] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,banana_left] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,100_jubbly_meat_cooked] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,hundred_ilm_cooked_stuffed_snake] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,hundred_ilm_red_banana] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,hundred_ilm_sliced_red_banana] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,hundred_ilm_tchiki_monkey_nut_paste] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,hundred_ilm_tchiki_monkey_nuts] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,hundred_pirate_fishcake] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,hundred_pirate_giant_crab_meat_5] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,hundred_pirate_giant_crab_meat_4] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,hundred_pirate_giant_crab_meat_3] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,hundred_pirate_giant_crab_meat_2] @player_consume_item(consume_377_apply, 2, 3);
+[opheld1,hundred_pirate_giant_crab_meat_1] @player_consume_item(consume_377_apply, 2, 3);
+
+[opheld1,bandit_brew] @player_consume_item(consume_377_bandit_brew, 2, 3);
+[opheld1,rag_bottle_wine] @player_consume_item(consume_377_wine, 2, 3);
+[opheld1,fever_rum] @player_consume_item(consume_377_fever_rum, 2, 3);
+[opheld1,super_kebab] @player_consume_item(consume_377_super_kebab, 2, 3);
+
+[opheld1,watermelon] @consume_377_watermelon;
+[opheld1,display_tea] @consume_377_display_tea;
+[opheld1,ratcatchers_poisonedcheese] @consume_377_poisoned_cheese;
+[opheld1,hundred_dwarf_asgarnian_ale] @consume_377_asgoldian_ale;
+[opheld1,hundred_dwarf_hot_rockcake] @consume_377_rockcake;
+[opheld1,hundred_dwarf_cool_rockcake] @consume_377_rockcake;
+
+[label,consume_377_apply]
+def_obj $item = last_item;
+def_int $roll = 0;
+switch_obj($item) {
+    case garden_pie :
+        ~consume_377_food($item, half_garden_pie, 6, 0, "");
+        stat_boost(farming, 3, 0);
+    case half_garden_pie :
+        ~consume_377_food($item, piedish, 6, 0, "");
+        stat_boost(farming, 3, 0);
+    case fish_pie :
+        ~consume_377_food($item, half_fish_pie, 6, 0, "");
+        stat_boost(fishing, 3, 0);
+    case half_fish_pie :
+        ~consume_377_food($item, piedish, 6, 0, "");
+        stat_boost(fishing, 3, 0);
+    case admiral_pie :
+        ~consume_377_food($item, half_admiral_pie, 8, 0, "");
+        stat_boost(fishing, 5, 0);
+    case half_admiral_pie :
+        ~consume_377_food($item, piedish, 8, 0, "");
+        stat_boost(fishing, 5, 0);
+    case wild_pie :
+        ~consume_377_food($item, half_wild_pie, 11, 0, "");
+        stat_boost(slayer, 5, 0);
+        stat_boost(ranged, 4, 0);
+    case half_wild_pie :
+        ~consume_377_food($item, piedish, 11, 0, "");
+        stat_boost(slayer, 5, 0);
+        stat_boost(ranged, 4, 0);
+    case summer_pie :
+        ~consume_377_food($item, half_summer_pie, 11, 0, "");
+        stat_boost(agility, 5, 0);
+        healenergy(1000);
+    case half_summer_pie :
+        ~consume_377_food($item, piedish, 11, 0, "");
+        stat_boost(agility, 5, 0);
+        healenergy(1000);
+    case potato_baked : ~consume_377_food($item, null, 4, 0, "");
+    case potato_butter : ~consume_377_food($item, null, 14, 0, "");
+    case potato_cheese : ~consume_377_food($item, null, 16, 0, "");
+    case potato_chilli+carne : ~consume_377_food($item, null, 14, 0, "");
+    case potato_egg+tomato : ~consume_377_food($item, null, 16, 0, "");
+    case potato_mushroom+onion : ~consume_377_food($item, null, 20, 0, "");
+    case potato_tuna+sweetcorn : ~consume_377_food($item, null, 22, 0, "");
+    case bowl_carne : ~consume_377_food($item, bowl_empty, 2, 0, "");
+    case bowl_chilli : ~consume_377_food($item, bowl_empty, 2, 0, "");
+    case bowl_chilli+carne : ~consume_377_food($item, bowl_empty, 5, 0, "");
+    case bowl_egg+tomato : ~consume_377_food($item, bowl_empty, 8, 0, "");
+    case bowl_egg_scrambled : ~consume_377_food($item, bowl_empty, 5, 0, "");
+    case bowl_mushroom+onion : ~consume_377_food($item, bowl_empty, 11, 0, "");
+    case bowl_mushroom_fried : ~consume_377_food($item, bowl_empty, 5, 0, "");
+    case bowl_onion_fried : ~consume_377_food($item, bowl_empty, 5, 0, "");
+    case bowl_sweetcorn : ~consume_377_food($item, bowl_empty, 1, 10, "");
+    case bowl_tuna : ~consume_377_food($item, bowl_empty, 10, 0, "");
+    case bowl_tuna+sweetcorn : ~consume_377_food($item, bowl_empty, 13, 0, "");
+    case cave_eel :
+        $roll = ~random_range(8, 12);
+        ~consume_377_food($item, null, $roll, 0, "");
+    case chompy_cooked : ~consume_377_food($item, null, 0, 0, "");
+    case cooked_chicken_undead : ~consume_377_food($item, null, 1, 0, "You eat the chicken. It tastes absolutely disgusting.");
+    case cooked_meat_undead : ~consume_377_food($item, null, 1, 0, "You eat the meat. It tastes absolutely disgusting.");
+    case elid_choc_ice : ~consume_377_food($item, null, 7, 0, "");
+    case giant_frog_legs : ~consume_377_food($item, null, 6, 0, "You eat the giant frog legs. They're a bit chewy.");
+    case giant_frogspawn :
+        $roll = ~random_range(3, 6);
+        ~consume_377_food($item, null, $roll, 0, "You eat the frogspawn. Yuck.");
+    case papaya :
+        ~consume_377_food($item, null, 8, 0, "");
+        healenergy(500);
+    case strawberry : ~consume_377_food($item, null, 1, 6, "");
+    case sweetcorn_cooked : ~consume_377_food($item, null, 1, 10, "");
+    case watermelon_slice : ~consume_377_food($item, null, 1, 5, "You eat the slice of watermelon.");
+    case spit_roasted_rabbit_meat : ~consume_377_food($item, null, 7, 0, "");
+    case tbw_spider_on_stick_cooked :
+        $roll = ~random_range(7, 10);
+        ~consume_377_food($item, tbw_skewer_stick, $roll, 0, "You eat the spider. Mmmm, crunchy!");
+    case tbw_spider_on_shaft_cooked :
+        $roll = ~random_range(7, 10);
+        ~consume_377_food($item, null, $roll, 0, "");
+    case pest_field_ration : ~consume_377_food($item, null, 10, 0, "");
+    case village_rare_tuber :
+        ~consume_377_food($item, null, 12, 0, "You eat the tuber. Hmmm, peculiar taste! It heals some run energy. It heals some health anyway.");
+        healenergy(5000);
+    case banana_left : ~consume_377_food($item, null, 0, 0, "");
+    case 100_jubbly_meat_cooked : ~consume_377_food($item, null, 15, 0, "");
+    case hundred_ilm_cooked_stuffed_snake : ~consume_377_food($item, null, 20, 0, "You eat the stuffed snake-it's quite a meal! It tastes like chicken.");
+    case hundred_ilm_red_banana : ~consume_377_food($item, null, 5, 0, "You eat the red banana. It's tastier than your average banana.");
+    case hundred_ilm_sliced_red_banana : ~consume_377_food($item, null, 5, 0, "You eat the sliced red banana. Yum.");
+    case hundred_ilm_tchiki_monkey_nut_paste : ~consume_377_food($item, null, 5, 0, "You eat the Tchiki monkey nut paste. It sticks to the roof of your mouth.");
+    case hundred_ilm_tchiki_monkey_nuts : ~consume_377_food($item, null, 5, 0, "You eat the Tchiki monkey nuts. They taste nutty.");
+    case hundred_pirate_fishcake : ~consume_377_food($item, null, 11, 0, "");
+    case hundred_pirate_giant_crab_meat_5 : ~consume_377_food($item, hundred_pirate_giant_crab_meat_4, 2, 0, "");
+    case hundred_pirate_giant_crab_meat_4 : ~consume_377_food($item, hundred_pirate_giant_crab_meat_3, 2, 0, "");
+    case hundred_pirate_giant_crab_meat_3 : ~consume_377_food($item, hundred_pirate_giant_crab_meat_2, 2, 0, "");
+    case hundred_pirate_giant_crab_meat_2 : ~consume_377_food($item, hundred_pirate_giant_crab_meat_1, 2, 0, "");
+    case hundred_pirate_giant_crab_meat_1 : ~consume_377_food($item, null, 2, 0, "");
+    case default : return;
+}
+
+[label,consume_377_bandit_brew]
+// CANDIDATE: Bandit's brew oldid 15258576. Heals 1. Thieving +1, Attack +1.
+// Strength and Defence drain floor(level * 6 / 100) + 3, via stat_drain like the ale rows.
+~consume_377_drink(bandit_brew, 1, "", liquid, 1);
+stat_boost(thieving, 1, 0);
+stat_boost(attack, 1, 0);
+stat_drain(strength, 3, 6);
+stat_drain(defence, 3, 6);
+
+[label,consume_377_wine]
+// CANDIDATE: Bottle of wine oldid 15364773. Heals 14 and lowers Attack by 3.
+~consume_377_drink(rag_bottle_wine, 14, "", liquid, 1);
+stat_drain(attack, 3, 0);
+
+[label,consume_377_fever_rum]
+// CANDIDATE: Braindeath 'rum' oldid 15184575. Crunching sound, so eat not liquid.
+// Heal amount is UNKNOWN and is not applied.
+~consume_377_drink(fever_rum, 0, "With a sense of impending doom you drink the 'rum'. You try very hard not to die.", eat, 0);
+stat_drain(defence, 0, 10);
+stat_drain(attack, 0, 5);
+stat_drain(prayer, 0, 5);
+stat_drain(ranged, 0, 5);
+stat_drain(magic, 0, 5);
+stat_drain(agility, 0, 5);
+stat_drain(herblore, 0, 5);
+stat_boost(strength, 3, 0);
+stat_boost(mining, 1, 0);
+
+[label,consume_377_super_kebab]
+// CANDIDATE: Super kebab oldid 15273559. Feud only sells it; no other opheld1.
+// 20/32 heal 3+7%. 11/32 no effect. 1/32 drain one non-hitpoints skill by 3.
+anim(human_eat, 0);
+sound_synth(eat, 0, 0);
+inv_delslot(inv, last_slot);
+mes("You eat the extra-hot kebab.");
+def_int $roll = random(32);
+if ($roll < 20) {
+    stat_heal(hitpoints, 3, 7);
+    mes("It heals some health.");
+} else if ($roll = 31) {
+    def_stat $stat = ~consume_377_kebab_stat;
+    stat_drain($stat, 3, 0);
+    mes("That tasted a bit dodgy. You feel a bit ill.");
+    mes("Eating the kebab has damaged your <~stat_name($stat)> stat.");
+}
+
+[label,consume_377_watermelon]
+// Cannot be eaten whole. No eat-click sentence is on the wiki page.
+return;
+
+[label,consume_377_display_tea]
+// Unobtainable display cup. No sourced drink effect.
+return;
+
+[label,consume_377_poisoned_cheese]
+mes("Um... let me think about this one. No! That would be stupid.");
+
+[label,consume_377_asgoldian_ale]
+mes("I don't think I'd like gold in beer thanks. Leave it for the dwarves.");
+
+[label,consume_377_rockcake]
+if (stat(hitpoints) > 2) {
+    anim(human_eat, 0);
+    sound_synth(eat, 0, 0);
+    ~damage_self(1);
+}
+
+[proc,consume_377_food](obj $item, namedobj $next, int $heal, int $percent, string $line)
+anim(human_eat, 0);
+sound_synth(eat, 0, 0);
+inv_delslot(inv, last_slot);
+if ($next ! null) {
+    inv_add(inv, $next, 1);
+}
+if (string_length($line) > 0) {
+    mes($line);
+} else {
+    mes("You eat the <lowercase(oc_name($item))>.");
+}
+if ($heal > 0 | $percent > 0) {
+    stat_heal(hitpoints, $heal, $percent);
+}
+
+[proc,consume_377_drink](obj $item, int $heal, string $line, synth $sound, int $loops)
+anim(human_eat, 0);
+sound_synth($sound, $loops, 0);
+inv_delslot(inv, last_slot);
+if (string_length($line) > 0) {
+    mes($line);
+} else {
+    mes("You drink the <lowercase(oc_name($item))>.");
+}
+if ($heal > 0) {
+    stat_heal(hitpoints, $heal, 0);
+}
+
+[proc,consume_377_kebab_stat]()(stat)
+// 20 skills, hitpoints (enum index 6) skipped. Equal chance.
+def_int $pick = random(20);
+if ($pick >= 5) {
+    $pick = calc($pick + 2);
+} else {
+    $pick = calc($pick + 1);
+}
+return(enum(int, stat, stats, $pick));

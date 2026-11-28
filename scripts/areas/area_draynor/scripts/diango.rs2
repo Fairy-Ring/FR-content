@@ -1,9 +1,24 @@
 [opnpc1,aprilfoolshorsesalesman]
-~chatnpc("<p,happy>Howdy there partner!|Want to see my toy horseys?");
-@multi2(
-    "Toy horseys?", aprilfoolshorsesalesman_option1,
-    "I'm fine, thanks.", exit
-);
+// Holiday reclaim sits beside the toy-horsey shop. The horsey pitch is unchanged.
+// CANDIDATE reclaim lines: OSRS Transcript:Diango oldid 14383180 (2023-03-01),
+// also the first retained revision oldid 11220995 (2019-12-31). Both already
+// replace this horsey pitch with spinning plates, so that rewrite is not copied.
+// all.varp has %xmas_yoyo_unlocked and %easter_2005 only. No unlock varp exists
+// for Halloween 2005, Christmas 2005, or Easter 2006.
+if (~diango_holiday_missing = true) {
+    ~chatnpc("<p,happy>Howdy there partner!|Want to see my toy horseys?");
+    @multi3(
+        "Toy horseys?", aprilfoolshorsesalesman_option1,
+        "I'm fine, thanks.", exit,
+        "I'd like to check holiday items please!", diango_holiday_reclaim
+    );
+} else {
+    ~chatnpc("<p,happy>Howdy there partner!|Want to see my toy horseys?");
+    @multi2(
+        "Toy horseys?", aprilfoolshorsesalesman_option1,
+        "I'm fine, thanks.", exit
+    );
+}
 
 // may move these to another script later
 [opheld1,horsey_brown] @toy_horsey_say(human_playhorsey_brown); // the anim delay lets the client finish running visually
@@ -26,4 +41,48 @@ switch_int (random(3)) {
     case 0 : mes("Come-on Dobbin, we can win the race!"); // extra hyphen here
     case 1 : mes("Hi-ho Silver, and away!");
     case default : mes("Neaahhhyyy! Giddy-up horsey!");
+}
+
+[proc,diango_owns](obj $item)(boolean)
+if (inv_total(inv, $item) >= 1 | inv_total(bank, $item) >= 1 | inv_total(worn, $item) >= 1) {
+    return(true);
+}
+return(false);
+
+[proc,diango_yoyo_missing]()(boolean)
+// Worn yo-yo is the separate object xmas_yoyoworn, not xmas_yoyo in worn.
+if (%xmas_yoyo_unlocked > 0 & ~diango_owns(xmas_yoyo) = false & ~diango_owns(xmas_yoyoworn) = false) {
+    return(true);
+}
+return(false);
+
+[proc,diango_chicken_missing]()(boolean)
+if (%easter_2005 > 0 & ~diango_owns(rubber_chicken) = false) {
+    return(true);
+}
+return(false);
+
+[proc,diango_holiday_missing]()(boolean)
+if (~diango_yoyo_missing = true | ~diango_chicken_missing = true) {
+    return(true);
+}
+return(false);
+
+[label,diango_holiday_reclaim]
+~chatplayer("<p,quiz>I'd like to check holiday items please!");
+~chatnpc("<p,happy>Sure thing, let me just see what you're missing.");
+// No-space line is Diango's own, from the banana-hat branch of Transcript:Diango oldid 14383180.
+if (~diango_yoyo_missing = true) {
+    if (inv_freespace(inv) < 1) {
+        ~chatnpc("<p,happy>Looks like you've got no space for it, I'll hold onto it till you do. Just come to me to claim it.");
+        return;
+    }
+    inv_add(inv, xmas_yoyo, 1);
+}
+if (~diango_chicken_missing = true) {
+    if (inv_freespace(inv) < 1) {
+        ~chatnpc("<p,happy>Looks like you've got no space for it, I'll hold onto it till you do. Just come to me to claim it.");
+        return;
+    }
+    inv_add(inv, rubber_chicken, 1);
 }

@@ -1,0 +1,177 @@
+// N004 / UNKNOWN-AUDIT-1128. VERIFIED placements: the revision-377 .jm2 maps.
+// CANDIDATE requirements/XP: OSRS Wiki API, rvprop=ids|timestamp|content:
+// https://oldschool.runescape.wiki/w/Shortcuts?oldid=176879 (2013 requirements)
+// https://oldschool.runescape.wiki/w/Shortcuts?oldid=2464237 (2016 XP table).
+// In particular the two pipes and Sinclair log give 0 XP, not modern values.
+// UNKNOWN: original animation timing and failure rates/damage. The favourable
+// reconstruction is successful traversal without invented damage. Motion below
+// uses named engineering delays; it does not claim authentic original timing.
+// Refusals follow the existing shortcut message convention, not period dialogue.
+
+[aploc1,obstacle_pipe_9293]
+~shortcut_377_pair(70, 0_45_153_6_7, 0_45_153_12_7, human_doublepipesqueeze, 0, 2);
+
+[aploc1,obstacle_pipe_9295]
+~shortcut_377_pair(51, 0_49_154_13_50, 0_49_154_19_50, human_doublepipesqueeze, 0, 2);
+
+[oploc1,strange_floor]
+~shortcut_377_pair(80, 0_44_153_62_21, 0_45_153_0_21, human_longjump, 125, 1);
+
+[oploc1,fence_9300]
+~shortcut_377_pair(13, 0_50_52_40_6, 0_50_52_40_7, human_jump_hurdle, 0, 1);
+
+// CANDIDATE 58 Agility, 0 XP: Shortcuts oldid=2464237;
+// https://oldschool.runescape.wiki/w/Weathered_wall?oldid=14903696.
+// m57_154: lower walkway is raw/runtime plane 2 at x=3671; upper is
+// plane 3 at x=3670. The lower loc's own tile (3670,9888,2) is blocked.
+[oploc1,weathered_wall]
+~shortcut_377_route(58, 2_57_154_23_32, 3_57_154_22_32, agility_shortcut_wall_jump, 0);
+
+[oploc1,weathered_wall_9308]
+~shortcut_377_route(58, 3_57_154_22_32, 2_57_154_23_32, agility_shortcut_wall_jumpdown, 0);
+
+// Four original stones, not the single-stone April 2026 replacement.
+// CANDIDATE 31 Agility, 3 XP: Shortcuts oldid=2464237;
+// https://oldschool.runescape.wiki/w/Stepping_stone_(Champions%27_Guild)?oldid=15364771.
+// The four blocked stone tiles are intermediate exact-move frames only; the
+// complete crossing always releases the player on a walkable river bank.
+[aploc1,stepping_stone_9315]
+~shortcut_377_pair(31, 0_49_52_13_35, 0_49_52_18_35, human_steppingstonejump, 30, 5);
+
+// Pre-rebalance pages directly give 62 (crevice) and 81 (floor), unlike the
+// reversed requirements in the modern pages' retrospective change notes.
+// https://oldschool.runescape.wiki/w/Crevice_(Fremennik_Slayer_Dungeon)?oldid=14182398
+[oploc1,crevice]
+~shortcut_377_pair(62, 0_42_156_42_24, 0_42_156_47_24, human_into_sidestep, 0, 1);
+
+// m42_56 has f2/f3 on raw plane 1: GameMap.LINK_BELOW loads these
+// three locs and their collision on runtime plane 0, not plane 1.
+// CANDIDATE 48 Agility, 0 XP: Shortcuts oldid=2464237.
+[aploc1,log_balance_9322] ~shortcut_377_sinclair_log;
+[aploc1,log_balance_9323] ~shortcut_377_sinclair_log;
+[aploc1,log_balance_9324] ~shortcut_377_sinclair_log;
+
+[proc,shortcut_377_sinclair_log]
+~shortcut_377_pair(48, 0_42_56_34_8, 0_42_56_34_12, human_walk_logbalance, 0, 3);
+
+[oploc1,crevice_9325]
+~shortcut_377_pair(42, 0_47_153_20_14, 0_47_153_27_14, human_into_sidestep, 0, 1);
+
+// CANDIDATE 81 Agility, 0 XP, both separately clicked spike tiles:
+// https://oldschool.runescape.wiki/w/Strange_floor_(Fremennik_Slayer_Dungeon)?oldid=14070459
+[oploc1,strange_floor_9326]
+if (coordx(loc_coord) = 2769) {
+    ~shortcut_377_pair(81, 0_43_156_16_18, 0_43_156_18_18, human_longjump, 0, 1);
+} else {
+    ~shortcut_377_pair(81, 0_43_156_21_19, 0_43_156_23_19, human_longjump, 0, 1);
+}
+
+// m40_52: raw plane 1 f10 includes LINK_BELOW (0x2), hence runtime 0.
+// CANDIDATE 33 Agility, 4 XP: Shortcuts oldid=2464237.
+[aploc1,log_balance_9328] ~shortcut_377_ardougne_log;
+[aploc1,log_balance_9329] ~shortcut_377_ardougne_log;
+[aploc1,log_balance_9330] ~shortcut_377_ardougne_log;
+
+[proc,shortcut_377_ardougne_log]
+~shortcut_377_pair(33, 0_40_52_38_8, 0_40_52_42_8, human_walk_logbalance, 40, 3);
+
+// CANDIDATE 65 Agility, 0 XP and Priest in Peril completion:
+// https://oldschool.runescape.wiki/w/Ornate_railing?oldid=15167927.
+// m53_54: the southern railing's immediate eastern tile is blocked cliff;
+// the lower path resumes at (3426,3478), not (3425,3476).
+[aploc1,ornate_railing]
+if (%priestperil < ^priestperil_complete) {
+    mes("You need to complete Priest in Peril to use this shortcut.");
+    return;
+}
+~shortcut_377_pair(65, 0_53_54_31_20, 0_53_54_34_22, human_into_sidestep, 0, 3);
+
+[oploc1,ornate_railing_9337]
+if (%priestperil < ^priestperil_complete) {
+    mes("You need to complete Priest in Peril to use this shortcut.");
+    return;
+}
+~shortcut_377_pair(65, 0_53_54_33_27, 0_53_54_33_28, human_into_sidestep, 0, 1);
+
+// CANDIDATE 46/66 Agility, 10 XP: Shortcuts oldid=2464237 and
+// https://oldschool.runescape.wiki/w/Jutting_wall_(Zanaris)?oldid=14519789.
+// Keep both advanced obstacles from m37_68; the second was removed in 2016.
+[oploc1,jutting_wall_12127]
+switch_coord (loc_coord) {
+    case 0_37_68_32_51 : ~shortcut_377_pair(46, 0_37_68_32_50, 0_37_68_32_52, human_into_sidestep, 100, 1);
+    case 0_37_68_40_43 : ~shortcut_377_pair(66, 0_37_68_40_42, 0_37_68_40_44, human_into_sidestep, 100, 1);
+    case 0_37_68_47_50 : ~shortcut_377_pair(66, 0_37_68_47_49, 0_37_68_47_51, human_into_sidestep, 100, 1);
+}
+
+// CANDIDATE 25 Agility, 0 XP; admission through the northern gate required:
+// https://oldschool.runescape.wiki/w/Low_fence?oldid=15016580.
+// Existing quest admission is myreque2_admitted, not quest completion.
+[oploc1,burgh_agility_shortcut_fence]
+if (%myreque_2_quest < ^myreque2_admitted) {
+    mes("You need to gain entry to Burgh de Rott before using this shortcut.");
+    return;
+}
+~shortcut_377_pair(25, 0_54_50_17_21, 0_54_50_18_21, human_jump_hurdle, 0, 1);
+
+[proc,shortcut_377_pair](int $level, coord $a, coord $b, seq $anim, int $xp, int $range)
+if (distance(coord, loc_coord) > $range) {
+    p_aprange($range);
+    return;
+}
+if (distance(coord, $a) <= distance(coord, $b)) {
+    ~shortcut_377_route($level, $a, $b, $anim, $xp);
+} else {
+    ~shortcut_377_route($level, $b, $a, $anim, $xp);
+}
+
+[proc,shortcut_377_route](int $level, coord $start, coord $end, seq $anim, int $xp)
+if (map_members = ^false) {
+    mes(^mes_members_feature);
+    return;
+}
+if (stat(agility) < $level) {
+    mes("You need an Agility level of <tostring($level)> to use this shortcut.");
+    return;
+}
+// Native bank alignment remains cancellable. No teleport through intervening
+// scenery and no protected force-walk from a distant or diagonal approach.
+if (coord ! $start) {
+    p_walk($start);
+    weakqueue*(shortcut_377_approach, 0)($level, $start, $end, $anim, $xp);
+    return;
+}
+p_arrivedelay;
+facesquare($end);
+if ($anim = human_walk_logbalance) {
+    ~set_readywalk_bas(human_walk_logbalance_ready, human_walk_logbalance);
+    ~forcemove($end);
+    ~update_bas;
+} else {
+    def_int $direction = ^exact_north;
+    if (coordx($end) > coordx($start)) $direction = ^exact_east;
+    else if (coordx($end) < coordx($start)) $direction = ^exact_west;
+    else if (coordz($end) < coordz($start)) $direction = ^exact_south;
+    // UNKNOWN engineering motion values, shared with the existing helpers.
+    def_int $animation_delay = 0;
+    def_int $movement_delay = 2;
+    def_int $start_cycle = 0;
+    def_int $end_cycle = 60;
+    if ($anim = human_steppingstonejump) {
+        def_int $step = 1;
+        if (coordx($end) < coordx($start)) $step = -1;
+        while (coord ! $end) {
+            def_coord $next = movecoord(coord, $step, 0, 0);
+            ~agility_exactmove($anim, $animation_delay, $movement_delay, coord, $next, $start_cycle, $end_cycle, $direction, false);
+        }
+    } else {
+        // Exact-move wire coordinates have no plane; settle a wall jump on
+        // the destination plane only after its animation, never on the wall.
+        def_coord $visual_end = movecoord($end, 0, calc(coordy($start) - coordy($end)), 0);
+        ~agility_exactmove($anim, $animation_delay, $movement_delay, $start, $visual_end, $start_cycle, $end_cycle, $direction, false);
+        if (coord ! $end) p_teleport($end);
+    }
+}
+stat_advance(agility, $xp);
+
+[queue,shortcut_377_approach](int $level, coord $start, coord $end, seq $anim, int $xp)
+~shortcut_377_route($level, $start, $end, $anim, $xp);

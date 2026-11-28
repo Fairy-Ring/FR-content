@@ -48,13 +48,13 @@ const cases = [
   { name: 'online-split-both-tasks', online: true, last: 'finisher', taskA: true, taskB: true, credit: [1, 1], xp: [40, 40], loot: true },
   { name: 'offline-hero-online-finisher', online: false, last: 'finisher', taskA: true, taskB: true, credit: [0, 1], xp: [0, 80], loot: false },
   { name: 'offline-hero-no-last-attacker', online: false, last: null, taskA: true, taskB: true, credit: [0, 0], xp: [0, 0], loot: false },
-  { name: 'no-slayer-category', npc: 'shade_level1', online: true, last: 'hero', taskA: true, taskB: true, credit: [0, 0], xp: [0, 0], loot: true },
+  { name: 'no-slayer-category', npc: 'highwayman', online: true, last: 'hero', taskA: true, taskB: true, credit: [0, 0], xp: [0, 0], loot: true },
   { name: 'online-split-only-hero-task', online: true, last: 'finisher', taskA: true, taskB: false, credit: [1, 0], xp: [40, 0], loot: true },
   { name: 'online-split-only-finisher-task', online: true, last: 'finisher', taskA: false, taskB: true, credit: [0, 1], xp: [0, 40], loot: true },
   { name: 'online-sole-no-task', online: true, last: 'hero', taskA: false, taskB: false, credit: [0, 0], xp: [0, 0], loot: true },
   { name: 'offline-hero-finisher-no-task', online: false, last: 'finisher', taskA: true, taskB: false, credit: [0, 0], xp: [0, 0], loot: false },
   { name: 'online-hero-no-last-attacker', online: true, last: null, taskA: true, taskB: true, credit: [1, 0], xp: [80, 0], loot: true },
-  { name: 'no-category-offline-hero', npc: 'shade_level1', online: false, last: 'finisher', taskA: true, taskB: true, credit: [0, 0], xp: [0, 0], loot: false }
+  { name: 'no-category-offline-hero', npc: 'highwayman', online: false, last: 'finisher', taskA: true, taskB: true, credit: [0, 0], xp: [0, 0], loot: false }
 ];
 let serial = 0;
 function player(online, task) {
@@ -141,7 +141,7 @@ function runCase(test, index) {
     check('NPC enters inactive respawn state', !npc.isActive && npc.lifecycleTick > 0, true);
     check('task count decrements', observed.credit, test.credit);
     check('Slayer XP in tenths', observed.xp, test.xp);
-    const expectedObjects = test.loot ? (test.npc ? ['shade_bones1'] : ['bones', 'raw_beef', 'cow_hide']).map(name => ({
+    const expectedObjects = test.loot ? (test.npc ? ['bones', 'black_cape'] : ['bones', 'raw_beef', 'cow_hide']).map(name => ({
       id: configs.ObjType.getId(name), count: 1, receiver: hero.hash64.toString()
     })).sort((a, b) => a.id - b.id) : [];
     check('one drop batch or existing offline-hero suppression', objects.sort((a, b) => a.id - b.id), expectedObjects);

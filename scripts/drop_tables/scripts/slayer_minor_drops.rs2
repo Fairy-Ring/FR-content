@@ -1,0 +1,212 @@
+// CANDIDATE: OSRS Wiki tables, adjusted to the 377 item set.
+// Harpie Bug Swarm: https://oldschool.runescape.wiki/w/Harpie_Bug_Swarm?oldid=15338388
+[ai_queue3,slayer_harpiebugswarm]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+
+~trail_mediumcluedrop(128, npc_coord);
+
+def_int $random = random(128);
+if ($random < 4) {
+    obj_add(npc_coord, steel_axe, 1, ^lootdrop_duration);
+} else if ($random < 8) {
+    obj_add(npc_coord, steel_full_helm, 1, ^lootdrop_duration);
+} else if ($random < 11) {
+    obj_add(npc_coord, staff_of_fire, 1, ^lootdrop_duration);
+} else if ($random < 13) {
+    obj_add(npc_coord, mithril_chainbody, 1, ^lootdrop_duration);
+} else if ($random < 14) {
+    obj_add(npc_coord, adamant_med_helm, 1, ^lootdrop_duration);
+} else if ($random < 15) {
+    obj_add(npc_coord, steel_armoured_boots, 1, ^lootdrop_duration);
+} else if ($random < 35) {
+    obj_add(npc_coord, firerune, 30, ^lootdrop_duration);
+} else if ($random < 43) {
+    obj_add(npc_coord, firerune, 60, ^lootdrop_duration);
+} else if ($random < 48) {
+    obj_add(npc_coord, chaosrune, 15, ^lootdrop_duration);
+} else if ($random < 51) {
+    obj_add(npc_coord, deathrune, 3, ^lootdrop_duration);
+} else if ($random < 76) {
+    obj_add(npc_coord, coins, 40, ^lootdrop_duration);
+} else if ($random < 96) {
+    obj_add(npc_coord, coins, 160, ^lootdrop_duration);
+} else if ($random < 106) {
+    obj_add(npc_coord, coins, 230, ^lootdrop_duration);
+} else if ($random < 113) {
+    obj_add(npc_coord, coins, 30, ^lootdrop_duration);
+} else if ($random < 115) {
+    obj_add(npc_coord, coins, 490, ^lootdrop_duration);
+} else if ($random < 123) {
+    obj_add(npc_coord, gold_ore, 1, ^lootdrop_duration);
+} else if ($random < 125) {
+    obj_add(npc_coord, jug_wine, 1, ^lootdrop_duration);
+} else if ($random < 128) {
+    obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
+}
+
+// Killerwatt: https://oldschool.runescape.wiki/w/Killerwatt?oldid=15394573
+// Undo the documented 19 August 2026 coin-to-energy-potion replacement; omit air diamonds.
+// Both forms die here: combat changes the ball into slayer_killerwatt.
+[ai_queue3,slayer_killerwatt_ball] @killerwatt_drops;
+[ai_queue3,slayer_killerwatt] @killerwatt_drops;
+
+[label,killerwatt_drops]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+
+obj_add(npc_coord, ashes, 1, ^lootdrop_duration);
+
+if (random(512) = 0) {
+    obj_add(npc_coord, mystic_fire_staff, 1, ^lootdrop_duration);
+    return;
+}
+
+def_int $random = random(139);
+if ($random < 2) {
+    obj_add(npc_coord, staff_of_fire, 1, ^lootdrop_duration);
+} else if ($random < 4) {
+    obj_add(npc_coord, staff_of_air, 1, ^lootdrop_duration);
+} else if ($random < 5) {
+    obj_add(npc_coord, fire_battlestaff, 1, ^lootdrop_duration);
+} else if ($random < 6) {
+    obj_add(npc_coord, air_battlestaff, 1, ^lootdrop_duration);
+} else if ($random < 17) {
+    obj_add(npc_coord, naturerune, 8, ^lootdrop_duration);
+} else if ($random < 26) {
+    obj_add(npc_coord, chaosrune, 4, ^lootdrop_duration);
+} else if ($random < 34) {
+    obj_add(npc_coord, firerune, 45, ^lootdrop_duration);
+} else if ($random < 39) {
+    obj_add(npc_coord, firerune, 18, ^lootdrop_duration);
+} else if ($random < 42) {
+    obj_add(npc_coord, airrune, 5, ^lootdrop_duration);
+} else if ($random < 45) {
+    obj_add(npc_coord, deathrune, 2, ^lootdrop_duration);
+} else if ($random < 47) {
+    obj_add(npc_coord, airrune, 17, ^lootdrop_duration);
+} else if ($random < 49) {
+    obj_add(npc_coord, steamrune, 2, ^lootdrop_duration);
+} else if ($random < 51) {
+    obj_add(npc_coord, mcannonball, 3, ^lootdrop_duration);
+} else if ($random < 52) {
+    obj_add(npc_coord, naturerune, 37, ^lootdrop_duration);
+} else if ($random < 87) {
+    obj_add(npc_coord, ~randomherb, ^lootdrop_duration);
+} else if ($random < 98) {
+    obj_add(npc_coord, coins, 200, ^lootdrop_duration);
+} else if ($random < 102) {
+    obj_add(npc_coord, coins, 11, ^lootdrop_duration);
+} else if ($random < 103) {
+    obj_add(npc_coord, coins, 127, ^lootdrop_duration);
+} else if ($random < 132) {
+    obj_add(npc_coord, coins, 44, ^lootdrop_duration);
+} else if ($random < 133) {
+    obj_add(npc_coord, fire_orb, 2, ^lootdrop_duration);
+} else if ($random < 134) {
+    obj_add(npc_coord, soda_ash, 4, ^lootdrop_duration);
+} else if ($random < 139) {
+    obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
+}
+
+// Cave bug (level 6 only): https://oldschool.runescape.wiki/w/Cave_bug?oldid=15403303
+// No guaranteed bones; 48/128 slots are explicitly nothing.
+[ai_queue3,swamp_cave_bug]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+
+def_int $random = random(128);
+if ($random < 2) {
+    obj_add(npc_coord, earthrune, 6, ^lootdrop_duration);
+} else if ($random < 7) {
+    obj_add(npc_coord, waterrune, 8, ^lootdrop_duration);
+} else if ($random < 12) {
+    obj_add(npc_coord, naturerune, 1, ^lootdrop_duration);
+} else if ($random < 13) {
+    obj_add(npc_coord, naturerune, 2, ^lootdrop_duration);
+} else if ($random < 29) {
+    obj_add(npc_coord, unidentified_guam, 1, ^lootdrop_duration);
+} else if ($random < 52) {
+    obj_add(npc_coord, ~randomherb, ^lootdrop_duration);
+} else if ($random < 54) {
+    obj_add(npc_coord, unicorn_horn_dust, 1, ^lootdrop_duration);
+} else if ($random < 56) {
+    obj_add(npc_coord, eye_of_newt, 1, ^lootdrop_duration);
+} else if ($random < 57) {
+    obj_add(npc_coord, limpwurt_root, 1, ^lootdrop_duration);
+} else if ($random < 58) {
+    obj_add(npc_coord, snape_grass, 1, ^lootdrop_duration);
+} else if ($random < 60) {
+    obj_add(npc_coord, red_spiders_eggs, 1, ^lootdrop_duration);
+} else if ($random < 68) {
+    obj_add(npc_coord, coins, 3, ^lootdrop_duration);
+} else if ($random < 71) {
+    obj_add(npc_coord, coins, 8, ^lootdrop_duration);
+} else if ($random < 74) {
+    obj_add(npc_coord, tinderbox, 1, ^lootdrop_duration);
+} else if ($random < 75) {
+    obj_add(npc_coord, candle_lantern_empty, 1, ^lootdrop_duration);
+} else if ($random < 80) {
+    obj_add(npc_coord, unlit_candle, 1, ^lootdrop_duration);
+}
+
+// Cave slime: https://oldschool.runescape.wiki/w/Cave_slime?oldid=15395806
+[ai_queue3,swamp_cave_slime]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+
+obj_add(npc_coord, swamp_tar, add(1, random(6)), ^lootdrop_duration);
+~trail_easycluedrop(128, npc_coord);
+
+def_int $random = random(128);
+if ($random < 3) {
+    obj_add(npc_coord, bronze_axe, 1, ^lootdrop_duration);
+} else if ($random < 10) {
+    obj_add(npc_coord, iron_sword, 1, ^lootdrop_duration);
+} else if ($random < 11) {
+    obj_add(npc_coord, bronze_full_helm, 1, ^lootdrop_duration);
+} else if ($random < 13) {
+    obj_add(npc_coord, iron_kiteshield, 1, ^lootdrop_duration);
+} else if ($random < 14) {
+    obj_add(npc_coord, iron_armoured_boots, 1, ^lootdrop_duration);
+} else if ($random < 19) {
+    obj_add(npc_coord, waterrune, 15, ^lootdrop_duration);
+} else if ($random < 22) {
+    obj_add(npc_coord, earthrune, 5, ^lootdrop_duration);
+} else if ($random < 29) {
+    obj_add(npc_coord, coins, 1, ^lootdrop_duration);
+} else if ($random < 59) {
+    obj_add(npc_coord, coins, 4, ^lootdrop_duration);
+} else if ($random < 98) {
+    obj_add(npc_coord, coins, 10, ^lootdrop_duration);
+} else if ($random < 108) {
+    obj_add(npc_coord, coins, 22, ^lootdrop_duration);
+} else if ($random < 110) {
+    obj_add(npc_coord, coins, 46, ^lootdrop_duration);
+} else if ($random < 121) {
+    obj_add(npc_coord, torch_unlit, 1, ^lootdrop_duration);
+} else if ($random < 122) {
+    obj_add(npc_coord, oil_lantern_frame, 1, ^lootdrop_duration);
+} else if ($random < 124) {
+    obj_add(npc_coord, gold_bar, 1, ^lootdrop_duration);
+} else if ($random < 128) {
+    obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
+}
+
+// Crocodile before the 2025 herb addition: bones only, no elite clues.
+// https://oldschool.runescape.wiki/w/Crocodile?oldid=14855264
+[ai_queue3,ics_little_croc]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+
+obj_add(npc_coord, bones, 1, ^lootdrop_duration);

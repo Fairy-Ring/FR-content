@@ -1,0 +1,95 @@
+// CANDIDATE: OSRS Wiki Turoth before the 2026 necklace addition; remove the 2014 sword.
+// https://oldschool.runescape.wiki/w/Turoth?oldid=15303492
+// CANDIDATE rare seeds: pre-Farming-Guild rare allotment table, without later seeds.
+// https://oldschool.runescape.wiki/w/Drop_table?oldid=6356717
+[ai_queue3,slayer_turoth] @turoth_drops;
+[ai_queue3,slayer_turoth_baby] @turoth_drops;
+[ai_queue3,slayer_turoth_child] @turoth_drops;
+[ai_queue3,slayer_turoth_dad] @turoth_drops;
+[ai_queue3,slayer_turoth_dad2] @turoth_drops;
+[ai_queue3,slayer_turoth_dad3] @turoth_drops;
+[ai_queue3,slayer_turoth_mum] @turoth_drops;
+
+[label,turoth_drops]
+gosub(npc_default_death);
+if (npc_findhero = ^false) {
+    return;
+}
+
+~trail_hardcluedrop(128, npc_coord);
+
+if (random(512) = 0) {
+    obj_add(npc_coord, mystic_robe_bottom_light, 1, ^lootdrop_duration);
+    return;
+}
+
+def_int $random = random(128);
+if ($random < 7) {
+    obj_add(npc_coord, steel_platelegs, 1, ^lootdrop_duration);
+} else if ($random < 10) {
+    obj_add(npc_coord, mithril_axe, 1, ^lootdrop_duration);
+} else if ($random < 11) {
+    obj_add(npc_coord, mithril_kiteshield, 1, ^lootdrop_duration);
+} else if ($random < 12) {
+    obj_add(npc_coord, adamant_full_helm, 1, ^lootdrop_duration);
+} else if ($random < 13) {
+    obj_add(npc_coord, rune_dagger, 1, ^lootdrop_duration);
+} else if ($random < 19) {
+    obj_add(npc_coord, lawrune, 3, ^lootdrop_duration);
+} else if ($random < 24) {
+    obj_add(npc_coord, naturerune, 15, ^lootdrop_duration);
+} else if ($random < 25) {
+    obj_add(npc_coord, naturerune, 37, ^lootdrop_duration);
+} else if ($random < 56) {
+    def_int $herb_roll = random(31);
+    def_int $herbs = 1;
+    if ($herb_roll >= 25) {
+        $herbs = 3;
+    } else if ($herb_roll >= 15) {
+        $herbs = 2;
+    }
+    while ($herbs > 0) {
+        obj_add(npc_coord, ~randomherb, ^lootdrop_duration);
+        $herbs = sub($herbs, 1);
+    }
+} else if ($random < 74) {
+    obj_add(npc_coord, ~turoth_rare_seed, ^lootdrop_duration);
+} else if ($random < 81) {
+    obj_add(npc_coord, limpwurt_root, 1, ^lootdrop_duration);
+} else if ($random < 110) {
+    obj_add(npc_coord, coins, 44, ^lootdrop_duration);
+} else if ($random < 122) {
+    obj_add(npc_coord, coins, 132, ^lootdrop_duration);
+} else if ($random < 123) {
+    obj_add(npc_coord, coins, 440, ^lootdrop_duration);
+} else if ($random < 128) {
+    obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
+}
+
+[proc,turoth_rare_seed]()(namedobj, int)
+def_int $random = random(125);
+if ($random < 27) {
+    return (toadflax_seed, 1);
+} else if ($random < 45) {
+    return (irit_seed, 1);
+} else if ($random < 63) {
+    return (belladonna_seed, 1);
+} else if ($random < 76) {
+    return (poisonivy_bush_seed, 1);
+} else if ($random < 88) {
+    return (cactus_seed, 1);
+} else if ($random < 100) {
+    return (avantoe_seed, 1);
+} else if ($random < 109) {
+    return (kwuarm_seed, 1);
+} else if ($random < 115) {
+    return (snapdragon_seed, 1);
+} else if ($random < 119) {
+    return (cadantine_seed, 1);
+} else if ($random < 122) {
+    return (lantadyme_seed, 1);
+} else if ($random < 124) {
+    return (dwarf_weed_seed, 1);
+} else if ($random < 125) {
+    return (torstol_seed, 1);
+}

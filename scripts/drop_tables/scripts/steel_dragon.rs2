@@ -1,0 +1,62 @@
+// CANDIDATE: OSRS Wiki Steel dragon, 2007-base fallback with later items removed.
+// https://oldschool.runescape.wiki/w/Steel_dragon?oldid=15365305
+// No visage, modern keys, elite clues, or post-cutoff crossbow limbs/bolts.
+// Their 14/128 common slots remain empty: no invented 377 replacement.
+// Dragon med helms use the shared ultra-rare table, not a new direct roll.
+[ai_queue3,steel_dragon]
+gosub(npc_default_death);
+if (npc_findhero = ^false) {
+    return;
+}
+
+obj_add(npc_coord, steel_bar, 5, ^lootdrop_duration);
+
+~trail_hardcluedrop(64, npc_coord);
+
+if (random(256) = 0) {
+    if (random(2) = 0) {
+        obj_add(npc_coord, dragon_platelegs, 1, ^lootdrop_duration);
+    } else {
+        obj_add(npc_coord, dragon_plateskirt, 1, ^lootdrop_duration);
+    }
+    return;
+}
+
+def_int $random = random(128);
+if ($random < 7) {
+    obj_add(npc_coord, rune_dart_p, 12, ^lootdrop_duration);
+} else if ($random < 11) {
+    obj_add(npc_coord, rune_mace, 1, ^lootdrop_duration);
+} else if ($random < 13) {
+    obj_add(npc_coord, adamant_kiteshield, 1, ^lootdrop_duration);
+} else if ($random < 16) {
+    obj_add(npc_coord, rune_knife, 7, ^lootdrop_duration);
+} else if ($random < 18) {
+    obj_add(npc_coord, rune_axe, 1, ^lootdrop_duration);
+} else if ($random < 19) {
+    obj_add(npc_coord, rune_full_helm, 1, ^lootdrop_duration);
+} else if ($random < 38) {
+    obj_add(npc_coord, bloodrune, 20, ^lootdrop_duration);
+} else if ($random < 58) {
+    obj_add(npc_coord, rune_javelin, 7, ^lootdrop_duration);
+} else if ($random < 63) {
+    obj_add(npc_coord, soulrune, 5, ^lootdrop_duration);
+} else if ($random < 80) {
+    obj_add(npc_coord, coins, 470, ^lootdrop_duration);
+} else if ($random < 85) {
+    obj_add(npc_coord, coins, 650, ^lootdrop_duration);
+} else if ($random < 98) {
+    obj_add(npc_coord, 3dose2attack, 1, ^lootdrop_duration);
+} else if ($random < 101) {
+    obj_add(npc_coord, runite_bar, 1, ^lootdrop_duration);
+} else if ($random < 104) {
+    obj_add(npc_coord, 2dose2defense, 1, ^lootdrop_duration);
+} else if ($random < 105) {
+    obj_add(npc_coord, curry, 1, ^lootdrop_duration);
+} else if ($random < 106) {
+    obj_add(npc_coord, curry, 2, ^lootdrop_duration);
+} else if ($random < 110) {
+    obj_add(npc_coord, ~ultrarare_getitem, ^lootdrop_duration);
+} else if ($random < 114) {
+    obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
+}

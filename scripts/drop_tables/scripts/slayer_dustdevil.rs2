@@ -1,0 +1,54 @@
+// CANDIDATE: OSRS Wiki Dust devil before the 15 September 2016 loot rework.
+// https://oldschool.runescape.wiki/w/Dust_devil?oldid=2522716
+// Keep the 110/128 explicitly weighted common slots and 1/32768 chainbody.
+// UNKNOWN: 11/128 gem access inferred from the later table; six slots remain empty.
+// https://oldschool.runescape.wiki/w/Dust_devil?oldid=15386431
+// No post-rework gear/rune buffs, Catacombs tertiary, or modern keys.
+[ai_queue3,slayer_dustdevil]
+gosub(npc_default_death);
+if (npc_findhero = ^false) {
+    return;
+}
+
+def_int $random = random(128);
+if ($random < 5) {
+    obj_add(npc_coord, rune_arrow, 12, ^lootdrop_duration);
+} else if ($random < 8) {
+    obj_add(npc_coord, steel_axe, 1, ^lootdrop_duration);
+} else if ($random < 10) {
+    obj_add(npc_coord, red_dragon_vambraces, 1, ^lootdrop_duration);
+} else if ($random < 11) {
+    obj_add(npc_coord, earth_battlestaff, 1, ^lootdrop_duration);
+} else if ($random < 12) {
+    obj_add(npc_coord, rune_dagger, 1, ^lootdrop_duration);
+} else if ($random < 22) {
+    obj_add(npc_coord, firerune, 150, ^lootdrop_duration);
+} else if ($random < 29) {
+    obj_add(npc_coord, chaosrune, 5, ^lootdrop_duration);
+} else if ($random < 33) {
+    obj_add(npc_coord, soulrune, 5, ^lootdrop_duration);
+} else if ($random < 34) {
+    obj_add(npc_coord, firerune, 37, ^lootdrop_duration);
+} else if ($random < 35) {
+    obj_add(npc_coord, soulrune, 2, ^lootdrop_duration);
+} else if ($random < 54) {
+    obj_add(npc_coord, ~randomherb, ^lootdrop_duration);
+} else if ($random < 94) {
+    obj_add(npc_coord, coins, 60, ^lootdrop_duration);
+} else if ($random < 100) {
+    obj_add(npc_coord, coins, 25, ^lootdrop_duration);
+} else if ($random < 104) {
+    obj_add(npc_coord, ugthanki_kebab, add(1, random(2)), ^lootdrop_duration);
+} else if ($random < 106) {
+    obj_add(npc_coord, coins, 300, ^lootdrop_duration);
+} else if ($random < 109) {
+    obj_add(npc_coord, mithril_bar, 1, ^lootdrop_duration);
+} else if ($random < 110) {
+    obj_add(npc_coord, coins, 50, ^lootdrop_duration);
+} else if ($random < 121) {
+    obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
+} else if ($random < 122) {
+    if (random(256) = 0) {
+        obj_add(npc_coord, dragon_chainbody, 1, ^lootdrop_duration);
+    }
+}
