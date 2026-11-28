@@ -46,6 +46,9 @@ if($total = 0) {
     cleartimer(macro_cube_add);
     return;
 }
+if (%macro_event > 0) {
+    return;
+}
 ~try_add_macro_cube;
 mes("Oh dear, you have taken so long that the cube has replicated.");
 mes("You will need to solve this one too to get the reward.");
@@ -60,6 +63,9 @@ def_int $free_slot = -1;
 
 if($total = 0) {
     cleartimer(macro_cube_split);
+}
+if (%macro_event > 0) {
+    return;
 }
 
 if($total < 2) {
@@ -227,15 +233,15 @@ def_int $correct_number = 0;
 
 switch_int($correct_answer) {
     case 0 :
-        %macro_transmit = 0;
+        %macro_cube_answer = 0;
         $correct_shape = $center_shape_name;
         $correct_number = $num_1;
     case 1 :
-        %macro_transmit = 1;
+        %macro_cube_answer = 1;
         $correct_shape = $side_shape_name;
         $correct_number = $num_2;
     case 2 :
-        %macro_transmit = 2;
+        %macro_cube_answer = 2;
         $correct_shape = $top_shape_name;
         $correct_number = $num_3;
 }
@@ -276,7 +282,7 @@ if_setrotation(macro_cube:top_number_model, $x_speed, $y_speed);
 
 [if_button,macro_cube:answer_button1]
 if_close;
-if(%macro_transmit = 0) {
+if(%macro_cube_answer = 0) {
     ~macro_cube_success;
 } else {
     ~macro_cube_question_fail;
@@ -284,7 +290,7 @@ if(%macro_transmit = 0) {
 
 [if_button,macro_cube:answer_button2]
 if_close;
-if(%macro_transmit = 1) {
+if(%macro_cube_answer = 1) {
     ~macro_cube_success;
 } else {
     ~macro_cube_question_fail;
@@ -292,7 +298,7 @@ if(%macro_transmit = 1) {
 
 [if_button,macro_cube:answer_button3]
 if_close;
-if(%macro_transmit = 2) {
+if(%macro_cube_answer = 2) {
     ~macro_cube_success;
 } else {
     ~macro_cube_question_fail;
@@ -300,16 +306,21 @@ if(%macro_transmit = 2) {
 
 [proc,macro_cube_question_fail]
 if (inv_total(inv, macro_cube) = 0) return;
-mes("Oh dear, you have answered the question incorrectly and so the cube has");
-mes("replicated.");
-mes("You will need to solve this one too to get the reward.");
-~try_add_macro_cube;
+// CANDIDATE: OSRS Wiki Strange_box (r15403472) — answering wrongly while full does not stack boxes.
+if (inv_freespace(inv) > 0) {
+    mes("Oh dear, you have answered the question incorrectly and so the cube has");
+    mes("replicated.");
+    mes("You will need to solve this one too to get the reward.");
+    ~try_add_macro_cube;
+}
 
 [proc,macro_cube_success]
 if (inv_total(inv, macro_cube) = 0) return;
 inv_del(inv, macro_cube, 1);
 def_int $total = inv_total(inv, macro_cube);
 if($total > 0) {
+    // UNKNOWN engineering pacing: reset the 90s replication timer on each solved cube.
+    settimer(macro_cube_add, ^macro_cube_replication_ticks);
     mes("You have completed this cube, but there are more for you to do.");
     mes("You will need to solve them too to get the reward.");
 } else {

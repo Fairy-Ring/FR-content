@@ -1,0 +1,4 @@
+// UNKNOWN engineering per-session Strange Box answer index in original server-only slot 434.
+// Kept separate from %macro_transmit so opening a Strange Box cannot clobber active random-event arena state.
+[macro_cube_answer]
+scope=temp

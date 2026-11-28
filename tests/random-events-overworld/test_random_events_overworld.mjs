@@ -583,7 +583,7 @@ for (let actor = 0; actor < 3; actor++) for (let answer = 0; answer < 3; answer+
   assert.deepEqual(inventory(p), after, 'replayed answer cannot reward twice');
 });
 for (const timeout of [false, true]) check(`Certer ${timeout ? 'timeout' : 'wrong answer'} notes certable slots without loss`, () => {
-  const p = player(); give(p, 'logs', 2); give(p, 'bronze_dagger'); give(p, 'coins', 701); give(p, 'macro_cube');
+  const p = player(); give(p, 'logs', 2); give(p, 'bronze_dagger'); give(p, 'coins', 701); give(p, 'macro_genilamp');
   p.invAdd(inv, types.ObjType.get(obj('logs')).certlink, 3); // A pre-existing note stack must merge without loss or becoming unnoted.
   const n = spawn(p, 13);
   const before = p.getInventory(inv).items.map(item => item ? { ...item } : null);
@@ -652,6 +652,45 @@ check('Strange Box native wrong/correct answers replicate and reward only after 
   assert.equal(count(p, 'macro_cube'), 0); assert(inventory(p).some(Boolean), 'last solve grants one reward');
   for (const name of ['macro_cube_add', 'macro_cube_split']) assert(!p.timers.has(packed(`[timer,${name}]`).id));
   const after = inventory(p); run(p, '[proc,macro_cube_success]'); assert.deepEqual(inventory(p), after, 'replay without a cube cannot mint a reward');
+});
+check('Strange Box blocks concurrent random events, pauses timers during active events, preserves macro_transmit, resets timer on solve, and does not stack on full-inv wrong answer', () => {
+  const p = player(); give(p, 'macro_cube');
+  assert.equal(run(p, '[proc,macro_event_allowed]').intStack[0], 0, 'carrying a Strange Box blocks a second random event');
+  // Active random event pauses both replication and stack splitting.
+  p.setVar(v('macro_event'), 15);
+  p.setVar(v('macro_transmit'), 0x123456);
+  run(p, '[timer,macro_cube_add]');
+  assert.equal(count(p, 'macro_cube'), 1, 'macro_cube_add pauses while another random event is active');
+  give(p, 'macro_cube', 2);
+  run(p, '[timer,macro_cube_split]');
+  assert.equal(inventory(p).filter(item => item?.name === 'macro_cube').length, 1, 'macro_cube_split pauses while another random event is active');
+  // Opening and solving Strange Box never clobbers %macro_transmit.
+  const open = () => draws({ '[proc,macro_cube_open]': [0, 1, 2, 1, 2, 3, 0, 2] }, () => { assert(held(p, 'macro_cube', 1)); advance(p, p.activeScript ?? { execution: ScriptState.FINISHED }); });
+  const addTimerId = packed('[timer,macro_cube_add]').id;
+  open();
+  assert.equal(p.getVar(v('macro_transmit')), 0x123456, 'opening Strange Box leaves %macro_transmit untouched');
+  assert.equal(p.getVar(v('macro_cube_answer')), 2, 'answer index is stored in dedicated temp slot %macro_cube_answer');
+  const beforeTick = World.currentTick;
+  World.currentTick = beforeTick + 100;
+  assert(button(p, 'macro_cube:answer_button3'));
+  assert.equal(count(p, 'macro_cube'), 2, 'correct answer removes one cube');
+  assert.equal(p.getVar(v('macro_transmit')), 0x123456, 'answering Strange Box leaves %macro_transmit untouched');
+  const resetTimer = p.timers.get(addTimerId);
+  assert(resetTimer, 'macro_cube_add timer remains active while cubes remain');
+  assert.equal(resetTimer.clock, World.currentTick, 'solving a cube resets the 90s replication clock');
+  assert.equal(resetTimer.interval, 150, 'replication interval stays 150 ticks (90s)');
+  // Clear active event and verify admission restores once all boxes are gone.
+  p.setVar(v('macro_event'), 0);
+  open(); assert(button(p, 'macro_cube:answer_button3'));
+  open(); assert(button(p, 'macro_cube:answer_button3'));
+  assert.equal(count(p, 'macro_cube'), 0);
+  assert.equal(run(p, '[proc,macro_event_allowed]').intStack[0], 1, 'clearing all Strange Boxes re-enables random-event admission');
+  // Wrong answer when inventory is completely full does not stack additional boxes.
+  const full = player(); give(full, 'logs', 27); give(full, 'macro_cube');
+  assert.equal(full.invFreeSpace(inv), 0);
+  draws({ '[proc,macro_cube_open]': [0, 1, 2, 1, 2, 3, 0, 2] }, () => { assert(held(full, 'macro_cube', 1)); advance(full, full.activeScript ?? { execution: ScriptState.FINISHED }); });
+  assert(button(full, 'macro_cube:answer_button1'));
+  assert.equal(count(full, 'macro_cube'), 1, 'wrong answer with full inventory does not stack a new box');
 });
 for (const carrying of [false, true]) check(`real login ${carrying ? 'restores owned box timers' : 'removes unqualified box timers'}`, () => {
   const p = player();
