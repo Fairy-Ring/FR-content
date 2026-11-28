@@ -1,8 +1,5 @@
-// CANDIDATE Cooking Guild pie shop: _unpack/727/all.inv [shop_pies].
-// UNKNOWN talk transcript omitted; both Talk-to and Trade open the pie shop directly.
-
-[opnpc1,merchant_pies]
-~openshop(shop_pies, 600, 1000, 20, "Pie Shop.");
+// CANDIDATE Cooking Guild Trade shop: _unpack/727/all.inv [shop_pies].
+// Title and multipliers (buy 550 / sell 1000 / delta 10): OSRS Wiki Pie Shop (r14991853).
 
 [opnpc3,merchant_pies]
-~openshop(shop_pies, 600, 1000, 20, "Pie Shop.");
+~openshop(shop_pies, 550, 1000, 10, "Pie Shop");

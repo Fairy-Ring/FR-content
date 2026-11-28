@@ -7,11 +7,9 @@ if (%feud_var < ^feud_started) return;
 ~chatnpc("<p,neutral>Welcome to my discount camel store. Can I help you with anything?");
 @feud_camel_menu;
 
-// Trade option routes to the camel store conversation (no shop inventory).
+// CANDIDATE Trade refusal: OSRS Wiki "Ali the Camel Man" (Trade option added 15 Aug 2005 prints "Nothing interesting happens.").
 [opnpc3,feud_ali_the_discount_camel_seller]
-if (%feud_var < ^feud_started) return;
-~chatnpc("<p,neutral>Welcome to my discount camel store. Can I help you with anything?");
-@feud_camel_menu;
+mes("Nothing interesting happens.");
 
 [label,feud_camel_menu]
 def_int $m = 0;

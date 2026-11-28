@@ -8,10 +8,7 @@ switch_int(~p_choice2("Yes please.", 1, "No thank you.", 2)) {
         ~chatplayer("<p,neutral>No thank you.");
 } 
 
-// CANDIDATE shop stock: _unpack/727/all.inv [magicguildshop2].
-// UNKNOWN talk transcript omitted; both Talk-to and Trade open the robe shop directly.
-[opnpc1,magic_store_owner2]
-~openshop(magicguildshop2, 600, 1000, 20, "Magic Guild Store - Mystic Robes.");
-
+// CANDIDATE Wizards' Guild robe store: _unpack/727/all.inv [magicguildshop2].
+// Title and multipliers (buy 600 / sell 1000 / delta 1): OSRS Wiki Magic Guild Store (r15318676).
 [opnpc3,magic_store_owner2]
-~openshop(magicguildshop2, 600, 1000, 20, "Magic Guild Store - Mystic Robes.");
+~openshop(magicguildshop2, 600, 1000, 1, "Magic Guild Store");

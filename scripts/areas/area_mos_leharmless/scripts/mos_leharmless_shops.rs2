@@ -1,30 +1,35 @@
-// CANDIDATE Mos Le'Harmless shops: _unpack/727/all.inv [charleyshop], [smithsshop], [joeshop], [mikeshop].
-// Harpoon Joe and Mama La'Fiette share [joeshop] per OSRS Wiki The Other Inn. (oldid=15353346).
-// UNKNOWN talk / Book o' Piracy refusal transcripts omitted; opens each shop directly (favourable default).
+// CANDIDATE Mos Le'Harmless Trade shops: _unpack/727/all.inv [charleyshop], [smithsshop], [joeshop], [mikeshop].
+// Titles and multipliers (buy 600 / sell 1000 / delta 20): OSRS Wiki Two Feet Charley's Fish Shop. (r15297842),
+// Smithing Smith's Shop. (r15318786), Harpoon Joe's House of 'Rum'. (r15295194), The Other Inn. (r15295192) & Mama (r15353346),
+// Dodgy Mike's Second Hand Clothing. (r15297840).
+// CANDIDATE inference: Mama shares [joeshop] (single cache inv with matching stock on both pages).
+// CANDIDATE gate: carrying Book o' piracy (fever_piracy_book) is required to trade on Mos Le'Harmless (OSRS Wiki Book o' Piracy r15365438);
+// exact unintelligible pirate-slang refusal wording is UNKNOWN and omitted.
 
-[opnpc1,fever_pirate_two_feet_charley]
-~openshop(charleyshop, 600, 1000, 20, "Two Feet Charley's Fish Shop.");
+[proc,mos_leharmless_can_trade]()(boolean)
+if (inv_total(inv, fever_piracy_book) > 0) {
+    return (true);
+}
+return (false);
 
 [opnpc3,fever_pirate_two_feet_charley]
+if (~mos_leharmless_can_trade = false) return;
 ~openshop(charleyshop, 600, 1000, 20, "Two Feet Charley's Fish Shop.");
 
-[opnpc1,fever_smithing_smith]
-~openshop(smithsshop, 600, 1000, 20, "Smith's Smithing Shop.");
-
-[opnpc3,fever_smithing_smith]
-~openshop(smithsshop, 600, 1000, 20, "Smith's Smithing Shop.");
-
-[opnpc1,fever_harpoon_joe]
-~openshop(joeshop, 600, 1000, 20, "Harpoon Joe's House of 'Rum'.");
-
-[opnpc3,fever_harpoon_joe]
-~openshop(joeshop, 600, 1000, 20, "Harpoon Joe's House of 'Rum'.");
-
-[apnpc1,fever_harpoon_joe]
+[apnpc3,fever_pirate_two_feet_charley]
 if (npc_range(coord) > 2) {
     p_aprange(2);
     return;
 }
+if (~mos_leharmless_can_trade = false) return;
+~openshop(charleyshop, 600, 1000, 20, "Two Feet Charley's Fish Shop.");
+
+[opnpc3,fever_smithing_smith]
+if (~mos_leharmless_can_trade = false) return;
+~openshop(smithsshop, 600, 1000, 20, "Smithing Smith's Shop.");
+
+[opnpc3,fever_harpoon_joe]
+if (~mos_leharmless_can_trade = false) return;
 ~openshop(joeshop, 600, 1000, 20, "Harpoon Joe's House of 'Rum'.");
 
 [apnpc3,fever_harpoon_joe]
@@ -32,19 +37,11 @@ if (npc_range(coord) > 2) {
     p_aprange(2);
     return;
 }
+if (~mos_leharmless_can_trade = false) return;
 ~openshop(joeshop, 600, 1000, 20, "Harpoon Joe's House of 'Rum'.");
 
-[opnpc1,fever_mama_la_fiette]
-~openshop(joeshop, 600, 1000, 20, "The Other Inn.");
-
 [opnpc3,fever_mama_la_fiette]
-~openshop(joeshop, 600, 1000, 20, "The Other Inn.");
-
-[apnpc1,fever_mama_la_fiette]
-if (npc_range(coord) > 2) {
-    p_aprange(2);
-    return;
-}
+if (~mos_leharmless_can_trade = false) return;
 ~openshop(joeshop, 600, 1000, 20, "The Other Inn.");
 
 [apnpc3,fever_mama_la_fiette]
@@ -52,10 +49,17 @@ if (npc_range(coord) > 2) {
     p_aprange(2);
     return;
 }
+if (~mos_leharmless_can_trade = false) return;
 ~openshop(joeshop, 600, 1000, 20, "The Other Inn.");
 
-[opnpc1,fever_dodgy_mike]
+[opnpc3,fever_dodgy_mike]
+if (~mos_leharmless_can_trade = false) return;
 ~openshop(mikeshop, 600, 1000, 20, "Dodgy Mike's Second Hand Clothing.");
 
-[opnpc3,fever_dodgy_mike]
+[apnpc3,fever_dodgy_mike]
+if (npc_range(coord) > 2) {
+    p_aprange(2);
+    return;
+}
+if (~mos_leharmless_can_trade = false) return;
 ~openshop(mikeshop, 600, 1000, 20, "Dodgy Mike's Second Hand Clothing.");

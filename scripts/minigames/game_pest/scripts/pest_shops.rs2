@@ -1,20 +1,12 @@
-// CANDIDATE Pest Control Outpost shops: _unpack/727/all.inv [pest_archery_store], [pest_rune_store], [pest_general_store].
-// UNKNOWN talk transcripts omitted; both Talk-to and Trade open each shop directly.
-
-[opnpc1,pest_squire_rangeshop]
-~openshop(pest_archery_store, 600, 1000, 20, "Void Knight Archery Store.");
+// CANDIDATE Pest Control Outpost Trade shops: _unpack/727/all.inv [pest_archery_store], [pest_rune_store], [pest_general_store].
+// Titles and multipliers: OSRS Wiki Void Knight Archery Store (r14991762: 600/1000/1),
+// Void Knight Magic Store (r15318841: 600/1000/1), Void Knight General Store (r15318839: 400/1300/3).
 
 [opnpc3,pest_squire_rangeshop]
-~openshop(pest_archery_store, 600, 1000, 20, "Void Knight Archery Store.");
-
-[opnpc1,pest_squire_runeshop]
-~openshop(pest_rune_store, 600, 1000, 20, "Void Knight Magic Store.");
+~openshop(pest_archery_store, 600, 1000, 1, "Void Knight Archery Store");
 
 [opnpc3,pest_squire_runeshop]
-~openshop(pest_rune_store, 600, 1000, 20, "Void Knight Magic Store.");
-
-[opnpc1,pest_squire_storemaster]
-~openshop(pest_general_store, 400, 1300, 30, "Void Knight General Store.");
+~openshop(pest_rune_store, 600, 1000, 1, "Void Knight Magic Store");
 
 [opnpc3,pest_squire_storemaster]
-~openshop(pest_general_store, 400, 1300, 30, "Void Knight General Store.");
+~openshop(pest_general_store, 400, 1300, 3, "Void Knight General Store");

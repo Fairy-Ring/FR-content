@@ -13,3 +13,7 @@ stock5=bread,1,1000
 stock6=pot_empty,4,10
 stock7=bucket_milk,1,100
 stock8=needle,3,60
+stock9=thread,15,10
+stock10=beer,10,4
+stock11=glassblowingpipe,2,100
+stock12=knife,1,15

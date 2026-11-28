@@ -1,58 +1,38 @@
-// CANDIDATE Ape Atoll shops: _unpack/727/all.inv stocks; requires monkey greegree + monkeyspeak amulet.
+// CANDIDATE Ape Atoll Trade shops: _unpack/727/all.inv stocks and upstream _unpack/377/all.npc shop params.
+// Trade requires monkey form (greegree) only, not the m'speak amulet: OSRS Wiki Solihib's Food Stall (r15105252),
+// Daga's Scimitar Smithy (r15318533), Tutab's Magical Market (r15318824), Ifaba's General Store (r15318621),
+// Hamab's Crafting Emporium (r14991777).
 // Daga unlocks Dragon scimitar (mm_scimitar_shop2) once Monkey Madness is complete (%mm_main >= ^mm_complete).
-// UNKNOWN talk transcripts omitted; both Talk-to and Trade check language/form and open the shop.
+// Tutab overrides the erroneous upstream shop_title ("Ifaba's General Store") with wiki title and multipliers (600/1000/1, r15318824).
 
 [proc,ape_atoll_can_trade]()(boolean)
-if (~mm_wearing_greegree = true & inv_total(worn, mm_amulet_of_monkey_speak) > 0) {
+if (~mm_wearing_greegree = true) {
     return (true);
 }
+// CANDIDATE existing monkey-speech refusal helper; exact non-monkey Trade refusal wording is UNKNOWN.
 ~mm_monkeyspeak;
 return (false);
 
-[opnpc1,mm_solihib]
-if (~ape_atoll_can_trade = false) return;
-~openshop(mm_food_shop, 600, 1000, 20, "Solihib's Food Stall.");
-
 [opnpc3,mm_solihib]
 if (~ape_atoll_can_trade = false) return;
-~openshop(mm_food_shop, 600, 1000, 20, "Solihib's Food Stall.");
-
-[opnpc1,mm_daga]
-if (~ape_atoll_can_trade = false) return;
-if (%mm_main >= ^mm_complete) {
-    ~openshop(mm_scimitar_shop2, 600, 1000, 20, "Daga's Scimitar Smithy.");
-} else {
-    ~openshop(mm_scimitar_shop, 600, 1000, 20, "Daga's Scimitar Smithy.");
-}
+~openshop_activenpc;
 
 [opnpc3,mm_daga]
 if (~ape_atoll_can_trade = false) return;
 if (%mm_main >= ^mm_complete) {
-    ~openshop(mm_scimitar_shop2, 600, 1000, 20, "Daga's Scimitar Smithy.");
+    ~openshop(mm_scimitar_shop2, 500, 1000, 20, "Daga's Scimitar Smithy");
 } else {
-    ~openshop(mm_scimitar_shop, 600, 1000, 20, "Daga's Scimitar Smithy.");
+    ~openshop_activenpc;
 }
-
-[opnpc1,mm_tutab]
-if (~ape_atoll_can_trade = false) return;
-~openshop(mm_magic_shop, 600, 1000, 20, "Tutab's Magical Market.");
 
 [opnpc3,mm_tutab]
 if (~ape_atoll_can_trade = false) return;
-~openshop(mm_magic_shop, 600, 1000, 20, "Tutab's Magical Market.");
-
-[opnpc1,mm_ifaba]
-if (~ape_atoll_can_trade = false) return;
-~openshop(mm_general_shop, 400, 1300, 30, "Ifaba's General Store.");
+~openshop(mm_magic_shop, 600, 1000, 1, "Tutab's Magical Market");
 
 [opnpc3,mm_ifaba]
 if (~ape_atoll_can_trade = false) return;
-~openshop(mm_general_shop, 400, 1300, 30, "Ifaba's General Store.");
-
-[opnpc1,mm_hamab]
-if (~ape_atoll_can_trade = false) return;
-~openshop(mm_crafting_shop, 600, 1000, 20, "Hamab's Crafting Emporium.");
+~openshop_activenpc;
 
 [opnpc3,mm_hamab]
 if (~ape_atoll_can_trade = false) return;
-~openshop(mm_crafting_shop, 600, 1000, 20, "Hamab's Crafting Emporium.");
+~openshop_activenpc;

@@ -60,7 +60,6 @@ if (%swansong < ^swansong_complete) {
 }
 @special_arnold_talk;
 
-
 // CANDIDATE shop stock and multipliers: OSRS Wiki Arnold's Eclectic Supplies. r15318492.
 // Available after Swan Song (^swansong_complete = 200).
 [opnpc3,swan_arnold]
@@ -68,6 +67,7 @@ if (%swansong < ^swansong_complete) {
     return;
 }
 ~openshop(arnold_eclectic_supplies, 550, 1050, 20, "Arnold's Eclectic Supplies.");
+
 [opnpc4,swan_arnold]
 if (%swansong < ^swansong_complete) {
     return;
@@ -85,7 +85,6 @@ if (%swansong < ^swansong_complete) {
 }
 @special_arnold_talk;
 
-
 [apnpc3,swan_arnold]
 if (npc_range(coord) > 2) {
     p_aprange(2);
@@ -95,6 +94,7 @@ if (%swansong < ^swansong_complete) {
     return;
 }
 ~openshop(arnold_eclectic_supplies, 550, 1050, 20, "Arnold's Eclectic Supplies.");
+
 [apnpc4,swan_arnold]
 if (npc_range(coord) > 2) {
     p_aprange(2);

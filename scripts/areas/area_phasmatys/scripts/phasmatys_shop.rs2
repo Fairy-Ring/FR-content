@@ -1,14 +1,6 @@
-// CANDIDATE Port Phasmatys General Store: _unpack/727/all.inv [generalshop_phasmatys].
-// Ghostspeak check uses the existing ahoy_can_speak helper and refusal wording.
-// UNKNOWN talk transcript omitted; both Talk-To and Trade open the shop when understandable.
-
-[opnpc1,ahoy_ghost_shopkeeper]
-if (~ahoy_can_speak = false) {
-    ~chatnpc("<p,neutral>Woooo wooo wooooo woooo");
-    ~mesbox("You cannot understand the ghost.");
-    return;
-}
-~openshop(generalshop_phasmatys, 400, 1300, 30, "Port Phasmatys General Store.");
+// CANDIDATE Port Phasmatys General Store: _unpack/727/all.inv [ahoy_generalshop] (inv 235; 100 pots, 100 buckets).
+// Title, ghostspeak requirement, and multipliers (buy 400 / sell 1300 / delta 30): OSRS Wiki Port Phasmatys General Store (r15318725).
+// Ghostspeak refusal reuses the existing ahoy_can_speak helper and refusal wording.
 
 [opnpc3,ahoy_ghost_shopkeeper]
 if (~ahoy_can_speak = false) {
@@ -16,4 +8,4 @@ if (~ahoy_can_speak = false) {
     ~mesbox("You cannot understand the ghost.");
     return;
 }
-~openshop(generalshop_phasmatys, 400, 1300, 30, "Port Phasmatys General Store.");
+~openshop(ahoy_generalshop, 400, 1300, 30, "Port Phasmatys General Store");

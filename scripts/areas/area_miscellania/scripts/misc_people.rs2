@@ -108,7 +108,8 @@ if (%misc_quest = ^misc_complete) {
 ~chatnpc("<p,neutral>Good day.");
 
 // N588: death cries and Miscellania subject-killing penalty run on NPC death (ai_queue3),
-// not on the initial Attack click (opnpc2).
+// not on the initial Attack click (opnpc2). The -6 approval loss and four death cries are
+// UNKNOWN/289-port values retained unchanged from the August 289 port (4baa207b7).
 [ai_queue3,misc_man_1] @misc_people_on_death;
 [ai_queue3,misc_man_2] @misc_people_on_death;
 [ai_queue3,misc_man_3] @misc_people_on_death;
