@@ -212,3 +212,11 @@ if ($choice = 1) {
 
 [opnpc3,dwarf_city_shop_cloth_poor]
 ~openshop_activenpc;
+
+// CANDIDATE shop stock: _unpack/727/all.inv [smithing_guild_ore_seller].
+// UNKNOWN talk transcript omitted; both Talk-to and Trade open Ordan's ore shop directly.
+[opnpc1,smithing_guild_ore_seller]
+~openshop(smithing_guild_ore_seller, 600, 1000, 20, "Blast Furnace Ore Store.");
+
+[opnpc3,smithing_guild_ore_seller]
+~openshop(smithing_guild_ore_seller, 600, 1000, 20, "Blast Furnace Ore Store.");

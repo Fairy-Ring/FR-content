@@ -1,0 +1,20 @@
+// CANDIDATE Lletya shops: _unpack/727/all.inv [lletyageneralshop1], [lletyaarcheryshop1], [lletyafoodshop1].
+// UNKNOWN talk transcripts omitted; both Talk-to and Trade open each shop directly.
+
+[opnpc1,mourning_stores_man]
+~openshop(lletyageneralshop1, 400, 1300, 30, "Lletya General Store.");
+
+[opnpc3,mourning_stores_man]
+~openshop(lletyageneralshop1, 400, 1300, 30, "Lletya General Store.");
+
+[opnpc1,mourning_bow_seller]
+~openshop(lletyaarcheryshop1, 600, 1000, 20, "Lletya Archery Shop.");
+
+[opnpc3,mourning_bow_seller]
+~openshop(lletyaarcheryshop1, 600, 1000, 20, "Lletya Archery Shop.");
+
+[opnpc1,mourning_elven_cook]
+~openshop(lletyafoodshop1, 600, 1000, 20, "Lletya Food Store.");
+
+[opnpc3,mourning_elven_cook]
+~openshop(lletyafoodshop1, 600, 1000, 20, "Lletya Food Store.");

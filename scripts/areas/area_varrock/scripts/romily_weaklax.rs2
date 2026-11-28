@@ -1,0 +1,8 @@
+// CANDIDATE Cooking Guild pie shop: _unpack/727/all.inv [shop_pies].
+// UNKNOWN talk transcript omitted; both Talk-to and Trade open the pie shop directly.
+
+[opnpc1,merchant_pies]
+~openshop(shop_pies, 600, 1000, 20, "Pie Shop.");
+
+[opnpc3,merchant_pies]
+~openshop(shop_pies, 600, 1000, 20, "Pie Shop.");

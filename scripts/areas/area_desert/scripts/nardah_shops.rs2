@@ -1,0 +1,14 @@
+// CANDIDATE Nardah shops: _unpack/727/all.inv [armourshopnardah], [generalshopnardah].
+// UNKNOWN talk transcripts omitted; both Talk-to and Trade open each shop directly.
+
+[opnpc1,elid_shield_seller]
+~openshop(armourshopnardah, 600, 1000, 20, "Seddu's Adventurers' Store.");
+
+[opnpc3,elid_shield_seller]
+~openshop(armourshopnardah, 600, 1000, 20, "Seddu's Adventurers' Store.");
+
+[opnpc1,elid_general_seller]
+~openshop(generalshopnardah, 400, 1300, 30, "Nardah General Store.");
+
+[opnpc3,elid_general_seller]
+~openshop(generalshopnardah, 400, 1300, 30, "Nardah General Store.");

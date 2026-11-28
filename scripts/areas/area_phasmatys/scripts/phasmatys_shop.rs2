@@ -1,0 +1,19 @@
+// CANDIDATE Port Phasmatys General Store: _unpack/727/all.inv [generalshop_phasmatys].
+// Ghostspeak check uses the existing ahoy_can_speak helper and refusal wording.
+// UNKNOWN talk transcript omitted; both Talk-To and Trade open the shop when understandable.
+
+[opnpc1,ahoy_ghost_shopkeeper]
+if (~ahoy_can_speak = false) {
+    ~chatnpc("<p,neutral>Woooo wooo wooooo woooo");
+    ~mesbox("You cannot understand the ghost.");
+    return;
+}
+~openshop(generalshop_phasmatys, 400, 1300, 30, "Port Phasmatys General Store.");
+
+[opnpc3,ahoy_ghost_shopkeeper]
+if (~ahoy_can_speak = false) {
+    ~chatnpc("<p,neutral>Woooo wooo wooooo woooo");
+    ~mesbox("You cannot understand the ghost.");
+    return;
+}
+~openshop(generalshop_phasmatys, 400, 1300, 30, "Port Phasmatys General Store.");

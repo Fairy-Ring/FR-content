@@ -7,3 +7,11 @@ switch_int(~p_choice2("Yes please.", 1, "No thank you.", 2)) {
     case 2 :
         ~chatplayer("<p,neutral>No thank you.");
 } 
+
+// CANDIDATE shop stock: _unpack/727/all.inv [magicguildshop2].
+// UNKNOWN talk transcript omitted; both Talk-to and Trade open the robe shop directly.
+[opnpc1,magic_store_owner2]
+~openshop(magicguildshop2, 600, 1000, 20, "Magic Guild Store - Mystic Robes.");
+
+[opnpc3,magic_store_owner2]
+~openshop(magicguildshop2, 600, 1000, 20, "Magic Guild Store - Mystic Robes.");

@@ -1,0 +1,15 @@
+// CANDIDATE stock: OSRS Wiki Arnold's Eclectic Supplies. (oldid=15318492), released 2 May 2006.
+[arnold_eclectic_supplies]
+scope=shared
+size=40
+restock=yes
+stackall=yes
+allstock=yes
+stock1=net,2,10
+stock2=harpoon,2,75
+stock3=raw_monkfish,1,1000
+stock4=monkfish,0,500
+stock5=bread,1,1000
+stock6=pot_empty,4,10
+stock7=bucket_milk,1,100
+stock8=needle,3,60

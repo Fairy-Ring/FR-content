@@ -1,0 +1,61 @@
+// CANDIDATE Mos Le'Harmless shops: _unpack/727/all.inv [charleyshop], [smithsshop], [joeshop], [mikeshop].
+// Harpoon Joe and Mama La'Fiette share [joeshop] per OSRS Wiki The Other Inn. (oldid=15353346).
+// UNKNOWN talk / Book o' Piracy refusal transcripts omitted; opens each shop directly (favourable default).
+
+[opnpc1,fever_pirate_two_feet_charley]
+~openshop(charleyshop, 600, 1000, 20, "Two Feet Charley's Fish Shop.");
+
+[opnpc3,fever_pirate_two_feet_charley]
+~openshop(charleyshop, 600, 1000, 20, "Two Feet Charley's Fish Shop.");
+
+[opnpc1,fever_smithing_smith]
+~openshop(smithsshop, 600, 1000, 20, "Smith's Smithing Shop.");
+
+[opnpc3,fever_smithing_smith]
+~openshop(smithsshop, 600, 1000, 20, "Smith's Smithing Shop.");
+
+[opnpc1,fever_harpoon_joe]
+~openshop(joeshop, 600, 1000, 20, "Harpoon Joe's House of 'Rum'.");
+
+[opnpc3,fever_harpoon_joe]
+~openshop(joeshop, 600, 1000, 20, "Harpoon Joe's House of 'Rum'.");
+
+[apnpc1,fever_harpoon_joe]
+if (npc_range(coord) > 2) {
+    p_aprange(2);
+    return;
+}
+~openshop(joeshop, 600, 1000, 20, "Harpoon Joe's House of 'Rum'.");
+
+[apnpc3,fever_harpoon_joe]
+if (npc_range(coord) > 2) {
+    p_aprange(2);
+    return;
+}
+~openshop(joeshop, 600, 1000, 20, "Harpoon Joe's House of 'Rum'.");
+
+[opnpc1,fever_mama_la_fiette]
+~openshop(joeshop, 600, 1000, 20, "The Other Inn.");
+
+[opnpc3,fever_mama_la_fiette]
+~openshop(joeshop, 600, 1000, 20, "The Other Inn.");
+
+[apnpc1,fever_mama_la_fiette]
+if (npc_range(coord) > 2) {
+    p_aprange(2);
+    return;
+}
+~openshop(joeshop, 600, 1000, 20, "The Other Inn.");
+
+[apnpc3,fever_mama_la_fiette]
+if (npc_range(coord) > 2) {
+    p_aprange(2);
+    return;
+}
+~openshop(joeshop, 600, 1000, 20, "The Other Inn.");
+
+[opnpc1,fever_dodgy_mike]
+~openshop(mikeshop, 600, 1000, 20, "Dodgy Mike's Second Hand Clothing.");
+
+[opnpc3,fever_dodgy_mike]
+~openshop(mikeshop, 600, 1000, 20, "Dodgy Mike's Second Hand Clothing.");
