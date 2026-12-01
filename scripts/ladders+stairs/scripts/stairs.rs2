@@ -1124,16 +1124,10 @@ switch_coord (loc_coord) {
 }
 
 [oploc1,agility_pyramid_steps1]
-// arrive delay?
-switch_coord (loc_coord) {
-    case default : @unhandled_stairs(loc_coord);
-}
+~agility_pyramid_stairs(true);
 
 [oploc1,agility_pyramid_steps_top_hotspot]
-// arrive delay?
-switch_coord (loc_coord) {
-    case default : @unhandled_stairs(loc_coord);
-}
+~agility_pyramid_stairs(false);
 
 [oploc1,spiralstairs_with_killerwatt_check]
 // arrive delay?

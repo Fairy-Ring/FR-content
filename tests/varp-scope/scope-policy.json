@@ -1,6 +1,7 @@
 {
   "referenceCommit": "457c8943b5c1c3ebe338a12a9b12418c6c96c325",
   "permanentDecisions": {
+    "agility_pyramid": "UNKNOWN engineering persistence: original transmitted slot 640 retains the claimed-top bit until doorway completion, preventing duplicate summit pickups after logout. Simon introduction and job flags survive with it; layer and transient tilt bits are reconstructed on zone entry.",
     "macro_digger_var": "UNKNOWN engineering relog persistence for the original Gravedigger grave and coffin puzzle word.",
     "macro_digger_var_2": "UNKNOWN engineering relog persistence for the original Gravedigger headstone and coffin display word.",
     "macro_digger_var_3": "UNKNOWN engineering relog persistence for the original Gravedigger inspection interface word.",
@@ -482,7 +483,7 @@
     "abyssal_warp": "perm",
     "action_delay": "temp",
     "aggressive_npc": "temp",
-    "agility_pyramid": "temp",
+    "agility_pyramid": "perm",
     "agilityarena_varbit": "perm",
     "agrith_quest_varp": "perm",
     "ahoy_varbits_1": "perm",

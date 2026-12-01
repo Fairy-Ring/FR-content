@@ -1,0 +1,121 @@
+// VERIFIED locations: revision-377 maps. Rolling floors are drawn one plane
+// BELOW the player. Floors 4/5 occupy the second map, not planes 4/5.
+// CANDIDATE outcomes/damage: OSRS pre-buff Agility Pyramid revision 302441.
+// UNKNOWN engineering: an eight-tick sliding-block clock and exactmove timing.
+// The visible NPC and collision outcome use the same global phase, not RNG.
+
+// mapzone 52_44 belongs to music. Zone hooks also cover login on any course tile.
+[zone,0_52_44_16_24] ~agility_pyramid_enter;
+[zone,0_52_44_24_8] ~agility_pyramid_enter;
+[zone,0_52_44_32_8] ~agility_pyramid_enter;
+[zone,1_52_44_24_8] ~agility_pyramid_enter;
+[zone,1_52_44_24_16] ~agility_pyramid_enter;
+[zone,1_52_44_24_24] ~agility_pyramid_enter;
+[zone,1_52_44_24_32] ~agility_pyramid_enter;
+[zone,1_52_44_32_8] ~agility_pyramid_enter;
+[zone,1_52_44_32_16] ~agility_pyramid_enter;
+[zone,1_52_44_32_24] ~agility_pyramid_enter;
+[zone,1_52_44_32_32] ~agility_pyramid_enter;
+[zone,1_52_44_40_8] ~agility_pyramid_enter;
+[zone,1_52_44_40_16] ~agility_pyramid_enter;
+[zone,1_52_44_40_24] ~agility_pyramid_enter;
+[zone,1_52_44_40_32] ~agility_pyramid_enter;
+[zone,2_52_44_24_16] ~agility_pyramid_enter;
+[zone,2_52_44_24_24] ~agility_pyramid_enter;
+[zone,2_52_44_24_32] ~agility_pyramid_enter;
+[zone,2_52_44_32_16] ~agility_pyramid_enter;
+[zone,2_52_44_32_24] ~agility_pyramid_enter;
+[zone,2_52_44_32_32] ~agility_pyramid_enter;
+[zone,2_52_44_40_16] ~agility_pyramid_enter;
+[zone,2_52_44_40_24] ~agility_pyramid_enter;
+[zone,2_52_44_40_32] ~agility_pyramid_enter;
+[zone,3_52_44_24_16] ~agility_pyramid_enter;
+[zone,3_52_44_24_24] ~agility_pyramid_enter;
+[zone,3_52_44_24_32] ~agility_pyramid_enter;
+[zone,3_52_44_32_16] ~agility_pyramid_enter;
+[zone,3_52_44_32_24] ~agility_pyramid_enter;
+[zone,3_52_44_32_32] ~agility_pyramid_enter;
+[zone,3_52_44_40_16] ~agility_pyramid_enter;
+[zone,3_52_44_40_24] ~agility_pyramid_enter;
+[zone,3_52_44_40_32] ~agility_pyramid_enter;
+[zone,2_47_73_32_16] ~agility_pyramid_enter;
+[zone,2_47_73_32_24] ~agility_pyramid_enter;
+[zone,2_47_73_40_16] ~agility_pyramid_enter;
+[zone,2_47_73_40_24] ~agility_pyramid_enter;
+[zone,3_47_73_32_16] ~agility_pyramid_enter;
+[zone,3_47_73_32_24] ~agility_pyramid_enter;
+
+[proc,agility_pyramid_enter]
+%agility_pyramid_level = ~agility_pyramid_layer;
+%agility_pyramid_tilt_1 = 0;
+%agility_pyramid_tilt_2 = 0;
+%agility_pyramid_tilt_3 = 0;
+%agility_pyramid_tilt_4 = 0;
+%agility_pyramid_tilt_5 = 0;
+settimer(agility_pyramid_hazards, 1);
+~start_desertheat_timer;
+
+[timer,agility_pyramid_hazards]
+if (inzone(0_52_44_0_0, 0_52_44_63_63, movecoord(coord, 0, calc(0 - coordy(coord)), 0)) = false & inzone(0_47_73_0_0, 0_47_73_63_63, movecoord(coord, 0, calc(0 - coordy(coord)), 0)) = false) {
+    cleartimer(agility_pyramid_hazards);
+    return;
+}
+if (inzone(1_52_44_26_25, 1_52_44_27_26, coord) = true) {
+    %agility_pyramid_tilt_1 = 1;
+    ~agility_pyramid_roll(1_52_44_26_27, 0_52_44_25_25, ^exact_north);
+    %agility_pyramid_tilt_1 = 0;
+} else if (inzone(1_52_44_46_19, 1_52_44_47_20, coord) = true) {
+    %agility_pyramid_tilt_3 = 1;
+    ~agility_pyramid_roll(1_52_44_46_18, 0_52_44_48_19, ^exact_south);
+    %agility_pyramid_tilt_3 = 0;
+} else if (inzone(2_52_44_40_33, 2_52_44_41_34, coord) = true) {
+    %agility_pyramid_tilt_2 = 1;
+    ~agility_pyramid_roll(2_52_44_42_33, 1_52_44_40_35, ^exact_east);
+    %agility_pyramid_tilt_2 = 0;
+} else if (inzone(2_47_73_40_27, 2_47_73_41_28, coord) = true) {
+    %agility_pyramid_tilt_4 = 1;
+    ~agility_pyramid_roll(2_47_73_40_26, 3_52_44_42_27, ^exact_south);
+    %agility_pyramid_tilt_4 = 0;
+} else if (inzone(3_47_73_36_27, 3_47_73_37_28, coord) = true) {
+    %agility_pyramid_tilt_5 = 1;
+    ~agility_pyramid_roll(3_47_73_38_27, 2_47_73_36_29, ^exact_east);
+    %agility_pyramid_tilt_5 = 0;
+} else if (calc(map_clock % 8) >= 1 & calc(map_clock % 8) <= 3) {
+    if (inzone(1_52_44_46_31, 1_52_44_47_32, coord) = true) {
+        p_stopaction;
+        p_animprotect(^false);
+        ~agility_pyramid_fall(0_52_44_48_31, agility_pyramid_block_push_1, 8);
+    } else if (inzone(3_52_44_38_31, 3_52_44_39_32, coord) = true) {
+        p_stopaction;
+        p_animprotect(^false);
+        ~agility_pyramid_fall(2_52_44_38_33, agility_pyramid_block_push_2, 8);
+    }
+}
+
+[proc,agility_pyramid_roll](coord $end, coord $fall, int $direction)
+p_stopaction;
+p_animprotect(^false);
+if (~agility_pyramid_success = false) {
+    ~agility_pyramid_fall($fall, agility_pyramid_tilt_fall, 6);
+    return;
+}
+~agility_exactmove(agility_pyramid_gap_jump, 0, 2, coord, $end, 0, 60, $direction, false);
+p_telejump($end);
+~agility_pyramid_settle;
+stat_advance(agility, 120);
+
+[ai_spawn,agility_pyramid_penny_waterfall_npc_east]
+npc_setmode(none);
+npc_settimer(1);
+
+[ai_spawn,agility_pyramid_penny_waterfall_npc_north]
+npc_setmode(none);
+npc_settimer(1);
+
+[ai_timer,agility_pyramid_penny_waterfall_npc_east]
+if (calc(map_clock % 8) >= 1 & calc(map_clock % 8) <= 3) npc_tele(1_52_44_46_31);
+else npc_tele(1_52_44_44_31);
+
+[ai_timer,agility_pyramid_penny_waterfall_npc_north]
+if (calc(map_clock % 8) >= 1 & calc(map_clock % 8) <= 3) npc_tele(3_52_44_38_31);
+else npc_tele(3_52_44_38_29);

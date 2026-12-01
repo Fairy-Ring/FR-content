@@ -1,0 +1,6 @@
+// Original revision-377 client field retained unchanged from all.varp.
+// UNKNOWN engineering persistence: the claimed-top bit must survive logout
+// until doorway completion. Simon's introduction/job flags survive with it.
+[agility_pyramid]
+scope=perm
+transmit=yes
