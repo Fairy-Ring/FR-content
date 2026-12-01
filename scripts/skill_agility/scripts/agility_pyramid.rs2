@@ -64,20 +64,15 @@ stat_advance(agility, $xp);
 
 [oploc1,agility_pyramid_climbing_rocks]
 // Both cliff faces have four independently mapped clickable climbing-rock tiles.
-// VERIFIED level 30 course gate. CANDIDATE: outer face has no requirement.
-def_int $x = coordx(loc_coord);
+// VERIFIED level 30 entry. UNKNOWN engineering route: both faces span the
+// single blocked ridge, with an unrestricted exit for a drained player.
 def_int $z = coordz(loc_coord);
 if (coordy(coord) ! 0 | $z < 2843 | $z > 2846) return;
-if ($x = 3348) {
-    if (coordx(coord) < 3348) {
-        if (stat(agility) < 30) return;
-        ~agility_pyramid_rocks(0_52_44_19_28, 0_52_44_21_28);
-    } else {
-        ~agility_pyramid_rocks(0_52_44_21_28, 0_52_44_19_28);
-    }
-} else if ($x = 3344) {
-    if (coordx(coord) < 3344) ~agility_pyramid_rocks(0_52_44_15_28, 0_52_44_17_28);
-    else ~agility_pyramid_rocks(0_52_44_17_28, 0_52_44_15_28);
+if (coordx(coord) < 3344) {
+    if (stat(agility) < 30) return;
+    ~agility_pyramid_rocks(0_52_44_15_28, 0_52_44_21_28);
+} else {
+    ~agility_pyramid_rocks(0_52_44_21_28, 0_52_44_15_28);
 }
 
 [proc,agility_pyramid_rocks](coord $start, coord $end)
@@ -140,7 +135,7 @@ if (coordy(loc_coord) = 1 & coordx(loc_coord) = 3375) {
 [oploc1,agility_pyramid_ledgebalance_end_west_hotspot] ~agility_pyramid_ledge;
 [proc,agility_pyramid_ledge]
 if (coordy(loc_coord) = 1 & coordz(loc_coord) = 2851) {
-    ~agility_pyramid_cross(1_52_44_35_35, 1_52_44_40_35, 520, agility_pyramid_ledge_walk_left, 0_52_44_35_37, 10);
+    ~agility_pyramid_cross(1_52_44_35_35, 1_52_44_40_35, 520, agility_pyramid_ledge_walk_left, 0_52_44_36_37, 10);
 } else if (coordy(loc_coord) = 1 & coordz(loc_coord) = 2831) {
     ~agility_pyramid_cross(1_52_44_36_16, 1_52_44_31_16, 520, agility_pyramid_ledge_walk_left, 0_52_44_34_14, 10);
 } else if (coordy(loc_coord) = 2) {
@@ -160,7 +155,7 @@ if (coordy(loc_coord) = 1 & coordz(loc_coord) = 2851) {
 [proc,agility_pyramid_gap]
 if (coordy(loc_coord) = 1) {
     ~agility_pyramid_cross(1_52_44_44_16, 1_52_44_39_16, 564, human_climbing, 0_52_44_42_14, 8);
-} else if (coordx(loc_coord) < 3360) {
+} else if (coordx(loc_coord) < 3358) {
     ~agility_pyramid_cross(2_52_44_28_20, 2_52_44_28_25, 564, human_climbing, 1_52_44_26_22, 8);
 } else {
     ~agility_pyramid_cross(2_52_44_31_33, 2_52_44_36_33, 564, human_climbing, 1_52_44_34_35, 8);
