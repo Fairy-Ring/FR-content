@@ -23,3 +23,7 @@
 ^bf_cooling_end = 31
 // Original readings varbits end at bit29. Track the open gauge without a new client varbit.
 ^bf_gauge_bit = 30
+// CANDIDATE Ordan shop multipliers and delta: OSRS Wiki Ordan revision 14250508 (1 Mar 2022).
+^bf_ordan_buy_multiplier = 400
+^bf_ordan_sell_multiplier = 1500
+^bf_ordan_delta = 30

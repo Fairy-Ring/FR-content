@@ -17,7 +17,12 @@ data=unlock,20,Mithril.
 // [sic] "Adamantite" despite "Rune" below
 data=unlock,30,Adamantite.
 data=unlock,40,Rune.
+// N496 rows below: objects VERIFIED in the 377 cache; levels are the server's own
+// wield checks (scripts/levelrequire tier50/tier70); row wording UNKNOWN.
+data=unlock,50,Members: Granite maul.
 data=unlock,60,Members: Dragon.
+data=unlock,70,Members: Abyssal whip.
+data=unlock,70,Members: Barrows weapons.
 
 [skill_guide_combat_defence]
 table=skill_guides
@@ -32,7 +37,10 @@ data=unlock,20,Mithril.
 // [sic] "Adamantite" despite "Rune" below
 data=unlock,30,Adamantite.
 data=unlock,40,Rune.
+// N496 rows below: server wield checks in levelrequire tier50/tier70; wording UNKNOWN.
+data=unlock,50,Members: Granite shield.
 data=unlock,60,Members: Dragon.
+data=unlock,70,Members: Barrows armour.
 
 // strength: I think this came later and only attack/defence was available at first
 // skill_guide_strength_weapons_and_armour: inv 421
@@ -71,6 +79,10 @@ data=unlock,30,Members: Maple bows.\n          Ammo: Arrows up to adamant.
 data=unlock,40,Members: Yew bows.\n          Ammo: Arrows up to rune.
 // [sic] exact number of spaces
 data=unlock,50,Members: Magic bows.\n          Ammo: Arrows up to rune.
+// N496 rows below: server wield checks (levelrequire tier70, roving_equipment.rs2:3);
+// objects VERIFIED in the 377 cache; wording UNKNOWN.
+data=unlock,70,Members: Crystal bow.
+data=unlock,70,Members: Karil's crossbow.\n          Ammo: Bolt racks.
 
 // note: derived from 2007 clientscript
 // todo: members only
@@ -99,6 +111,8 @@ data=unlock,1,Hard leather body (with defence 10).
 data=unlock,20,Studded leather body (with defence 20).
 data=unlock,20,Studded leather chaps.
 data=unlock,20,Coif.
+// N496: server wield check (levelrequire tier30: Ranged and Defence 30); wording UNKNOWN.
+data=unlock,30,Members: Snakeskin armour\n     (with defence 30).
 data=unlock,40,Members: Rangers boots.
 data=unlock,40,Members: Robin hood hat.
 data=unlock,40,Green dragonhide vambraces.
@@ -115,6 +129,8 @@ data=unlock,60,Members: Red dragonhide body\n     (with defence 40).
 data=unlock,70,Members: Black dragonhide vambraces.
 data=unlock,70,Members: Black dragonhide chaps.
 data=unlock,70,Members: Black dragonhide body\n     (with defence 40).
+// N496: server wield check (levelrequire tier70: Ranged and Defence 70); wording UNKNOWN.
+data=unlock,70,Members: Karil's armour\n     (with defence 70).
 
 // ----
 
@@ -143,6 +159,10 @@ data=unlock,40,Splitbark body\n     (with defence 40).
 data=unlock,40,Splitbark legs\n     with defence 40).
 data=unlock,40,Splitbark gauntlets\n     (with defence 40).
 data=unlock,40,Splitbark boots\n     (with defence 40).
+// N496 rows below: server wield checks (levelrequire tier40/tier50/tier70); wording UNKNOWN.
+data=unlock,40,Members: Mystic robes\n     (with defence 20).
+data=unlock,50,Members: Infinity robes\n     (with defence 25).
+data=unlock,70,Members: Ahrim's robes\n     (with defence 70).
 
 // ----
 
@@ -163,24 +183,79 @@ data=unlock,-1,"To view the available prayers, select\nthe Prayer icon on the si
 [skill_guide_agility]
 table=skill_guide_ops
 data=lookup,agility
-data=op,Agility,skill_guide_agility_agility
-// skill_guide_agility_courses: inv 321
-// skill_guide_agility_areas: inv 322
-// skill_guide_agility_shortcuts: inv 323
+data=op,Courses,skill_guide_agility_courses
+data=op,Areas,skill_guide_agility_areas
+data=op,Shortcuts,skill_guide_agility_shortcuts
 
-// note: Using Courses for now. What was this originally? It has an inv...
-[skill_guide_agility_agility]
+// N496: the three pages follow the 377 cache guide inventories
+// skill_guide_agility_courses/areas/shortcuts (inv 321-323, VERIFIED identities;
+// button captions UNKNOWN). Course and shortcut levels and places are VERIFIED from
+// Tip.It's Agility Guide, Wayback capture 27 April 2006 (U-OPSHEET-1113 e49 source).
+// Row wording UNKNOWN.
+[skill_guide_agility_courses]
 table=skill_guides
-data=name,Agility
+data=name,Agility - Courses
 data=advancement,Access to:
-data=inv,skill_guide_agility
+data=inv,skill_guide_agility_courses
 data=unlock,1,Gnome Stronghold agility course.
+data=unlock,30,Members: Agility Pyramid.
+data=unlock,35,Members: Barbarian Outpost agility course.
+data=unlock,48,Members: Ape Atoll agility course.
+data=unlock,52,Members: Wilderness agility course.
+data=unlock,60,Members: Werewolf agility course.
+
+[skill_guide_agility_areas]
+table=skill_guides
+data=name,Agility - Areas
+data=advancement,Access to:
+data=inv,skill_guide_agility_areas
 data=unlock,1,Gnomeball game.
 data=unlock,1,Low level agility arena obstacles.
 data=unlock,20,Medium level agility arena obstacles.
-data=unlock,35,Barbarian Outpost agility course.
 data=unlock,40,High level agility arena obstacles.
-data=unlock,52,Wilderness course.
+
+[skill_guide_agility_shortcuts]
+table=skill_guides
+data=name,Agility - Shortcuts
+data=advancement,Able to use:
+data=unlock,5,Crumbling wall - Falador west.
+data=unlock,10,Members: Rope swing - Karamja west.
+data=unlock,12,Members: Stepping stones - Brimhaven Dungeon.
+data=unlock,15,Members: Monkey bars - Edgeville Dungeon.
+data=unlock,16,Members: Underwall tunnel - Yanille.
+data=unlock,20,Members: Log balance - Coal Trucks.
+data=unlock,21,Members: Underwall tunnel - Varrock.
+data=unlock,22,Members: Pipe squeeze - Brimhaven Dungeon.
+data=unlock,26,Members: Underwall tunnel - Falador south.
+data=unlock,29,Members: Fence squeeze - Lumbridge cemetery.
+data=unlock,30,Members: Stepping stones - Brimhaven Dungeon.
+data=unlock,31,Members: Stepping stones - Draynor Manor.
+data=unlock,33,Members: Log balance - Ardougne.
+data=unlock,34,Members: Pipe squeeze - Brimhaven Dungeon.
+data=unlock,37,Members: Rock climb - Gnome Stronghold.
+data=unlock,38,Members: Cliffside scramble - Al Kharid mine.
+data=unlock,41,Members: Easy cliffside scramble - Trollheim.
+data=unlock,42,Members: Narrow crevice - Dwarven Mine.
+data=unlock,43,Members: Medium cliffside scramble - Trollheim.
+data=unlock,44,Members: Advanced cliffside scramble - Trollheim.
+data=unlock,45,Members: Log balance - Elven lands.
+data=unlock,46,Members: Narrow walkway - Lost City.
+data=unlock,47,Members: Hard cliffside scramble - Trollheim.
+data=unlock,48,Members: Log balance - Fremennik Province.
+data=unlock,51,Members: Pipe squeeze - Edgeville Dungeon.
+data=unlock,58,Members: Weathered wall - Port Phasmatys.
+data=unlock,59,Members: Easy cliffside scramble - Arandar.
+data=unlock,61,Members: Spiked chain climb - Slayer Tower.
+data=unlock,62,Members: Narrow crevice - Slayer Dungeon.
+data=unlock,64,Members: Climb - Trollheim Wilderness route.
+data=unlock,65,Members: Ornate railing - Temple on the Salve.
+data=unlock,66,Members: Advanced narrow walkway - Lost City.
+data=unlock,68,Members: Medium cliffside scramble - Arandar.
+data=unlock,70,Members: Pipe squeeze - Taverley Dungeon.
+data=unlock,71,Members: Spiked chain climb - Slayer Tower.
+data=unlock,80,Members: Spiked blades jump - Taverley Dungeon.
+data=unlock,81,Members: Spiked blades jump - Slayer Dungeon.
+data=unlock,85,Members: Advanced cliffside scramble - Arandar.
 
 // ----
 
@@ -419,6 +494,9 @@ data=unlock,27,Members: Cosmic runes.
 data=unlock,35,Members: Chaos runes.
 data=unlock,44,Members: Nature runes.
 data=unlock,54,Members: Law runes.
+// N496: the server's death altar row (skill_runecraft runecraft.dbrow, level 65);
+// death-rune crafting by April 2006 is CANDIDATE (vault runecrafting.abyss-death-rift).
+data=unlock,65,Members: Death runes.
 
 // ----
 
@@ -709,6 +787,9 @@ data=unlock,35,Tuna - Harpoon fishing.
 data=unlock,40,Lobster - Lobster fishing.
 data=unlock,46,Members: Bass - Big net fishing.
 data=unlock,50,Swordfish - Harpoon fishing.
+// N496: Swan Song monkfish; the server checks Fishing 62 (swan_fishing.rs2:29).
+// CANDIDATE Tip.It Cooking capture 22 May 2006 lists Fishing 62. Wording UNKNOWN.
+data=unlock,62,Members: Monkfish - Net fishing.
 data=unlock,65,Members: Karambwan - Vessel fishing.
 data=unlock,76,Members: Shark - Harpoon fishing.
 // todo: 78 or 79?
@@ -727,10 +808,14 @@ data=op,Stews,skill_guide_cooking_stews
 data=op,Pizzas,skill_guide_cooking_pizzas
 data=op,Cakes,skill_guide_cooking_cakes
 data=op,Wine,skill_guide_cooking_wine
+// N496: three more pages use the 377 cache inventories skill_guide_cooking_vegetables
+// (285), skill_guide_cooking_dairy (335) and skill_guide_cooking_brewing (284).
+// Captions UNKNOWN. Hot drinks (234) is left out: the cache's eleven pages
+// exceed the interface's ten buttons, so the original grouping is UNKNOWN.
+data=op,Vegetables,skill_guide_cooking_vegetables
+data=op,Dairy,skill_guide_cooking_dairy
+data=op,Brewing,skill_guide_cooking_brewing
 // skill_guide_cooking_hotdrinks: inv 234
-// skill_guide_cooking_brewing: inv 284
-// skill_guide_cooking_vegetables: inv 285
-// skill_guide_cooking_dairy: inv 335
 // skill_guide_cooking_gnome: inv 437
 
 [skill_guide_cooking_meat]
@@ -759,6 +844,8 @@ data=unlock,30,Members: Chompy.
 data=unlock,40,Lobster.
 data=unlock,43,Members: Bass.
 data=unlock,45,Swordfish.
+// N496: Swan Song monkfish; the server checks Cooking 62 (swan_fishing.rs2:133).
+data=unlock,62,Members: Monkfish.
 data=unlock,80,Members: Shark.
 data=unlock,82,Members: Sea turtle.
 data=unlock,91,Members: Manta ray.
@@ -855,6 +942,45 @@ data=unlock,-1,3. Wait until the wine ferments.
 // [sic] no spaces after newline
 data=unlock,-1,Wine will ferment when left in\nyour inventory or the bank.
 
+// N496 rows: VERIFIED levels from Tip.It's Cooking Guide, Wayback capture
+// 5 November 2005 (Vegetables and Dairy tables). Sweetcorn (21) is left out
+// because the server has no sweetcorn cooking recipe. Wording UNKNOWN.
+[skill_guide_cooking_vegetables]
+table=skill_guides
+data=name,Cooking - Vegetables
+data=advancement,Able to make:
+data=inv,skill_guide_cooking_vegetables
+data=unlock,7,Baked potato.
+data=unlock,39,Members: Potato with butter.
+data=unlock,47,Members: Potato with cheese.
+
+[skill_guide_cooking_dairy]
+table=skill_guides
+data=name,Cooking - Dairy
+data=advancement,Able to churn:
+data=inv,skill_guide_cooking_dairy
+data=unlock,21,Members: Cream.
+data=unlock,38,Members: Butter.
+data=unlock,48,Members: Cheese.
+
+// N496 rows: VERIFIED levels from the same 5 November 2005 capture's Brewing table,
+// as used by skill_cooking/scripts/brewing/configs/brewing_recipe.dbrow. Wording UNKNOWN.
+[skill_guide_cooking_brewing]
+table=skill_guides
+data=name,Cooking - Brewing
+data=advancement,Able to brew:
+data=inv,skill_guide_cooking_brewing
+data=unlock,14,Members: Cider.
+data=unlock,19,Members: Dwarven stout.
+data=unlock,24,Members: Asgarnian ale.
+data=unlock,29,Members: Greenman's ale.
+data=unlock,34,Members: Wizard's mind bomb.
+data=unlock,39,Members: Dragon bitter.
+data=unlock,44,Members: Moonlight mead.
+data=unlock,49,Members: Axeman's folly.
+data=unlock,54,Members: Chef's delight.
+data=unlock,59,Members: Slayer's respite.
+
 // ----
 
 [skill_guide_firemaking]
@@ -881,8 +1007,8 @@ data=unlock,75,Members: Magic logs.
 table=skill_guide_ops
 data=lookup,woodcutting
 data=op,Trees,skill_guide_woodcutting_trees
-// skill_guide_woodcutting_axes: inv 336
-// skill_guide_woodcutting_canoes: inv 353
+data=op,Axes,skill_guide_woodcutting_axes
+data=op,Canoes,skill_guide_woodcutting_canoes
 
 [skill_guide_woodcutting_trees]
 table=skill_guides
@@ -890,11 +1016,45 @@ data=name,Woodcutting
 data=advancement,Able to cut down:
 data=inv,skill_guide_woodcutting
 data=unlock,1,Normal trees.
+// N496: Achey, teak, hollow and mahogany rows use the server's tree levels
+// (skill_woodcutting/configs/trees.dbrow); objects VERIFIED in the 377 cache;
+// levels CANDIDATE; wording UNKNOWN.
+data=unlock,1,Members: Achey trees.
 data=unlock,15,Oak trees.
 data=unlock,30,Willow trees.
+data=unlock,35,Members: Teak trees.
 data=unlock,45,Maple trees.
+data=unlock,45,Members: Hollow trees.
+data=unlock,50,Members: Mahogany trees.
 data=unlock,60,Yew trees.
 data=unlock,75,Members: Magic trees.
+
+// N496: pages for the 377 cache inventories skill_guide_woodcutting_axes (336) and
+// skill_guide_woodcutting_canoes (353); captions UNKNOWN. Axe rows are the server's
+// own axe checks (woodcut.rs2 woodcutting_axe_checker). Canoe rows are the server's
+// canoe levels (canoes.dbrow, CANDIDATE Knowledge Base 21 July 2006). Wording UNKNOWN.
+[skill_guide_woodcutting_axes]
+table=skill_guides
+data=name,Woodcutting - Axes
+data=advancement,Able to use:
+data=inv,skill_guide_woodcutting_axes
+data=unlock,1,Bronze axe.
+data=unlock,1,Iron axe.
+data=unlock,6,Steel axe.
+data=unlock,11,Black axe.
+data=unlock,21,Mithril axe.
+data=unlock,31,Adamant axe.
+data=unlock,41,Rune axe.
+data=unlock,41,Members: Dragon axe.
+
+[skill_guide_woodcutting_canoes]
+table=skill_guides
+data=name,Woodcutting - Canoes
+data=advancement,Able to make:
+data=unlock,12,Members: Log canoe.
+data=unlock,27,Members: Dugout canoe.
+data=unlock,42,Members: Stable dugout canoe.
+data=unlock,57,Members: Waka canoe.
 
 // ----
 

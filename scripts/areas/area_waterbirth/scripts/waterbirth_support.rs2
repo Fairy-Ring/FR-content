@@ -2,8 +2,23 @@
 // CANDIDATE directional support attacks and one prop per path:
 // Tip.It 10 May 2006 and Old School Waterbirth Island Dungeon / Door-support.
 [proc,waterbirth_is_support]()(boolean)
-if (npc_type = dagannoth_weak_door_south | npc_type = dagannoth_weak_door_west | npc_type = dagannoth_weak_door_north) return(true);
+return(~waterbirth_is_support_type(npc_type));
+
+[proc,waterbirth_is_support_type](npc $type)(boolean)
+if ($type = dagannoth_weak_door_south | $type = dagannoth_weak_door_west | $type = dagannoth_weak_door_north) return(true);
 return(false);
+
+// CANDIDATE rune thrownaxe bypass: the Chainhit special on the middle (west) support,
+// thrown from the north or south path, bounces to and destroys all three supports.
+// Old School Door-support r14822004, Rune thrownaxe r15365448 and
+// Waterbirth Island Dungeon r15369952. UNKNOWN for 2 May 2006: no period source.
+// A chain bounce from a support's tile starts inside the closed door loc. The
+// engine's sight trace refuses any start tile with walk-blocking loc collision,
+// although this loc has blockrange=no, so the bounce cannot use the normal hunt.
+// UNKNOWN engineering: such a bounce reaches only the other closed supports
+// within the normal radius, whatever the room's multi-combat classification.
+[proc,waterbirth_support_chain_origin](coord $origin)(boolean)
+return(loc_find($origin, dagcave_invisibleblocking));
 
 [proc,waterbirth_support_side]()(boolean)
 if (~waterbirth_is_support = false) return(true);
