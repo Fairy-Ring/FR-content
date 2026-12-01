@@ -96,13 +96,17 @@ check('Mime correct answer walks, closes and re-clicks during the delay and stil
   run(p, '[proc,macro_arena_return]', [event]);
 });
 
-check('Mime logout during the delayed answer loses only that answer: login restores the prompt and the performer', () => {
+// SYNTHETIC FIXTURE, not production logout order: production World.processLogouts() defers the logout until
+// canAccess() (see the next check), so an in-flight answer normally finishes first. This models the remaining
+// case of the player object and its suspended script being lost mid-delay (crash/forced drop after the logout
+// trigger already ran), to prove login still restores the task.
+check('Mime synthetic interrupted-object fixture: login restores the prompt, progress and performer', () => {
   const p = player();
   run(p, '[proc,macro_event_general_spawn]', [event]);
   assert(button(p, answerButton(p.getVar(v('macro_transmit')))));
   assert(p.delayed);
   const performer = p.getVar(v('macro_event_uid'));
-  // Production logout runs the logout script, then the player object and its suspended script are gone.
+  // Run the logout trigger's Mime cleanup, then discard the suspended script as a lost player object would.
   run(p, '[proc,macro_event_logout]', [], null);
   assert(!World.getNpcByUid(performer)?.isActive, 'logout removes the owned performer');
   p.activeScript = null; p.delayed = false; p.protect = false; p.closeModal(); p.timers.clear();
@@ -111,6 +115,36 @@ check('Mime logout during the delayed answer loses only that answer: login resto
   run(p, '[queue,macro_event_login]');
   assert.equal(p.getVar(v('macro_event')), event, 'the task survives the interrupted answer');
   assert.equal(p.getVar(v('xplamp')), 0, 'the interrupted answer is not counted');
+  assert.equal(p.modalTutorial, prompt, 'login reopens the sticky prompt');
+  assert(World.getNpcByUid(p.getVar(v('macro_event_uid')))?.isActive, 'login recreates the performer');
+  run(p, '[proc,macro_arena_return]', [event]);
+});
+
+check('Mime orderly production logout waits for the in-flight answer, counts it, then cleans up; login resumes at progress 1', () => {
+  const p = player();
+  run(p, '[proc,macro_event_general_spawn]', [event]);
+  assert(button(p, answerButton(p.getVar(v('macro_transmit')))));
+  assert(p.delayed);
+  const performer = p.getVar(v('macro_event_uid'));
+  p.loggingOut = true; // as after an accepted logout request; World.processLogouts() is the production path
+  let loggedOutAt = -1;
+  for (let t = 0; t < 8 && loggedOutAt < 0; t++) {
+    World.processLogouts();
+    if (World.players[p.pid] !== p) { loggedOutAt = t; break; }
+    assert(World.getNpcByUid(performer)?.isActive, `tick ${t}: logout is deferred while the answer is in flight`);
+    assert.equal(p.getVar(v('xplamp')), 0, `tick ${t}: the answer has not been counted yet`);
+    environmentTick(p);
+  }
+  assert(loggedOutAt >= 0, 'logout completed once the player could be accessed');
+  assert.equal(p.getVar(v('xplamp')), 1, 'the in-flight answer finished and was counted before logout completed');
+  assert.equal(p.getVar(v('macro_event')), event, 'the task is retained for login');
+  assert(!World.getNpcByUid(performer)?.isActive, 'logout removed the owned performer');
+  assert.equal(p.modalTutorial, -1, 'logout closed the sticky prompt');
+  // Login again as a fresh session of the same saved varps.
+  World.players[p.pid] = p; World.playerLoop.add(BigInt(p.pid), p);
+  p.loggingOut = false; p.isActive = true; p.timers.clear(); p.queue.clear();
+  run(p, '[queue,macro_event_login]');
+  assert.equal(p.getVar(v('xplamp')), 1, 'login resumes at progress 1');
   assert.equal(p.modalTutorial, prompt, 'login reopens the sticky prompt');
   assert(World.getNpcByUid(p.getVar(v('macro_event_uid')))?.isActive, 'login recreates the performer');
   run(p, '[proc,macro_arena_return]', [event]);

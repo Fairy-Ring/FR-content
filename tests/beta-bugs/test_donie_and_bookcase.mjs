@@ -88,7 +88,7 @@ test('Donie keeps the cache head model and it carries the vertex groups a chathe
 });
 
 function walk(seed, chooser) {
-  const p = new Player('donietest', 1n, 0n);
+  const p = new Player('fixture_p', 1n, 0n);
   p.pid = 1; p.uid = 1; p.vars.fill(0); p.baseLevels.fill(99); p.levels.fill(99);
   const tile = { level: 0, x: 3222, z: 3218 };
   [p.level, p.x, p.z] = [0, tile.x, tile.z - 1];

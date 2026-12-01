@@ -21,3 +21,7 @@
 // UNKNOWN one-item manual boundary: replace the used bucket in its own slot,
 // even in a full inventory. Take-tomato adds an item and needs a free slot.
 ^farming_compost_transfer_count = 1
+
+// UNKNOWN engineering spotanim height for the ingredient sprinkle effect on the player.
+// No source gives it; the value is copied from the unrelated salt-sprinkle effect in rockslug.rs2.
+^farming_compost_sprinkle_height = 92

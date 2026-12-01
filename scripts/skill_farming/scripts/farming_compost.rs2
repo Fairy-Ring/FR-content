@@ -136,9 +136,9 @@ if ($stage ! 0) {
 if (inv_total(inv, last_useitem) < 1) return;
 // CANDIDATE: the 377 cache (VERIFIED present) holds seq farming_ingredient_sprinkle with a paired
 // spotanim and the synth farming_putin. No period text says which gesture a compost bin plays, so
-// the pairing is by cache name. Spot height 92 follows the salt-sprinkle precedent (UNKNOWN value).
+// the pairing is by cache name. The spot height is the UNKNOWN constant ^farming_compost_sprinkle_height.
 anim(farming_ingredient_sprinkle, 0);
-spotanim_pl(farming_ingredients_sprinkle_spot, 92, 0);
+spotanim_pl(farming_ingredients_sprinkle_spot, ^farming_compost_sprinkle_height, 0);
 sound_synth(farming_putin, 1, 0);
 inv_del(inv, last_useitem, ^farming_compost_transfer_count);
 ~farming_compost_set_stage($index, add(~farming_compost_base($kind), add($count, ^farming_compost_transfer_count)));

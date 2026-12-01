@@ -56,11 +56,14 @@ function observe(action) {
   const handlers = Runner.HANDLERS;
   const saved = { a: handlers[ScriptOpcode.ANIM], s: handlers[ScriptOpcode.SPOTANIM_PL], y: handlers[ScriptOpcode.SOUND_SYNTH] };
   handlers[ScriptOpcode.ANIM] = state => { effects.push(`anim:${seqName(state.intStack[state.isp - 2])}`); saved.a(state); };
-  handlers[ScriptOpcode.SPOTANIM_PL] = state => { effects.push(`spot:${spotName(state.intStack[state.isp - 3])}`); saved.s(state); };
+  handlers[ScriptOpcode.SPOTANIM_PL] = state => { effects.push(`spot:${spotName(state.intStack[state.isp - 3])}@${state.intStack[state.isp - 2]}+${state.intStack[state.isp - 1]}`); saved.s(state); };
   handlers[ScriptOpcode.SOUND_SYNTH] = state => { effects.push(`sound:${synthNames.get(state.intStack[state.isp - 3])}`); saved.y(state); };
   try { action(); } finally { handlers[ScriptOpcode.ANIM] = saved.a; handlers[ScriptOpcode.SPOTANIM_PL] = saved.s; handlers[ScriptOpcode.SOUND_SYNTH] = saved.y; }
   return effects;
 }
+// UNKNOWN engineering height (^farming_compost_sprinkle_height = 92) and delay 0, asserted so a change is deliberate.
+const sprinkleSpot = 'spot:farming_ingredients_sprinkle_spot@92+0';
+
 
 let cases = 0;
 function test(name, fn) { fn(); cases++; console.log(`PASS ${name}`); }
@@ -72,7 +75,7 @@ test('putting an ingredient in the bin plays the sprinkle animation, its spotani
   const effects = observe(() => assert(use(p, 'weeds', binLoc), 'native weeds-on-bin accepted'));
   assert.equal(count(p, 'weeds'), 0, 'ingredient consumed');
   assert.equal(binState(p), 1, 'bin holds one ingredient');
-  assert.deepEqual(effects, ['anim:farming_ingredient_sprinkle', 'spot:farming_ingredients_sprinkle_spot', 'sound:farming_putin']);
+  assert.deepEqual(effects, ['anim:farming_ingredient_sprinkle', sprinkleSpot, 'sound:farming_putin']);
 });
 
 test('every ingredient class (normal, super, tomato) animates; the 15th item still animates and the 16th is refused silently', () => {
@@ -81,7 +84,7 @@ test('every ingredient class (normal, super, tomato) animates; the 15th item sti
     p.setVarBit(selector.id, base + 14);
     add(p, item, 2);
     const first = observe(() => assert(use(p, item, binLoc)));
-    assert.deepEqual(first, ['anim:farming_ingredient_sprinkle', 'spot:farming_ingredients_sprinkle_spot', 'sound:farming_putin'], `${item} 15th`);
+    assert.deepEqual(first, ['anim:farming_ingredient_sprinkle', sprinkleSpot, 'sound:farming_putin'], `${item} 15th`);
     assert.equal(binState(p), base + 15);
     const refused = observe(() => use(p, item, binLoc));
     assert.deepEqual(refused, [], `${item} refused into a full bin plays nothing`);
