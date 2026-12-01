@@ -137,3 +137,6 @@ queue(damage_player, 0, ~random_range(1, 10));
 [mapzoneexit,0_52_46] ~clear_desertheat_timer;
 [mapzoneexit,0_52_47] ~clear_desertheat_timer;
 [mapzoneexit,0_52_48] ~clear_desertheat_timer;
+
+[mapzoneexit,0_52_44] ~clear_desertheat_timer;
+[mapzoneexit,0_47_73] ~clear_desertheat_timer;

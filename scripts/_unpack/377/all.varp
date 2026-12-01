@@ -422,8 +422,6 @@ scope=perm
 [trail_status]
 scope=perm
 
-[varp747_unused]
-
 [elemental_workshop_bits]
 scope=perm
 
@@ -1017,8 +1015,6 @@ transmit=yes
 
 [varp639_bits]
 
-[agility_pyramid]
-transmit=yes
 
 
 

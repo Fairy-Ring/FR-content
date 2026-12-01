@@ -1,0 +1,182 @@
+// VERIFIED: revision-377 locs/maps/varbits and Tip.It Agility guide, 27 April 2006.
+// XP below is in tenths. The guide's 1,014-XP lap matches the mapped course:
+// four low walls, five rolling floors and a 300-XP doorway completion.
+// CANDIDATE: OSRS pre-buff revision 302441 supplies failure types and damage.
+// UNKNOWN engineering: exact movement cycles, approach/landing tiles and roll curve.
+
+[proc,agility_pyramid_success]()(boolean)
+// CANDIDATE no-fail threshold: OSRS Agility Pyramid, revision 15419120.
+// UNKNOWN interpolation: inherited stat_random curve, not an authentic probability.
+if (stat(agility) >= 75) return(true);
+return(stat_random(agility, 60, 255));
+
+[proc,agility_pyramid_layer]()(int)
+if (coordx(coord) >= 3328 & coordx(coord) < 3392 & coordz(coord) >= 2816 & coordz(coord) < 2880) return(coordy(coord));
+if (coordx(coord) >= 3008 & coordx(coord) < 3072 & coordz(coord) >= 4672 & coordz(coord) < 4736) return(calc(coordy(coord) + 2));
+return(0);
+
+[proc,agility_pyramid_settle]
+anim(null, 0);
+~update_bas;
+%varp747_unused = coord;
+%agility_pyramid_level = ~agility_pyramid_layer;
+settimer(agility_pyramid_hazards, 1);
+~start_desertheat_timer;
+
+[proc,agility_pyramid_fall](coord $landing, seq $animation, int $damage)
+~agility_exactmove($animation, 0, 2, coord, coord, 0, 60, ^exact_south, false);
+p_telejump($landing);
+~agility_pyramid_settle;
+~damage_self($damage);
+// Terminal: damage_self owns death and ring-of-life relocation.
+
+[proc,agility_pyramid_cross](coord $a, coord $b, int $xp, seq $animation, coord $fall, int $damage)
+if (stat(agility) < 30) return;
+// UNKNOWN engineering: scored crossings are forward-only, as on the other
+// agility courses. Silent reverse refusal prevents back-and-forth XP farming.
+if (distance(coord, $b) < distance(coord, $a)) return;
+def_coord $start = $a;
+def_coord $end = $b;
+~forcewalk2($start);
+if (coord ! $start) return;
+if (~agility_pyramid_success = false) {
+    def_seq $failure = agility_pyramid_gap_jump_fall;
+    // Low walls slip on the same side, without dropping a floor.
+    if ($xp = 80) {
+        $fall = $start;
+        $failure = human_walk_logbalance_stumble;
+    } else if ($xp = 520) $failure = agility_pyramid_ledge_fall_left;
+    else if ($animation = human_walk_logbalance) $failure = agility_pyramid_logfall_r;
+    else if ($xp = 564) $failure = agility_pyramid_sidestep_fall;
+    ~agility_pyramid_fall($fall, $failure, $damage);
+    return;
+}
+def_int $dir = ^exact_north;
+if (coordx($end) > coordx($start)) $dir = ^exact_east;
+else if (coordx($end) < coordx($start)) $dir = ^exact_west;
+else if (coordz($end) < coordz($start)) $dir = ^exact_south;
+~agility_exactmove($animation, 0, 3, $start, $end, 0, 90, $dir, false);
+p_telejump($end);
+~agility_pyramid_settle;
+stat_advance(agility, $xp);
+
+[oploc1,agility_pyramid_climbing_rocks]
+// Both cliff faces have four independently mapped clickable climbing-rock tiles.
+// VERIFIED level 30 entry. UNKNOWN engineering route: both faces span the
+// single blocked ridge, with an unrestricted exit for a drained player.
+def_int $z = coordz(loc_coord);
+if (coordy(coord) ! 0 | $z < 2843 | $z > 2846) return;
+if (coordx(coord) < 3344) {
+    if (stat(agility) < 30) return;
+    ~agility_pyramid_rocks(0_52_44_15_28, 0_52_44_21_28);
+} else {
+    ~agility_pyramid_rocks(0_52_44_21_28, 0_52_44_15_28);
+}
+
+[proc,agility_pyramid_rocks](coord $start, coord $end)
+~forcewalk2($start);
+if (coord ! $start) return;
+anim(human_reachforladder, 0);
+p_delay(2);
+p_telejump($end);
+~agility_pyramid_settle;
+
+[proc,agility_pyramid_stairs](boolean $up)
+if ($up = true & stat(agility) < 30) return;
+def_coord $start = movecoord(loc_coord, 0, 0, -1);
+def_coord $end = movecoord(loc_coord, 0, 1, 2);
+if ($up = false) {
+    $start = movecoord(loc_coord, 0, 0, 2);
+    $end = movecoord(loc_coord, 0, -1, -1);
+}
+// The cache renders floors four and five in a second, otherwise unreachable map.
+if ($up = true & loc_coord = 3_52_44_32_21) $end = 2_47_73_32_23;
+if ($up = false & loc_coord = 2_47_73_32_21) $end = 3_52_44_32_20;
+~forcewalk2($start);
+if (coord ! $start) return;
+anim(human_reachforladder, 0);
+p_delay(1);
+p_telejump($end);
+~agility_pyramid_settle;
+
+[oploc1,agility_pyramid_low_wall]
+switch_coord (loc_coord) {
+    case 1_52_44_26_33 : ~agility_pyramid_cross(1_52_44_26_32, 1_52_44_26_34, 80, human_walk_crumbledwall, 1_52_44_26_32, 4);
+    case 2_52_44_42_17 : ~agility_pyramid_cross(2_52_44_43_17, 2_52_44_41_17, 80, human_walk_crumbledwall, 2_52_44_43_17, 4);
+    case 3_52_44_30_23 : ~agility_pyramid_cross(3_52_44_30_22, 3_52_44_30_24, 80, human_walk_crumbledwall, 3_52_44_30_22, 4);
+    case 2_47_73_39_21 : ~agility_pyramid_cross(2_47_73_40_21, 2_47_73_38_21, 80, human_walk_crumbledwall, 2_47_73_40_21, 4);
+}
+
+[oploc1,agility_pyramid_jump_hotspot]
+switch_coord (loc_coord) {
+    case 2_52_44_28_31 : ~agility_pyramid_cross(2_52_44_28_30, 2_52_44_28_33, 220, agility_pyramid_gap_jump, 1_52_44_26_31, 8);
+    case 2_52_44_36_17 : ~agility_pyramid_cross(2_52_44_38_17, 2_52_44_35_17, 220, agility_pyramid_gap_jump, 1_52_44_36_16, 8);
+    case 3_52_44_42_25 : ~agility_pyramid_cross(3_52_44_42_27, 3_52_44_42_24, 220, agility_pyramid_gap_jump, 2_52_44_44_25, 8);
+    case 2_47_73_32_25 : ~agility_pyramid_cross(2_47_73_32_24, 2_47_73_32_27, 220, agility_pyramid_gap_jump, 3_52_44_30_25, 8);
+    case 2_47_73_40_23 : ~agility_pyramid_cross(2_47_73_40_25, 2_47_73_40_22, 220, agility_pyramid_gap_jump, 3_52_44_42_23, 8);
+    case 3_47_73_38_25 : ~agility_pyramid_cross(3_47_73_38_27, 3_47_73_38_24, 220, agility_pyramid_gap_jump, 2_47_73_40_25, 8);
+}
+
+[oploc1,agility_pyramid_plank_start] ~agility_pyramid_plank;
+[oploc1,agility_pyramid_plank_end] ~agility_pyramid_plank;
+[proc,agility_pyramid_plank]
+if (coordy(loc_coord) = 1 & coordx(loc_coord) = 3375) {
+    ~agility_pyramid_cross(1_52_44_47_30, 1_52_44_47_23, 564, human_walk_logbalance, 0_52_44_48_27, 10);
+} else if (coordy(loc_coord) = 3 & coordz(loc_coord) = 2835) {
+    ~agility_pyramid_cross(3_52_44_43_19, 3_52_44_36_19, 564, human_walk_logbalance, 2_52_44_40_17, 10);
+}
+
+[oploc1,agility_pyramid_ledge_hotspot] ~agility_pyramid_ledge;
+[oploc1,agility_pyramid_ledgebalance_start_south_hotspot] ~agility_pyramid_ledge;
+[oploc1,agility_pyramid_ledgebalance_end_south_hotspot] ~agility_pyramid_ledge;
+[oploc1,agility_pyramid_ledgebalance_start_west_hotspot] ~agility_pyramid_ledge;
+[oploc1,agility_pyramid_ledgebalance_end_west_hotspot] ~agility_pyramid_ledge;
+[proc,agility_pyramid_ledge]
+if (coordy(loc_coord) = 1 & coordz(loc_coord) = 2851) {
+    ~agility_pyramid_cross(1_52_44_35_35, 1_52_44_40_35, 520, agility_pyramid_ledge_walk_left, 0_52_44_36_37, 10);
+} else if (coordy(loc_coord) = 1 & coordz(loc_coord) = 2831) {
+    ~agility_pyramid_cross(1_52_44_36_16, 1_52_44_31_16, 520, agility_pyramid_ledge_walk_left, 0_52_44_34_14, 10);
+} else if (coordy(loc_coord) = 2) {
+    ~agility_pyramid_cross(2_52_44_44_25, 2_52_44_44_20, 520, agility_pyramid_ledge_walk_left, 1_52_44_46_22, 10);
+} else if (coordy(loc_coord) = 3) {
+    ~agility_pyramid_cross(3_52_44_30_26, 3_52_44_30_31, 520, agility_pyramid_ledge_walk_left, 2_52_44_28_27, 10);
+}
+
+[oploc1,agility_pyramid_wallhang_start_hotspot_ground] ~agility_pyramid_gap;
+[oploc1,agility_pyramid_wallhang_end_hotspot_ground] ~agility_pyramid_gap;
+[oploc1,agility_pyramid_wallhang_start_hotspot] ~agility_pyramid_gap;
+[oploc1,agility_pyramid_wallhang_end_hotspot] ~agility_pyramid_gap;
+[oploc1,agility_pyramid_wallhang_start_south_hotspot] ~agility_pyramid_gap;
+[oploc1,agility_pyramid_wallhang_end_south_hotspot] ~agility_pyramid_gap;
+[oploc1,agility_pyramid_wallhang_start_west_hotspot] ~agility_pyramid_gap;
+[oploc1,agility_pyramid_wallhang_end_west_hotspot] ~agility_pyramid_gap;
+[proc,agility_pyramid_gap]
+if (coordy(loc_coord) = 1) {
+    ~agility_pyramid_cross(1_52_44_44_16, 1_52_44_39_16, 564, human_climbing, 0_52_44_42_14, 8);
+} else if (coordx(loc_coord) < 3358) {
+    ~agility_pyramid_cross(2_52_44_28_20, 2_52_44_28_25, 564, human_climbing, 1_52_44_26_22, 8);
+} else {
+    ~agility_pyramid_cross(2_52_44_31_33, 2_52_44_36_33, 564, human_climbing, 1_52_44_34_35, 8);
+}
+
+[oploc1,agility_pyramid_wall_rocks]
+if (%agility_pyramid_top ! 0 | inv_freespace(inv) = 0) return;
+def_coord $stand = 3_47_73_34_25;
+if (coordz(loc_coord) = 4698) $stand = 3_47_73_34_26;
+~forcewalk2($stand);
+if (coord ! $stand) return;
+anim(agility_pyramid_top_climb, 0);
+p_delay(3);
+inv_add(inv, agility_pyramid_gold_pyramid, 1);
+%agility_pyramid_top = 1;
+~agility_pyramid_settle;
+
+[oploc1,agility_pyramid_door_hotspot] ~agility_pyramid_exit;
+[oploc1,agility_pyramid_door_hotspot_mirror] ~agility_pyramid_exit;
+[proc,agility_pyramid_exit]
+anim(human_reachforladder, 0);
+p_delay(1);
+p_telejump(0_52_44_36_13);
+%agility_pyramid_top = 0;
+~agility_pyramid_settle;
+stat_advance(agility, 3000);

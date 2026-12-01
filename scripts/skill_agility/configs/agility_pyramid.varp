@@ -1,0 +1,14 @@
+// Original revision-377 client field retained unchanged from all.varp.
+// UNKNOWN engineering persistence: the claimed-top bit must survive logout
+// until doorway completion. Simon's introduction/job flags survive with it.
+[agility_pyramid]
+scope=perm
+transmit=yes
+
+// UNKNOWN engineering use of original server-only slot 747: previous timer tile
+// distinguishes rolling-floor entry direction, including two-tile running.
+// Rebuilt on course entry, never saved or sent to the client.
+[varp747_unused]
+scope=temp
+type=coord
+transmit=no

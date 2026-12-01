@@ -19,3 +19,13 @@ data=coord_pair,0_51_46_0_0,0_51_48_30_63
 data=coord_pair,0_51_46_30_0,0_51_48_53_45
 // eastern desert
 data=coord_pair,0_51_46_53_0,0_52_48_63_63
+// VERIFIED exposure: Tip.It Agility guide, 27 April 2006, Agility Pyramid.
+// UNKNOWN engineering bounds: the two original pyramid map squares, all planes.
+data=coord_pair,0_52_44_0_0,0_52_44_63_63
+data=coord_pair,1_52_44_0_0,1_52_44_63_63
+data=coord_pair,2_52_44_0_0,2_52_44_63_63
+data=coord_pair,3_52_44_0_0,3_52_44_63_63
+data=coord_pair,0_47_73_0_0,0_47_73_63_63
+data=coord_pair,1_47_73_0_0,1_47_73_63_63
+data=coord_pair,2_47_73_0_0,2_47_73_63_63
+data=coord_pair,3_47_73_0_0,3_47_73_63_63

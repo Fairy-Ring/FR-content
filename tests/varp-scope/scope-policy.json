@@ -1,6 +1,7 @@
 {
   "referenceCommit": "457c8943b5c1c3ebe338a12a9b12418c6c96c325",
   "permanentDecisions": {
+    "agility_pyramid": "UNKNOWN engineering persistence: original transmitted slot 640 retains the claimed-top bit until doorway completion, preventing duplicate summit pickups after logout. Simon introduction and job flags survive with it; layer and transient tilt bits are reconstructed on zone entry.",
     "macro_digger_var": "UNKNOWN engineering relog persistence for the original Gravedigger grave and coffin puzzle word.",
     "macro_digger_var_2": "UNKNOWN engineering relog persistence for the original Gravedigger headstone and coffin display word.",
     "macro_digger_var_3": "UNKNOWN engineering relog persistence for the original Gravedigger inspection interface word.",
@@ -286,6 +287,7 @@
     }
   },
   "deliberatelyTemporary": {
+    "varp747_unused": "UNKNOWN engineering use of original server-only slot 747: session-only previous hazard-timer position, initialized at course entry and settled movement and cleared outside the course. It distinguishes reverse rolling-floor entry without misclassifying a two-tile forward run; it is never saved or transmitted.",
     "varp283_unused": "UNKNOWN engineering Rat Pits session token in reserved original slot 283; server-only native host UID, discarded after atomic settlement and logout. Escrow and owed credit live in the permanent ratpits_purse inventory.",
     "dt_stranger_uid": "Original server-only slot 420 holds only the active owned Stranger NPC UID. Logout removes that actor and discards this session token, without changing any diamond or quest progress.",
     "templetrek_temp_var": "Original slot 702 holds only the owned run's route, companion health, obstacle and encounter counters. Logout, death, escape and committed teleport end the run; native instance saves use a safe surface exit.",
@@ -482,7 +484,7 @@
     "abyssal_warp": "perm",
     "action_delay": "temp",
     "aggressive_npc": "temp",
-    "agility_pyramid": "temp",
+    "agility_pyramid": "perm",
     "agilityarena_varbit": "perm",
     "agrith_quest_varp": "perm",
     "ahoy_varbits_1": "perm",

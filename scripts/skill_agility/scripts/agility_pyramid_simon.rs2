@@ -1,0 +1,132 @@
+// CANDIDATE dialogue: OSRS Wiki revision 14748386 and RuneScape Wiki revision 37165838.
+// UNKNOWN adaptations: combine their offer wording and singular/plural forms.
+// VERIFIED 377-era price: Tip.It Agility guide, 27 April 2006 (1,000 coins per top).
+// Adapt the later OSRS 10,000-coin offer to that period price, not the later buff.
+
+[opnpc1,agility_pyramid_simon]
+if (testbit(%agility_pyramid, ^agility_pyramid_simon_named_bit) = ^false) {
+    @agility_pyramid_simon_first_talk;
+    return;
+}
+if (testbit(%agility_pyramid, ^agility_pyramid_simon_job_bit) = ^false) {
+    @agility_pyramid_simon_job_offer;
+    return;
+}
+@agility_pyramid_simon_subsequent;
+return;
+
+[label,agility_pyramid_simon_first_talk]
+~chatplayer("<p,neutral>Hello.");
+~chatnpc("<p,neutral>G'day, mate. I'm Simon - Simon Templeton. Who are you?");
+%agility_pyramid = setbit(%agility_pyramid, ^agility_pyramid_simon_named_bit);
+@agility_pyramid_simon_job_offer;
+return;
+
+[label,agility_pyramid_simon_job_offer]
+~chatplayer("<p,neutral>I'm <displayname>. What are you doing all the way out here?");
+~chatnpc("<p,neutral>I've been contracted to retrieve artefacts from the top of this magnificent pyramid.");
+~chatplayer("<p,quiz>So, why are you down here and not up there then?");
+~chatnpc("<p,neutral>Well, it's me back - an old injury I picked up in Sophanem has come back to haunt me. I was working for the Museum of Varrock, and the gold I had been given wasn't enough to pay for the carpet rides, let alone any decent equipment.|But that was a long time ago... I can't even lift a chisel right now. There's no way I can climb all the way up there.");
+~chatplayer("<p,quiz>How on earth did you get down the cliff face, then?");
+~chatnpc("<p,neutral>That's what set off the injury. I was fine before I scrabbled down that pesky slope. I think it will be a while before I can climb back up again; I must be getting old.");
+~chatnpc("<p,neutral>Hang on a second... You look like you're pretty agile and up for a challenge. How about you retrieve it for me?");
+~chatnpc("<p,neutral>I'll tell you what, I'll give you 1,000 coins for every artefact you get for me.");
+~chatplayer("<p,neutral>I'll see what I can do.");
+~chatnpc("<p,happy>Good on ya, mate!");
+%agility_pyramid = setbit(%agility_pyramid, ^agility_pyramid_simon_job_bit);
+return;
+
+[label,agility_pyramid_simon_subsequent]
+if (testbit(%agility_pyramid, ^agility_pyramid_simon_job_done_bit) = ^true) {
+    ~chatnpc("<p,neutral>G'day, mate. Got any new pyramid artefacts for me?");
+} else {
+    ~chatplayer("<p,neutral>Hello, Simon.");
+    ~chatnpc("<p,neutral>G'day, <displayname>.");
+    ~chatplayer("<p,neutral>How's it going?");
+    ~chatnpc("<p,neutral>Not bad, mate, not bad at all. Got any artefacts for me?");
+}
+if (inv_total(inv, agility_pyramid_gold_pyramid) > 0) {
+    @agility_pyramid_simon_top_options;
+    return;
+}
+~chatplayer("<p,neutral>No, I haven't.");
+if (testbit(%agility_pyramid, ^agility_pyramid_simon_job_done_bit) = ^true) {
+    ~chatnpc("<p,neutral>Well, keep my offer in mind if you do find one.");
+    ~chatplayer("<p,neutral>I will. Goodbye, Simon.");
+    ~chatnpc("<p,neutral>Bye, mate.");
+} else {
+    ~chatnpc("<p,neutral>Try harder, mate! It won't be long till some other critter turns up and snatches them out from under your eyes.");
+    ~chatplayer("<p,neutral>I will, goodbye.");
+    ~chatnpc("<p,neutral>Bye, cobber.");
+}
+return;
+
+[opnpcu,agility_pyramid_simon]
+switch_obj(last_useitem) {
+    case agility_pyramid_gold_pyramid : @agility_pyramid_simon_use_top;
+    case default : ~displaymessage(^dm_default);
+}
+return;
+
+[label,agility_pyramid_simon_use_top]
+if (inv_total(inv, agility_pyramid_gold_pyramid) <= 0) return;
+if (testbit(%agility_pyramid, ^agility_pyramid_simon_named_bit) = ^false) {
+    %agility_pyramid = setbit(%agility_pyramid, ^agility_pyramid_simon_named_bit);
+}
+if (testbit(%agility_pyramid, ^agility_pyramid_simon_job_bit) = ^false) {
+    %agility_pyramid = setbit(%agility_pyramid, ^agility_pyramid_simon_job_bit);
+}
+~chatnpc("<p,neutral>Got any Agility Pyramid artefacts? I'll give you cash for any you have.");
+@agility_pyramid_simon_top_options;
+return;
+
+[label,agility_pyramid_simon_top_options]
+def_int $tops = inv_total(inv, agility_pyramid_gold_pyramid);
+if ($tops <= 0) return;
+def_int $choice = 0;
+if ($tops = 1) {
+    $choice = ~p_choice2("Sell it.", 1, "Keep it.", 2);
+} else {
+    $choice = ~p_choice2("Sell them.", 1, "Keep them.", 2);
+}
+if ($choice = 2) {
+    if ($tops = 1) {
+        ~chatplayer("<p,neutral>I have one, but I want to keep it for now.");
+    } else {
+        ~chatplayer("<p,neutral>I have some, but I want to keep them for now.");
+    }
+    ~chatnpc("<p,neutral>Careful, mate, people might come looking for a thing like that!");
+    if ($tops = 1) {
+        ~chatplayer("<p,neutral>Thanks for the advice, but I'll hang onto it for now.");
+    } else {
+        ~chatplayer("<p,neutral>Thanks for the advice, but I'll hang onto them for now.");
+    }
+    ~chatnpc("<p,neutral>Bye, cobber.");
+    return;
+}
+if ($choice ! 1) return;
+
+def_int $sale_count = inv_total(inv, agility_pyramid_gold_pyramid);
+if ($sale_count <= 0) return;
+if ($sale_count = 1) {
+    ~chatplayer("<p,neutral>I have one here I'll sell you.");
+} else {
+    ~chatplayer("<p,neutral>I have some here I'll sell you.");
+}
+def_int $payment = multiply($sale_count, ^agility_pyramid_simon_top_price);
+// Do not consume an artefact if the existing coin stack cannot hold payment.
+if (inv_total(inv, coins) > calc(2147483647 - $payment)) return;
+// The top is unstackable and coins are stackable, so removing all tops first
+// frees a slot for the coin stack even when the inventory started full.
+inv_del(inv, agility_pyramid_gold_pyramid, $sale_count);
+inv_add(inv, coins, $payment);
+%agility_pyramid = setbit(%agility_pyramid, ^agility_pyramid_simon_job_done_bit);
+if ($sale_count = 1) {
+    mes("You hand over the artefact and Simon hands you <tostring($payment)> coins.");
+} else {
+    mes("You hand over the artefacts and Simon hands you <tostring($payment)> coins.");
+}
+~chatnpc("<p,happy>Ripper! Thanks a bundle, mate! Thanks to you I can fulfill me contract. You're a true blue! The boss will be pleased.");
+~chatplayer("<p,neutral>Glad I was able to help... but who is your boss? I thought you worked for the museum?");
+~chatnpc("<p,neutral>Mind your own bizzo, mate. But if you get any more, you know where I am!");
+return;

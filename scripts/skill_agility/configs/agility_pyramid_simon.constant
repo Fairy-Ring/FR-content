@@ -1,0 +1,7 @@
+// Client 377: agility_pyramid varbits named/job/job_done occupy bits 10-12.
+^agility_pyramid_simon_named_bit = 10
+^agility_pyramid_simon_job_bit = 11
+^agility_pyramid_simon_job_done_bit = 12
+
+// VERIFIED: Tip.It Agility guide, 27 April 2006: 1,000 coins per Pyramid top.
+^agility_pyramid_simon_top_price = 1000
