@@ -21,6 +21,10 @@ const Packet = await load('io/Packet.ts');
 const { PlayerLoading } = await import(pathToFileURL(path.join(engine, 'src/engine/entity/PlayerLoading.ts')).href);
 const { PlayerStat } = await import(pathToFileURL(path.join(engine, 'src/engine/entity/PlayerStat.ts')).href);
 const routefinder = await import(pathToFileURL(path.join(engine, 'src/engine/routefinder/index.ts')).href);
+const { MoveSpeed } = await import(pathToFileURL(path.join(engine, 'src/engine/entity/MoveSpeed.ts')).href);
+const SeqType = await load('cache/config/SeqType.ts');
+const OpLoc = await load('network/game/client/model/OpLoc.ts');
+const OpLocHandler = await load('network/game/client/handler/OpLocHandler.ts');
 
 assert.equal(Environment.NODE_XPRATE, 1, 'the packed course uses unscaled experience');
 assert.equal(Environment.NODE_MEMBERS, true, 'the full members map is loaded');
@@ -65,6 +69,21 @@ function withPlayer(action, level = 30) {
     return action(p);
   } finally {
     dispose(p);
+  }
+}
+
+function animations(p, action) {
+  const played = new Set();
+  const original = p.playAnimation;
+  p.playAnimation = function (anim, delay) {
+    original.call(this, anim, delay);
+    if (anim >= 0 && this.animProtect === 0 && this.animId === anim) played.add(anim);
+  };
+  try {
+    action();
+    return played;
+  } finally {
+    p.playAnimation = original;
   }
 }
 
@@ -240,11 +259,16 @@ for (const row of obstacleRows) {
     const p = player();
     try {
       skill(p, 'AGILITY', 30);
+      enterCourse(p, from);
       const beforeHp = p.levels[PlayerStat.HITPOINTS];
       const beforeXp = p.stats[PlayerStat.AGILITY];
       const randomCalls = withRandom(success ? 0 : 0.999, () => operate(p, target, 1, { from }));
-      assert.equal(randomCalls, success ? 1 : 2, `${route.key} draws one Agility roll and, on damage, one shared hit sound`);
-      if (success) {
+      assert.equal(randomCalls, side === 1 ? 0 : success ? 1 : 2, `${route.key}: reverse refusal never rolls; forward damage adds one shared hit sound`);
+      if (side === 1) {
+        assert.deepEqual(tile(p), from, `${route.key}: reverse crossing is silently refused`);
+        assert.equal(p.stats[PlayerStat.AGILITY], beforeXp, `${route.key}: reverse crossing awards zero XP`);
+        assert.equal(p.levels[PlayerStat.HITPOINTS], beforeHp, `${route.key}: reverse refusal causes no damage`);
+      } else if (success) {
         assert.deepEqual(tile(p), end, `${route.key} success reaches the opposite bank`);
         assert.equal(p.stats[PlayerStat.AGILITY] - beforeXp, route.xp, `${route.key} success awards source-backed tenths XP`);
         walkable(end, `${route.key} successful landing`);
@@ -257,10 +281,11 @@ for (const row of obstacleRows) {
         const damage = row.name === 'agility_pyramid_low_wall' ? 4 : route.kind === 'ledge' || route.kind === 'plank' ? 10 : 8;
         assert.equal(beforeHp - p.levels[PlayerStat.HITPOINTS], damage, `${route.key} failure applies candidate damage`);
       }
-      const landing = success ? end : expectedFall;
+      const landing = side === 1 ? from : success ? end : expectedFall;
       assert.equal(bit(p, 'agility_pyramid_level'), landing[1] >> 6 === 47 ? landing[0] + 2 : landing[0], `${route.key} landing restores the rendered course layer`);
       testedOutcomes.add(`${route.key}:${side}:${success}`);
-      check(`${row.name} ${row.coord}: native ${success ? 'success' : 'failure'} from bank ${side}`, () => {});
+      assert.equal(p.animProtect, 0, `${route.key}: native outcome leaves ordinary animations unprotected`);
+      check(`${row.name} ${row.coord}: native ${side === 1 ? 'reverse refusal' : success ? 'success' : 'failure'} from bank ${side}`, () => {});
     } finally {
       dispose(p);
     }
@@ -294,6 +319,35 @@ check('Agility 29 cannot cross the VERIFIED level-30 low-wall gate', () => {
     assert.deepEqual(tile(p), start, 'under-level native click does not cross or move the player');
     assert.equal(p.stats[PlayerStat.AGILITY], before, 'under-level click awards no XP');
   }, 29);
+});
+
+check('alternating plank options cannot return to the paying bank or farm XP', () => {
+  const route = CROSS_CASES.find(candidate => candidate.key === 'plank L1');
+  const forwardRow = obstacleRows.find(row => crossCase(row) === route && outcomeStand(row, route, 0));
+  const reverseRow = obstacleRows.find(row => crossCase(row) === route && outcomeStand(row, route, 1));
+  const forward = outcomeStand(forwardRow, route, 0);
+  const reverse = outcomeStand(reverseRow, route, 1);
+  const handler = new OpLocHandler();
+  withPlayer(p => {
+    const before = p.stats[PlayerStat.AGILITY];
+    operate(p, forward.target, 1, { from: forward.from });
+    assert.equal(p.stats[PlayerStat.AGILITY] - before, route.xp, 'the first forward crossing pays once');
+    for (let attempt = 0; attempt < 6; attempt++) {
+      if (attempt % 2 === 0) {
+        assertWalk(tile(p), reverse.from, 'plank reverse option remains reachable on the exit bank');
+        operate(p, reverse.target, 1, { from: reverse.from });
+      } else {
+        assert(handler.handle(new OpLoc(1, forwardRow.x, forwardRow.z, forwardRow.id), p), 'native client accepts the distant forward-option request');
+        for (let tick = 0; tick < 8; tick++) {
+          Object.assign(p, { walkDir: -1, runDir: -1, stepsTaken: 0, moveSpeed: MoveSpeed.WALK });
+          p.processInteraction();
+          completeActive(p);
+        }
+      }
+      assert.equal(p.stats[PlayerStat.AGILITY] - before, route.xp, 'alternating requests cannot repeat the forward reward');
+      assert.equal(pathBetween(tile(p), worldCoord(route.a)).length, 0, 'the refused return leaves the paying bank unreachable by ordinary walking');
+    }
+  }, 75);
 });
 
 function stairCoords(row, up) {
@@ -385,6 +439,11 @@ const topVarbit = types.VarBitType.get(types.VarBitType.getId('agility_pyramid_t
 const topVarp = types.VarPlayerType.get(topVarbit.basevar);
 assert.equal(topVarp.scope, types.VarPlayerType.SCOPE_PERM, 'claimed-top state is in the native permanent save scope');
 assert.equal(topVarp.transmit, true, 'the durable course varp keeps its original client transmission');
+const movementVarp = types.VarPlayerType.getByName('varp747_unused');
+assert(movementVarp, 'the compiled server-only movement history exists');
+assert.equal(movementVarp.id, 747, 'movement history reuses the original reserved slot without growing the client varp table');
+assert.equal(movementVarp.scope, types.VarPlayerType.SCOPE_TEMP, 'movement direction is session-only');
+assert.equal(movementVarp.transmit, false, 'movement history never adds a client varp');
 const [firstRock, secondRock] = courseRows.get('agility_pyramid_wall_rocks');
 const topStand = row => {
   const authored = [3, 3042, row.z];
@@ -467,6 +526,34 @@ check('the mirrored doorway option also awards 300 XP and resets the claim', () 
   });
 });
 
+check('entrance, stairs, crossings, summit and doorway preserve ordinary on-course and off-course animations', () => {
+  withPlayer(p => {
+    const use = (row, from, expectedAnimation) => {
+      assert.equal(p.animProtect, 0, 'ordinary player begins each action unprotected');
+      const played = animations(p, () => withRandom(0, () => operate(p, locFor(row), 1, { from })));
+      assert.equal(p.animProtect, 0, `${row.name}: action preserves ordinary animation state`);
+      if (expectedAnimation) assert(played.has(SeqType.getId(expectedAnimation)), `${row.name}: ${expectedAnimation} actually plays`);
+    };
+    const entrance = rockRows.find(row => row.x === 3344 && row.z === 2844);
+    use(entrance, worldCoord('0_52_44_15_28'), 'human_reachforladder');
+    const stair = courseRows.get('agility_pyramid_steps1').find(row => row.coord === '0_52_44_26_15');
+    const { start } = stairCoords(stair, true);
+    use(stair, standNear(stair, start, start, 'animation stair stand'), 'human_reachforladder');
+    const wall = courseRows.get('agility_pyramid_low_wall').find(row => row.coord === '1_52_44_26_33');
+    use(wall, outcomeStand(wall, crossCase(wall), 0).from, 'human_walk_crumbledwall');
+    use(firstRock, topStand(firstRock), 'agility_pyramid_top_climb');
+    const door = doorRows.find(row => row.name === 'agility_pyramid_door_hotspot');
+    use(door, standNear(door, [door.level, door.x, door.z], null, 'animation doorway'), 'human_reachforladder');
+    p.teleport(3207, 3216, 0);
+    drainQueues(p);
+    const punch = SeqType.getId('human_unarmedpunch');
+    assert(punch >= 0, 'the original unarmed punch sequence resolves');
+    const played = animations(p, () => p.playAnimation(punch, 0));
+    assert.equal(p.animProtect, 0, 'leaving the course never disables combat or skilling animations');
+    assert(played.has(punch), 'the off-course human_unarmedpunch actually plays');
+  });
+});
+
 function timerScript(name) {
   const script = ScriptProvider.getByName(`[timer,${name}]`);
   assert(script, `compiled timer ${name} is present`);
@@ -528,33 +615,57 @@ for (const route of CROSS_CASES) {
 
 
 const ROLLERS = [
-  { key: 'main L1 north roller', tile: [1, 3354, 2841], end: [1, 3354, 2843], fall: [0, 3353, 2841], level: 1 },
-  { key: 'main L1 east roller', tile: [1, 3374, 2835], end: [1, 3374, 2834], fall: [0, 3376, 2835], level: 3 },
-  { key: 'main L2 roller', tile: [2, 3368, 2849], end: [2, 3370, 2849], fall: [1, 3368, 2851], level: 2 },
-  { key: 'upper map L2 roller', tile: [2, 3048, 4699], end: [2, 3048, 4698], fall: [3, 3370, 2843], level: 4 },
-  { key: 'upper map L3 roller', tile: [3, 3044, 4699], end: [3, 3046, 4699], fall: [2, 3044, 4701], level: 5 }
+  { key: 'main L1 north roller', tile: [1, 3354, 2841], direction: [0, 1], end: [1, 3354, 2843], fall: [0, 3353, 2841], level: 1 },
+  { key: 'main L1 east roller', tile: [1, 3374, 2835], direction: [0, -1], end: [1, 3374, 2834], fall: [0, 3376, 2835], level: 3 },
+  { key: 'main L2 roller', tile: [2, 3368, 2849], direction: [1, 0], end: [2, 3370, 2849], fall: [1, 3368, 2851], level: 2 },
+  { key: 'upper map L2 roller', tile: [2, 3048, 4699], direction: [0, -1], end: [2, 3048, 4698], fall: [3, 3370, 2843], level: 4 },
+  { key: 'upper map L3 roller', tile: [3, 3044, 4699], direction: [1, 0], end: [3, 3046, 4699], fall: [2, 3044, 4701], level: 5 }
 ];
 const hazardScript = timerScript('agility_pyramid_hazards');
 
+function rollingApproach(roller, steps, reverse = false) {
+  const [dx, dz] = roller.direction;
+  const entry = [...roller.tile];
+  if (dx > 0 && reverse) entry[1]++;
+  if ((dz > 0 && reverse) || (dz < 0 && !reverse)) entry[2]++;
+  const sign = reverse ? -1 : 1;
+  const start = [entry[0], entry[1] - sign * steps * dx, entry[2] - sign * steps * dz];
+  return { entry, start };
+}
+
+function moveOntoRoller(p, roller, steps, reverse = false, clock = 100) {
+  const { entry, start } = rollingApproach(roller, steps, reverse);
+  assertWalk(start, entry, `${roller.key}: ordinary ${reverse ? 'backward' : 'forward'} entry`);
+  enterCourse(p, start, clock);
+  fireTimer(p, 'agility_pyramid_hazards', 0); // Sample the genuine approach tile before movement.
+  Object.assign(p, { walkDir: -1, runDir: -1, stepsTaken: 0, moveSpeed: steps === 2 ? MoveSpeed.RUN : MoveSpeed.WALK });
+  p.queueWaypoint(entry[1], entry[2]);
+  assert(p.processMovement(), `${roller.key}: native movement advances`);
+  assert.equal(p.stepsTaken, steps, `${roller.key}: ${steps === 2 ? 'running takes two tiles in one tick' : 'walking takes one tile'}`);
+  assert.deepEqual(tile(p), entry, `${roller.key}: native movement reaches the entry floor`);
+}
+
 for (const roller of ROLLERS) {
-  for (const success of [true, false]) {
-    const p = player();
-    try {
-      skill(p, 'AGILITY', 30);
-      enterCourse(p, roller.tile);
-      assert(p.timers.has(hazardScript.id), `${roller.key}: actual zone entry arms the course hazard timer`);
-      const beforeXp = p.stats[PlayerStat.AGILITY];
-      const beforeHp = p.levels[PlayerStat.HITPOINTS];
-      const { calls } = fireTimer(p, 'agility_pyramid_hazards', success ? 0 : 0.999);
-      assert.equal(calls, success ? 1 : 2, `${roller.key}: one Agility roll plus a hit-sound draw on failure`);
-      assert.deepEqual(tile(p), success ? roller.end : roller.fall, `${roller.key}: timer ${success ? 'success' : 'failure'} lands correctly`);
-      assert.equal(p.stats[PlayerStat.AGILITY] - beforeXp, success ? 120 : 0, `${roller.key}: timer awards 12 XP only on success`);
-      assert.equal(beforeHp - p.levels[PlayerStat.HITPOINTS], success ? 0 : 6, `${roller.key}: only failure deals candidate damage`);
-      assert.equal(bit(p, `agility_pyramid_tilt_${roller.level}`), 0, `${roller.key}: timer clears its tilt varbit after either result`);
-      walkable(success ? roller.end : roller.fall, `${roller.key}: timer landing`);
-      check(`${roller.key}: real timer ${success ? 'success' : 'failure'}`, () => {});
-    } finally {
-      dispose(p);
+  for (const steps of [1, 2]) {
+    for (const reverse of [false, true]) {
+      for (const success of [true, false]) {
+        withPlayer(p => {
+          moveOntoRoller(p, roller, steps, reverse);
+          assert(p.timers.has(hazardScript.id), `${roller.key}: actual zone entry arms the course hazard timer`);
+          const beforeXp = p.stats[PlayerStat.AGILITY];
+          const beforeHp = p.levels[PlayerStat.HITPOINTS];
+          const { calls } = fireTimer(p, 'agility_pyramid_hazards', success ? 0 : 0.999);
+          assert.equal(calls, reverse ? 1 : success ? 1 : 2, `${roller.key}: backward entry never makes an Agility roll; actual damage consumes a hit-sound draw`);
+          const landing = !reverse && success ? roller.end : roller.fall;
+          assert.deepEqual(tile(p), landing, `${roller.key}: timer outcome lands correctly`);
+          assert.equal(p.stats[PlayerStat.AGILITY] - beforeXp, !reverse && success ? 120 : 0, `${roller.key}: only forward success earns 12 XP`);
+          assert.equal(beforeHp - p.levels[PlayerStat.HITPOINTS], reverse ? 1 : success ? 0 : 6, `${roller.key}: reverse always loses 1 HP; forward failure loses 6`);
+          assert.equal(bit(p, `agility_pyramid_tilt_${roller.level}`), 0, `${roller.key}: timer clears its tilt varbit`);
+          assert.equal(p.animProtect, 0, `${roller.key}: rolling never changes ordinary animation protection`);
+          walkable(landing, `${roller.key}: timer landing`);
+          check(`${roller.key}: native ${steps === 2 ? 'run' : 'walk'} ${reverse ? 'backward fall' : success ? 'forward success' : 'forward failure'} at RNG ${success ? 0 : 0.999}`, () => {});
+        }, reverse ? 75 : 30);
+      }
     }
   }
 }
@@ -643,14 +754,17 @@ check('native mapzone exits preserve desert exposure and clear timers outside th
   }
 });
 
-check('every failure landing has an ordinary walking escape to a course interaction', () => {
+check('every scored exit and failure landing can walk to a forward interaction or ground exit', () => {
   const approaches = [
     ...successfulCrossings.map(crossing => crossing.from),
-    ...stairTransitions.map(transition => transition.from),
-    ...ROLLERS.map(roller => roller.tile),
+    ...stairTransitions.filter(transition => transition.row.name === 'agility_pyramid_steps1').map(transition => transition.from),
+    ...ROLLERS.map(roller => rollingApproach(roller, 1).entry),
+    standNear(doorRows.find(row => row.name === 'agility_pyramid_door_hotspot'),
+      worldCoord('3_47_73_38_24'), worldCoord('3_47_73_38_24'), 'summit ground-exit approach'),
     worldCoord('0_52_44_21_28')
   ];
   const landings = [
+    ...CROSS_CASES.map(route => worldCoord(route.b)),
     ...CROSS_CASES.flatMap(route => route.fall === 'start' ? [worldCoord(route.a), worldCoord(route.b)] : [worldCoord(route.fall)]),
     ...ROLLERS.map(roller => roller.fall),
     ...MOVING_BLOCKS.map(block => block.fall)
@@ -690,13 +804,9 @@ check('one sequential native lap connects every obstacle and awards exactly 1,01
     };
     const roll = index => {
       const roller = ROLLERS[index];
-      // Each cache floor is 2x2; its opposite bank can be wall-separated.
-      const entries = [[0, 0], [0, 1], [1, 0], [1, 1]].map(([dx, dz]) =>
-        [roller.tile[0], roller.tile[1] + dx, roller.tile[2] + dz]);
-      const from = entries.find(entry => pathBetween(tile(p), entry).length > 0);
-      assert(from, `${roller.key}: sequential approach reaches a mapped floor entry`);
-      assertWalk(tile(p), from, `${roller.key}: sequential approach`);
-      enterCourse(p, from, World.currentTick);
+      const { start } = rollingApproach(roller, 1);
+      assertWalk(tile(p), start, `${roller.key}: sequential approach reaches the forward bank`);
+      moveOntoRoller(p, roller, 1, false, World.currentTick);
       fireTimer(p, 'agility_pyramid_hazards', 0);
       assert.deepEqual(tile(p), roller.end, `${roller.key}: sequential crossing`);
     };
@@ -741,6 +851,7 @@ check('one sequential native lap connects every obstacle and awards exactly 1,01
     assert.equal(bit(p, 'agility_pyramid_top'), 0, 'lap completion resets the claimed top');
     assert.equal(bit(p, 'agility_pyramid_level'), 0, 'lap completion renders the base');
     assert.equal(p.stats[PlayerStat.AGILITY] - beforeXp, 10140, '19 fixed crossings + five rollers + doorway equal 1,014 source-backed XP');
+    assert.equal(p.animProtect, 0, 'the complete lap leaves combat, skilling and emote animations enabled');
   });
 });
 

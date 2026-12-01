@@ -18,7 +18,7 @@ return(0);
 [proc,agility_pyramid_settle]
 anim(null, 0);
 ~update_bas;
-p_animprotect(^true);
+%varp747_unused = coord;
 %agility_pyramid_level = ~agility_pyramid_layer;
 settimer(agility_pyramid_hazards, 1);
 ~start_desertheat_timer;
@@ -32,15 +32,13 @@ p_telejump($landing);
 
 [proc,agility_pyramid_cross](coord $a, coord $b, int $xp, seq $animation, coord $fall, int $damage)
 if (stat(agility) < 30) return;
+// UNKNOWN engineering: scored crossings are forward-only, as on the other
+// agility courses. Silent reverse refusal prevents back-and-forth XP farming.
+if (distance(coord, $b) < distance(coord, $a)) return;
 def_coord $start = $a;
 def_coord $end = $b;
-if (distance(coord, $b) < distance(coord, $a)) {
-    $start = $b;
-    $end = $a;
-}
 ~forcewalk2($start);
 if (coord ! $start) return;
-p_animprotect(^false);
 if (~agility_pyramid_success = false) {
     def_seq $failure = agility_pyramid_gap_jump_fall;
     // Low walls slip on the same side, without dropping a floor.

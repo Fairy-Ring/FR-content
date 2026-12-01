@@ -287,6 +287,7 @@
     }
   },
   "deliberatelyTemporary": {
+    "varp747_unused": "UNKNOWN engineering use of original server-only slot 747: session-only previous hazard-timer position, initialized at course entry and settled movement and cleared outside the course. It distinguishes reverse rolling-floor entry without misclassifying a two-tile forward run; it is never saved or transmitted.",
     "varp283_unused": "UNKNOWN engineering Rat Pits session token in reserved original slot 283; server-only native host UID, discarded after atomic settlement and logout. Escrow and owed credit live in the permanent ratpits_purse inventory.",
     "dt_stranger_uid": "Original server-only slot 420 holds only the active owned Stranger NPC UID. Logout removes that actor and discards this session token, without changing any diamond or quest progress.",
     "templetrek_temp_var": "Original slot 702 holds only the owned run's route, companion health, obstacle and encounter counters. Logout, death, escape and committed teleport end the run; native instance saves use a safe surface exit.",

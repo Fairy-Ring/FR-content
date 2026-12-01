@@ -1,6 +1,7 @@
-// CANDIDATE dialogue: Old School Wiki, Transcript:Simon Templeton, revision 14748386 (2024-09-22).
-// VERIFIED 377-era sale price: Tip.It Agility guide capture, 27 April 2006 (1,000 coins per Pyramid top).
-// The later Old School 10,000-coin payout is deliberately not used here.
+// CANDIDATE dialogue: OSRS Wiki revision 14748386 and RuneScape Wiki revision 37165838.
+// UNKNOWN adaptations: combine their offer wording and singular/plural forms.
+// VERIFIED 377-era price: Tip.It Agility guide, 27 April 2006 (1,000 coins per top).
+// Adapt the later OSRS 10,000-coin offer to that period price, not the later buff.
 
 [opnpc1,agility_pyramid_simon]
 if (testbit(%agility_pyramid, ^agility_pyramid_simon_named_bit) = ^false) {
