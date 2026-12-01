@@ -434,6 +434,8 @@ jobs:
           run_test tests/beta-bugs/test_mime_stranding.mjs env NODE_MEMBERS=true node --import tsx ../content/tests/beta-bugs/test_mime_stranding.mjs
           run_test tests/beta-bugs/test_donie_and_bookcase.mjs env NODE_MEMBERS=true node --import tsx ../content/tests/beta-bugs/test_donie_and_bookcase.mjs
           run_test tests/slice4-polish/test_slice4_polish.mjs env NODE_MEMBERS=true node --import tsx ../content/tests/slice4-polish/test_slice4_polish.mjs
+          run_test tests/agility-pyramid/test_course.mjs env NODE_MEMBERS=true NODE_XPRATE=1 node --import tsx ../content/tests/agility-pyramid/test_course.mjs
+          run_test tests/agility-pyramid/test_simon.mjs env NODE_MEMBERS=true NODE_XPRATE=1 node --import tsx ../content/tests/agility-pyramid/test_simon.mjs
           exit "$failed"
 
       - name: Write job summary
