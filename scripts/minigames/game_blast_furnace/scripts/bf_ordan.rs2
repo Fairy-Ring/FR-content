@@ -1,0 +1,23 @@
+// Ordan's ore shop in the Blast Furnace room.
+// VERIFIED Tip.it 4 Nov 2005 (web.archive.org/web/20051104234945/http://www.tip.it/runescape/?page=blast_furnace.htm):
+// Ordan sells ores up to mithril, keeps at most 100 of each, and buys noted ores back
+// at a loss between his buying and selling prices.
+// CANDIDATE multipliers 400/1500 and delta 30: OSRS Wiki Ordan revision 14250508 (1 Mar 2022),
+// before the 11 Jan 2023 change that made his prices static. The shop name "Ore seller."
+// comes from the same revision. No period price table survives in the bounded pass.
+// CANDIDATE dialogue: OSRS Wiki Transcript:Ordan revision 14387245 (12 Mar 2023).
+// The transcript history begins in 2023 and does not prove revision-377 wording.
+[opnpc1,smithing_guild_ore_seller]
+~chatnpc("<p,neutral>Are you here to smith? Do you want to buy some ore?");
+if (~p_choice2("Yes please.", 1, "No thanks.", 2) = 1) {
+    ~bf_open_ordan_shop;
+    return;
+}
+~chatplayer("<p,neutral>No thanks.");
+~chatnpc("<p,angry>Well don't waste my time then!");
+
+[opnpc3,smithing_guild_ore_seller]
+~bf_open_ordan_shop;
+
+[proc,bf_open_ordan_shop]
+~openshop(smithing_guild_ore_seller, ^bf_ordan_buy_multiplier, ^bf_ordan_sell_multiplier, ^bf_ordan_delta, "Ore seller.");

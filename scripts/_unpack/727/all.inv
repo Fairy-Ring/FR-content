@@ -3245,6 +3245,7 @@ size=18
 size=9
 
 [smithing_guild_ore_seller]
+// VERIFIED every ore up to mithril, at most 100 of each: Tip.it 4 Nov 2005 Blast Furnace guide.
 // UNKNOWN ORDAN_RESTOCK_TICKS=200: inherited authored server rate, not cache data.
 // Period Tip.it describes dwarf deliveries; visible deliveries are not implemented.
 scope=shared

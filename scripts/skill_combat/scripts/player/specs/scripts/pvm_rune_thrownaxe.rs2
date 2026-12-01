@@ -45,6 +45,17 @@ if ($duration = null) { // spec is over
 ~pvm_thrownaxe_drop_sa($rhand, divide($duration, 30));
 
 [proc,pvm_rune_thrownaxe_hunt](coord $origin, npc_uid $target1, npc_uid $target2, npc_uid $target3, npc_uid $target4)(npc_uid)
+// Waterbirth door-support bypass (labels in waterbirth_support.rs2).
+if (~waterbirth_support_chain_origin($origin) = true) {
+    npc_huntall($origin, 3, ^vis_off);
+    while (.npc_findnext = true) {
+        if (.npc_uid ! $target1 & .npc_uid ! $target2 & .npc_uid ! $target3 & .npc_uid ! $target4
+            & ~waterbirth_is_support_type(.npc_type) = true) {
+            return(.npc_uid);
+        }
+    }
+    return(null);
+}
 npc_huntall($origin, 3, ^vis_lineofsight);
 while (.npc_findnext = true) {
     if (.npc_uid ! $target1 & .npc_uid ! $target2 & .npc_uid ! $target3 & .npc_uid ! $target4) {
