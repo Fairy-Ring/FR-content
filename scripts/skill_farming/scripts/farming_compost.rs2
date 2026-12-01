@@ -101,6 +101,11 @@ if (last_useitem = bucket_empty) {
         ~displaymessage(^dm_default);
         return;
     }
+    // UNKNOWN engineering choice (no period source): the cache has no compost-bucket gesture,
+    // so the table-level pickup used by the water-source bucket fill is reused. The cache synth
+    // farming_scoop is a CANDIDATE sound by name only.
+    anim(human_pickuptable, 0);
+    sound_synth(farming_scoop, 1, 0);
     inv_setslot(inv, last_useslot, $output, ^farming_compost_transfer_count);
     stat_advance(farming, $xp);
     if ($stage = $first) ~farming_compost_set_stage($index, 0);
@@ -129,6 +134,12 @@ if ($stage ! 0) {
     if ($kind ! $ingredient) $kind = ^farming_compost_normal;
 }
 if (inv_total(inv, last_useitem) < 1) return;
+// CANDIDATE: the 377 cache (VERIFIED present) holds seq farming_ingredient_sprinkle with a paired
+// spotanim and the synth farming_putin. No period text says which gesture a compost bin plays, so
+// the pairing is by cache name. Spot height 92 follows the salt-sprinkle precedent (UNKNOWN value).
+anim(farming_ingredient_sprinkle, 0);
+spotanim_pl(farming_ingredients_sprinkle_spot, 92, 0);
+sound_synth(farming_putin, 1, 0);
 inv_del(inv, last_useitem, ^farming_compost_transfer_count);
 ~farming_compost_set_stage($index, add(~farming_compost_base($kind), add($count, ^farming_compost_transfer_count)));
 
@@ -141,11 +152,15 @@ if ($index = -1) {
 def_int $stage = ~farming_compost_stage($index);
 def_int $kind = ~farming_compost_input_kind($stage);
 if ($kind ! 0 & sub($stage, ~farming_compost_base($kind)) = ^farming_compost_batch_size) {
+    // CANDIDATE sound by cache name only (compost_close); no period source gives a Close gesture.
+    sound_synth(compost_close, 1, 0);
     ~farming_compost_set_stage($index, add(^farming_compost_countdown_first, multiply(sub($kind, 1), ^farming_compost_rot_steps)));
     return;
 }
 if ($stage >= ^farming_compost_rotted_first & $stage < add(^farming_compost_rotted_first, 3)) {
     $kind = add(sub($stage, ^farming_compost_rotted_first), 1);
+    // CANDIDATE sound by cache name only (compost_open); no period source gives an Open gesture.
+    sound_synth(compost_open, 1, 0);
     ~farming_compost_set_stage($index, add(~farming_compost_base($kind), multiply(^farming_compost_batch_size, 2)));
     return;
 }
@@ -155,6 +170,8 @@ if ($stage >= $tomato_first & $stage <= add(^farming_compost_tomato_base, multip
         ~displaymessage(^dm_default);
         return;
     }
+    // UNKNOWN engineering choice: same generic pickup gesture as the compost scoop.
+    anim(human_pickuptable, 0);
     inv_add(inv, rotten_tomato, ^farming_compost_transfer_count);
     stat_advance(farming, ^farming_compost_tomato_xp);
     if ($stage = $tomato_first) ~farming_compost_set_stage($index, 0);
