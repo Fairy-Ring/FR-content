@@ -15,8 +15,11 @@ cleartimer(roguesden_maze_watch);
 cleartimer(roguesden_maze_trap_armed);
 %roguesden_puzzle = setbit_range_toint(%roguesden_puzzle, 0, 24, 31);
 %varp319_unused = setbit_range_toint(%varp319_unused, 0, 24, 31);
-// CANDIDATE safety cleanup: no prayer is active while the maze session runs.
+// CANDIDATE (OSRS Rogues' Den revision 183748, 15 December 2013): Prayer is
+// reduced to zero in the maze so Rapid Restore cannot be used; leaving the
+// maze restores it with Agility and Thieving (~stat_reset_all in rd_session).
 ~prayer_deactivate_all;
+stat_sub(prayer, stat(prayer), 0);
 settimer(roguesden_maze_watch, 1, 0, coord, 0);
 
 [proc,roguesden_maze_stop]
@@ -390,11 +393,42 @@ if (distance(coord, loc_coord) > 1) {
     p_aprange(1);
     return;
 }
-// UNKNOWN item-to-picture mapping implements the VERIFIED bottom-right instruction.
-// UNKNOWN functional option labels; no later puzzle interface is substituted.
-def_int $choice = ~p_choice4("Top-left tile", 1, "Top-right tile", 2, "Bottom-left tile", 3, "Bottom-right tile", 4);
-if ($choice ! 4 | inv_total(inv, roguesden_puzzle_mosaic_tile4) < 1) return;
-inv_del(inv, roguesden_puzzle_mosaic_tile4, 1);
+// VERIFIED period rule (Sal's Realm, 29 April 2006 capture): opening the mosaic
+// door shows a choose-the-next-shape puzzle answered by the bottom right-hand
+// corner tile. CANDIDATE (OSRS revision 183748): "Click on your tile piece, and
+// the door will open." VERIFIED 377 cache: inter_279 com_4 at 366,187 is that
+// corner; its tile model com_i429 is origin-centred, and the component shows it
+// only while roguesden_puzzle_mosaic_tile1 is carried. Close Window is native.
+def_coord $door = loc_coord;
+def_coord $origin = coord;
+p_stopaction;
+if_openmain(inter_279);
+if_addresumebutton(inter_279:com_4);
+if_addresumebutton(inter_279:com_5);
+if_addresumebutton(inter_279:com_6);
+if_addresumebutton(inter_279:com_7);
+def_obj $tile = null;
+while ($tile = null) {
+    p_pausebutton;
+    // p_pausebutton invalidates the loc pointer; revalidate the run and stand.
+    if (~roguesden_active = false | coord ! $origin) return;
+    switch_component(last_com) {
+        case inter_279:com_4 : $tile = roguesden_puzzle_mosaic_tile1;
+        case inter_279:com_5 : $tile = roguesden_puzzle_mosaic_tile2;
+        case inter_279:com_6 : $tile = roguesden_puzzle_mosaic_tile3;
+        case inter_279:com_7 : $tile = roguesden_puzzle_mosaic_tile4;
+    }
+    // An uncarried corner draws no tile, so a click there keeps the puzzle open.
+    if ($tile ! null) {
+        if (inv_total(inv, $tile) < 1) $tile = null;
+    }
+}
+if_close;
+// UNKNOWN favourable wrong-answer rule: a wrong carried tile closes the puzzle
+// with no penalty or invented wording; every tile stays carried for a retry.
+if ($tile ! roguesden_puzzle_mosaic_tile1) return;
+// UNKNOWN favourable: the correct tile is kept; maze items are removed on exit.
+if (loc_find($door, roguesden_puzzle_door_mosaic) = false) return;
 ~roguesden_open_maze_door;
 [oploc1,roguesden_obstacle_door]
 if (stat_base(thieving) < 80) return;
