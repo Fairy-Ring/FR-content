@@ -1,6 +1,6 @@
 // VERIFIED route, requirements, quiz examples and finish from RuneHQ captured 15 April 2006.
-// UNKNOWN: stage values, mesbox prompt display, flour example order, egg/milk one-correct cycling, distractors, and inline quiz placement.
-// The 377 cache has no mapped quiz NPC or destination; quizzes stay with Traiborn instead of guessing a teleport.
+// UNKNOWN: stage values, flour example order, egg/milk one-correct cycling and distractors.
+// DEVIATION: keep the quizzes with Traiborn; the original spotlight scene has no mapped destination.
 [proc,rfd_guide_requirements_met]()(boolean)
 if (%chompybird ! ^chompybird_complete) return(false);
 if (%biohazard < ^biohazard_complete) return(false);
@@ -64,25 +64,30 @@ if (%100guide_milkdone = 0) {
 if (inv_total(inv, egg) < 1) return;
 if (%100guide_q1 >= ^rfd_guide_egg_examples) %100guide_q1 = 0;
 %100guide_lastgame = ^rfd_guide_egg_game;
+// CANDIDATE 377 inter_374 egg overlay; OSRS Guide oldid 15375111 shows the
+// character emerging from an egg. At Traiborn, use the cached quiz character's
+// portrait without revealing its name.
+if_sethide(inter_374:com_18, false);
+~rfd_guide_show_overlay(inter_374, guide_egg_spin);
 def_int $answer = 0;
 switch_int(%100guide_q1) {
     case 0 :
-        ~mesbox("Green ghostly person:");
+        ~rfd_guide_identify(100guide_ahoy_velorina);
         $answer = ~p_choice3("Velorina", 1, "Gertrude", 2, "Ali Morrisane", 3);
     case 1 :
-        ~mesbox("Lady in purple:");
+        ~rfd_guide_identify(100guide_gertrude);
         $answer = ~p_choice3("Ali Morrisane", 1, "Gertrude", 2, "Unferth", 3);
     case 2 :
-        ~mesbox("Man in white:");
+        ~rfd_guide_identify(100guide_feud_ali_m);
         $answer = ~p_choice3("King Lathas", 1, "Reldo", 2, "Ali Morrisane", 3);
     case 3 :
-        ~mesbox("Muscleman in purple:");
+        ~rfd_guide_identify(100guide_twocats_unferth_bald);
         $answer = ~p_choice3("Unferth", 1, "Velorina", 2, "Gertrude", 3);
     case 4 :
-        ~mesbox("Kingly man in white/red outfit:");
+        ~rfd_guide_identify(100guide_kinglathas);
         $answer = ~p_choice3("Reldo", 1, "King Lathas", 2, "Ali Morrisane", 3);
     case 5 :
-        ~mesbox("Man with a ponytail holding a book:");
+        ~rfd_guide_identify(100guide_reldo_normal);
         $answer = ~p_choice3("Gertrude", 1, "Ali Morrisane", 2, "Reldo", 3);
 }
 if ((%100guide_q1 = 0 & $answer = 1) | (%100guide_q1 = 1 & $answer = 2) | (%100guide_q1 = 2 & $answer = 3) | (%100guide_q1 = 3 & $answer = 1) | (%100guide_q1 = 4 & $answer = 2) | (%100guide_q1 = 5 & $answer = 3)) {
@@ -95,6 +100,27 @@ if ((%100guide_q1 = 0 & $answer = 1) | (%100guide_q1 = 1 & $answer = 2) | (%100g
     if (%100guide_q1 >= ^rfd_guide_egg_examples) %100guide_q1 = 0;
 }
 
+[proc,rfd_guide_identify](npc $subject)
+~chatnpc_specific("", $subject, "<p,neutral>Name that person!");
+
+[proc,rfd_guide_show_overlay](interface $panel, seq $animation)
+if_close;
+if_openoverlay($panel);
+// The protected delay completes even when a player closes an ordinary modal.
+// Do not hold the overlay across any cancellable dialogue.
+p_delay(max(1, divide(add(seqlength($animation), 29), 30)));
+if_openoverlay(null);
+
+[proc,rfd_guide_flour_panel](inv $items)
+// VERIFIED 377 inter_375 grid; 16 March 2006 Tip.It forum topic 35013
+// describes viewing the items before Traiborn asks the question.
+if_openmain(inter_375);
+inv_transmit($items, inter_375:com_48);
+if_addresumebutton(inter_375:com_73);
+p_pausebutton;
+while (last_com ! inter_375:com_73) p_pausebutton;
+if_close;
+
 [label,rfd_guide_flour_quiz]
 if (inv_total(inv, pot_flour) < 1) return;
 if (%100guide_q2 >= ^rfd_guide_flour_examples) {
@@ -102,26 +128,32 @@ if (%100guide_q2 >= ^rfd_guide_flour_examples) {
     %100guide_tot = 0;
 }
 %100guide_lastgame = ^rfd_guide_flour_game;
+def_inv $items = rfd_guide_flour_ball;
+switch_int (%100guide_q2) {
+    case 1 : $items = rfd_guide_flour_runes;
+    case 2 : $items = rfd_guide_flour_talisman;
+    case 3 : $items = rfd_guide_flour_weapons;
+    case 4 : $items = rfd_guide_flour_book;
+}
+~rfd_guide_flour_panel($items);
+// CANDIDATE 377 flour animation: the native question layer has no buttons.
+if_sethide(inter_373:com_7, false);
+~rfd_guide_show_overlay(inter_373, guide_if_question);
 def_int $answer = 0;
 switch_int(%100guide_q2) {
     case 0 :
-        ~mesbox("Ball, Flypaper, Potato seed, Onion seed, Cadava berries, Jangerberries, Herring, Salmon, Dwellberries, Mithril arrow");
         ~mesbox("Which of the following items were NOT shown to you?");
         $answer = ~p_choice3("Trout", 1, "Herring", 2, "Salmon", 3);
     case 1 :
-        ~mesbox("Fire rune, Yew shortbow, Tin ore, Iron ore, Holy Book, Dwellberries, Mithril arrow, Trout, Silver ore, Chaos rune");
         ~mesbox("How many types of runes were there?");
         $answer = ~p_choice3("3", 1, "2", 2, "5", 3);
     case 2 :
-        ~mesbox("Wolfbane, Bloated toad, Distillator, Cider, Dwarven stout, Chef's delight, Jade, Opal, Chaos talisman, Mind talisman");
         ~mesbox("Which item began with the letter \"m\"?");
         $answer = ~p_choice3("Chaos talisman", 1, "Jade", 2, "Mind talisman", 3);
     case 3 :
-        ~mesbox("Air rune, Maple longbow, Magic shortbow, Tomato seed, Unholy Book, Poisonivy berries, Coconut, Water rune, Logs, Black longsword");
         ~mesbox("How many weapons were you shown?");
         $answer = ~p_choice3("2", 1, "3", 2, "5", 3);
     case 4 :
-        ~mesbox("Silverlight, Druid pouch, Ghostspeak amulet, Moonlight mead, Book of Balance, Trout, Pike, Yew logs, Death Talisman, Magic logs");
         ~mesbox("Which items were amongst those you were shown?");
         $answer = ~p_choice3("Guthix prayer book, Magic logs, Pike", 1, "Book of Balance, Pike, Coconut", 2, "Druid pouch, Moonlight mead, Logs", 3);
 }
@@ -146,6 +178,9 @@ if (%100guide_q2 >= ^rfd_guide_flour_examples) {
 if (inv_total(inv, bucket_milk) < 1) return;
 if (%100guide_q1 >= ^rfd_guide_milk_examples) %100guide_q1 = 0;
 %100guide_lastgame = ^rfd_guide_milk_game;
+// CANDIDATE 377 milk animation; the general knowledge answers stay in chat.
+if_sethide(inter_376:com_7, false);
+~rfd_guide_show_overlay(inter_376, guide_if_question);
 def_int $answer = 0;
 switch_int(%100guide_q1) {
     case 0 :

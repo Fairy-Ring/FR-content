@@ -1,0 +1,57 @@
+[mta_book_lines]
+inputtype=autoint
+outputtype=component
+default=null
+val=inter_314:com_65
+val=inter_314:com_66
+val=inter_314:com_67
+val=inter_314:com_68
+val=inter_314:com_69
+val=inter_314:com_70
+val=inter_314:com_71
+val=inter_314:com_72
+val=inter_314:com_73
+val=inter_314:com_74
+val=inter_314:com_75
+val=inter_314:com_76
+val=inter_314:com_77
+val=inter_314:com_78
+val=inter_314:com_79
+val=inter_314:com_80
+val=inter_314:com_81
+val=inter_314:com_82
+val=inter_314:com_83
+val=inter_314:com_84
+val=inter_314:com_85
+val=inter_314:com_86
+val=inter_314:com_87
+val=inter_314:com_88
+val=inter_314:com_89
+val=inter_314:com_90
+val=inter_314:com_91
+val=inter_314:com_92
+val=inter_314:com_93
+val=inter_314:com_94
+
+[mta_book_chapter_buttons]
+inputtype=autoint
+outputtype=component
+default=null
+val=inter_314:com_106
+val=inter_314:com_108
+val=inter_314:com_110
+val=inter_314:com_112
+val=inter_314:com_114
+val=inter_314:com_116
+
+[mta_book_chapter_titles]
+inputtype=autoint
+outputtype=string
+default=
+val=Chapters
+val=The Arena's History
+val=The Pizazz Points System
+val=Telekinetic Theatre
+val=Alchemists' Playground
+val=Enchanting Chamber
+val=Creature Graveyard

@@ -3,7 +3,7 @@
 // CANDIDATE roughly fifteen catches and five-to-ten-minute retraining; exact defaults UNKNOWN.
 ^ratcatch_lazy_retrain_catches = 15
 ^ratcatch_lazy_age_intervals = 4
-// UNKNOWN fixed tune and scene bounds, original 377 note encodings are retained.
+// VERIFIED 377 flute encodings, from inter_322's client scripts.
 ^ratcatch_tune_d = 63
 ^ratcatch_tune_e = 62
 ^ratcatch_tune_fs = 60
@@ -12,6 +12,7 @@
 ^ratcatch_tune_b = 32
 ^ratcatch_tune_cs = 1
 ^ratcatch_tune_high_d = 127
+// UNKNOWN scene bounds.
 ^ratcatch_sarim_min_x = 3010
 ^ratcatch_sarim_max_x = 3065
 ^ratcatch_sarim_min_z = 3180
