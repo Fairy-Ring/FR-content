@@ -109,8 +109,8 @@ if (.finduid(~ratpits_opponent) = true) {
     .if_settext(players_cat:com_16, tostring($stake));
 }
 
-// VERIFIED confirmation after bidding: RuneHQ Rat Pits guide entered 28 Feb 2006;
-// CANDIDATE pairing with 377 inter_372's explicit wager text and YES/NO buttons.
+// CANDIDATE confirmation after bidding: RuneHQ Rat Pits guide (entered 28 Feb 2006,
+// last updated 2017; no pre-May-2006 archive capture) paired with 377 inter_372 YES/NO.
 [proc,ratpits_confirm_wager]
 if (npc_finduid(%varp283_unused) = false) return;
 if (~ratpits_session = false | %ratpits_phase ! 1) return;

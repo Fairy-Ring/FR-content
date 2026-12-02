@@ -100,6 +100,8 @@ if ((%100guide_q1 = 0 & $answer = 1) | (%100guide_q1 = 1 & $answer = 2) | (%100g
     if (%100guide_q1 >= ^rfd_guide_egg_examples) %100guide_q1 = 0;
 }
 
+// CANDIDATE prompt wording (OSRS transcript oldid 15263696, where Traiborn speaks it);
+// UNKNOWN presentation: displays the mystery subject's unnamed chathead as the quiz face.
 [proc,rfd_guide_identify](npc $subject)
 ~chatnpc_specific("", $subject, "<p,neutral>Name that person!");
 

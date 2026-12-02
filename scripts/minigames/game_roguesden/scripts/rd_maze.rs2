@@ -418,7 +418,7 @@ while ($tile = null) {
         case inter_279:com_6 : $tile = roguesden_puzzle_mosaic_tile3;
         case inter_279:com_7 : $tile = roguesden_puzzle_mosaic_tile4;
     }
-    // An uncarried corner draws no tile, so a click there keeps the puzzle open.
+    // UNKNOWN favourable rule: an uncarried corner draws no tile, so a click there keeps the puzzle open.
     if ($tile ! null) {
         if (inv_total(inv, $tile) < 1) $tile = null;
     }

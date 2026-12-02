@@ -1,5 +1,5 @@
-// CANDIDATE: OSRS Strange book oldid 15188490; RS3 oldid 141837
-// already lists these four sections. The gallery shows the normal book interface.
+// CANDIDATE: OSRS Transcript:Strange book oldid 14898166 (full four-section text);
+// OSRS Strange book oldid 15188490 & RS3 oldid 141837 list these four sections.
 [opheld1,wom_book_1]
 def_int $section = ~p_choice4_header("Perception and Reality", 1, "Certainty and Assumption", 2, "Graphical solution of mathematical problems", 3, "Readers' Comments", 4, "Pick a section to read:");
 switch_int ($section) {
