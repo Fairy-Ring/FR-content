@@ -13,6 +13,8 @@ const OpNpcU = (await engineModule('network/game/client/model/OpNpcU.ts')).defau
 const npcUseHandler = new (await engineModule('network/game/client/handler/OpNpcUHandler.ts')).default();
 const OpLoc = (await engineModule('network/game/client/model/OpLoc.ts')).default;
 const locOpHandler = new (await engineModule('network/game/client/handler/OpLocHandler.ts')).default();
+const IfButton = (await engineModule('network/game/client/model/IfButton.ts')).default;
+const ifButtonHandler = new (await engineModule('network/game/client/handler/IfButtonHandler.ts')).default();
 const rsbuf = await engineModule('network/rsbuf/index.ts');
 const { NpcStat } = await engineModule('engine/entity/NpcStat.ts');
 const mapsquares = [[46, 78], [46, 79], [47, 78], [47, 79], [47, 77], [45, 55]];
@@ -963,9 +965,25 @@ function fullMazeRoute() {
   walk(p, point(2992, 5088));
   walk(p, point(2997, 5088));
   auto([2999, 5088], [3005, 5088], 'northern-two-floor-blades');
-  walk(p, point(3018, 5085));
-  pickup(p, 'roguesden_puzzle_mosaic_tile4', point(3018, 5086));
-  cross('roguesden_puzzle_door_mosaic', 3023, 5082, [3023, 5082], [3024, 5082], [4]);
+  // The period answer is the bottom right-hand corner of inter_279, which shows tile1.
+  walk(p, point(3018, 5081));
+  pickup(p, 'roguesden_puzzle_mosaic_tile1', point(3018, 5080));
+  walk(p, point(3023, 5082));
+  {
+    const door = location('roguesden_puzzle_door_mosaic', 3023, 5082);
+    const corner = id('Component', 'inter_279:com_4');
+    p.originX = p.x; p.originZ = p.z;
+    assert(locOpHandler.handle(new OpLoc(1, door.x, door.z, door.type), p), 'mosaic door native packet accepted');
+    if (mazeTrace) mazeTrace.push({ kind: 'loc', name: 'roguesden_puzzle_door_mosaic', x: door.x, z: door.z, level: door.level, option: 'Open', button: 'inter_279:com_4' });
+    p.processInteraction();
+    assert.equal(p.activeScript?.execution, ScriptState.PAUSEBUTTON, 'the mosaic door waits on its native puzzle');
+    assert.equal(p.modalMain, types.Component.get(corner).rootLayer, 'the mosaic door shows inter_279');
+    assert(ifButtonHandler.handle(new IfButton(corner), p), 'production IF_BUTTON accepts the bottom-right tile');
+    if (p.activeScript) finish(p, p.activeScript);
+    sameTile(p, point(3024, 5082));
+    safeLanding(point(3024, 5082), 'roguesden_puzzle_door_mosaic@3023,5082');
+    assert(active(p), 'the mosaic door preserves the genuine maze session');
+  }
   grille(3030, 5079, [3030, 5079], [3031, 5079]);
   grille(3032, 5078, [3032, 5078], [3032, 5077]);
   grille(3032, 5069, [3032, 5069], [3032, 5068]);
