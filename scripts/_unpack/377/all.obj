@@ -41716,7 +41716,7 @@ cost=50
 iop1=Open
 members=yes
 weight=5kg
-category=trail_casket_hard
+category=trail_casket_easy
 
 tradeable=no
 [trail_clue_hard_map002]
@@ -78134,6 +78134,10 @@ model=obj_trail_clue_easy_simple001
 2dxan=360
 iop1=Read
 weight=20g
+category=trail_clue_easy
+param=trail_coord,0_46_53_26_22
+param=trail_casket,trail_clue_easy_map006_casket
+tradeable=no
 
 [trail_clue_easy_map006_casket]
 name=Casket
@@ -78149,6 +78153,7 @@ iop1=Open
 members=yes
 weight=5kg
 category=trail_casket_easy
+tradeable=no
 
 [trail_clue_easy_vague031]
 name=Clue scroll
@@ -78175,6 +78180,10 @@ model=obj_trail_clue_easy_simple001
 2dxan=360
 iop1=Read
 weight=20g
+category=trail_clue_hard
+param=trail_coord,0_47_61_13_8
+param=trail_casket,trail_clue_hard_map006_casket
+tradeable=no
 
 [trail_clue_hard_map006_casket]
 name=Casket
@@ -78189,6 +78198,8 @@ cost=50
 iop1=Open
 members=yes
 weight=5kg
+category=trail_casket_hard
+tradeable=no
 
 [trail_clue_hard_map007]
 name=Clue scroll
@@ -78202,6 +78213,10 @@ model=obj_trail_clue_easy_simple001
 2dxan=360
 iop1=Read
 weight=20g
+category=trail_clue_hard
+param=trail_coord,0_42_52_34_10
+param=trail_casket,trail_clue_hard_map007_casket
+tradeable=no
 
 [trail_clue_hard_map007_casket]
 name=Casket
@@ -78216,6 +78231,8 @@ cost=50
 iop1=Open
 members=yes
 weight=5kg
+category=trail_casket_hard
+tradeable=no
 
 [trail_clue_hard_riddle029]
 name=Clue scroll
@@ -78803,6 +78820,10 @@ model=obj_trail_clue_easy_simple001
 2dxan=360
 iop1=Read
 weight=20g
+category=trail_clue_medium
+param=trail_coord,0_39_60_40_25
+param=trail_casket,trail_clue_medium_map008_casket
+tradeable=no
 
 [trail_clue_medium_map008_casket]
 name=Casket
@@ -78818,6 +78839,7 @@ iop1=Open
 members=yes
 weight=5kg
 category=trail_casket_medium
+tradeable=no
 
 [trail_clue_medium_map009]
 name=Clue scroll
@@ -78831,6 +78853,10 @@ model=obj_trail_clue_easy_simple001
 2dxan=360
 iop1=Read
 weight=20g
+category=trail_clue_medium
+param=trail_coord,0_53_51_42_2
+param=trail_casket,trail_clue_medium_map009_casket
+tradeable=no
 
 [trail_clue_medium_map009_casket]
 name=Casket
@@ -78846,6 +78872,7 @@ iop1=Open
 members=yes
 weight=5kg
 category=trail_casket_medium
+tradeable=no
 
 [trail_clue_medium_map010]
 name=Clue scroll
@@ -78859,6 +78886,10 @@ model=obj_trail_clue_easy_simple001
 2dxan=360
 iop1=Read
 weight=20g
+category=trail_clue_medium
+param=trail_coord,0_38_50_22_30
+param=trail_casket,trail_clue_medium_map010_casket
+tradeable=no
 
 [trail_clue_medium_map010_casket]
 name=Casket
@@ -78874,6 +78905,7 @@ iop1=Open
 members=yes
 weight=5kg
 category=trail_casket_medium
+tradeable=no
 
 [trail_clue_medium_map011]
 name=Clue scroll
@@ -78887,6 +78919,10 @@ model=obj_trail_clue_easy_simple001
 2dxan=360
 iop1=Read
 weight=20g
+category=trail_clue_medium
+param=trail_coord,0_40_56_18_13
+param=trail_casket,trail_clue_medium_map011_casket
+tradeable=no
 
 [trail_clue_medium_map011_casket]
 name=Casket
@@ -78902,6 +78938,7 @@ iop1=Open
 members=yes
 weight=5kg
 category=trail_casket_medium
+tradeable=no
 
 [trail_clue_medium_map012]
 name=Clue scroll
@@ -78915,6 +78952,10 @@ model=obj_trail_clue_easy_simple001
 2dxan=360
 iop1=Read
 weight=20g
+category=trail_clue_medium
+param=trail_coord,0_41_55_43_42
+param=trail_casket,trail_clue_medium_map012_casket
+tradeable=no
 
 [trail_clue_medium_map012_casket]
 name=Casket
@@ -78930,6 +78971,7 @@ iop1=Open
 members=yes
 weight=5kg
 category=trail_casket_medium
+tradeable=no
 
 [trail_clue_medium_riddle011]
 name=Clue scroll

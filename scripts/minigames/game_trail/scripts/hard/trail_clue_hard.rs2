@@ -1,6 +1,35 @@
 [opheld1,trail_clue_hard_map001]
 ~full_trail_readclue_map(trail_map05);
 
+// Map pictures 002-007 (CAT-C-UI-1201). Pairing CANDIDATE: each 377 interface, rendered offline from
+// its .if models, matches the OSRS map image for the location that RuneLite MapClue.java
+// (f621f01f9d) gives this obj (OSRS wiki Treasure_Trails/Guide/Maps/Hard oldid 15099567).
+// Yanille, south of the bank; 377 marker treasure_trail_destination at 0_40_48_56_5.
+[opheld1,trail_clue_hard_map002]
+~full_trail_readclue_map(inter_188);
+
+// Ruined houses in West Ardougne; 377 marker treasure_trail_destination_offset at 0_38_51_57_44.
+[opheld1,trail_clue_hard_map003]
+~full_trail_readclue_map(inter_192);
+
+// Crate in the ruined houses by the Observatory (search, crates.rs2). The OSRS image shows the later
+// reworked area; this is the one remaining crate picture, and its crate sits on the north wall of a
+// ruined house as crate2_old does at 0_38_49_27_43 in the 377 map.
+[opheld1,trail_clue_hard_map004]
+~full_trail_readclue_map(inter_193);
+
+// Crate in the Dark Warriors' Fortress (search, crates.rs2).
+[opheld1,trail_clue_hard_map005]
+~full_trail_readclue_map(inter_194);
+
+// Small volcanoes near the Wilderness Agility Course; 377 marker treasure_trail_destination at 0_47_61_13_8.
+[opheld1,trail_clue_hard_map006]
+~full_trail_readclue_map(inter_357);
+
+// Picnic tables south of the Legends' Guild; 377 marker treasure_trail_destination at 0_42_52_34_10.
+[opheld1,trail_clue_hard_map007]
+~full_trail_readclue_map(inter_358);
+
 [opheld1,trail_clue_hard_riddle011]
 ~full_trail_readclue(oc_param(last_item,trail_desc));
 

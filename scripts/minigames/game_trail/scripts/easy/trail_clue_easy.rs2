@@ -7,6 +7,21 @@
 [opheld1,trail_clue_easy_map003]
 ~full_trail_readclue_map(trail_map06);
 
+// Map pictures 004-006 (CAT-C-UI-1201). Pairing CANDIDATE: each 377 interface, rendered offline from
+// its .if models, matches the OSRS map image for the location that RuneLite MapClue.java
+// (f621f01f9d) gives this obj (OSRS wiki Treasure_Trails/Guide/Maps/Easy oldid 14803056).
+// Galahad's house, west of McGrubor's Wood.
+[opheld1,trail_clue_easy_map004]
+~full_trail_readclue_map(inter_189);
+
+// Wizards' Tower; 377 map marker treasure_trail_destination_offset at 0_48_49_37_18.
+[opheld1,trail_clue_easy_map005]
+~full_trail_readclue_map(inter_191);
+
+// Statue at the crossroads north of Falador; 377 map marker treasure_trail_destination at 0_46_53_26_22.
+[opheld1,trail_clue_easy_map006]
+~full_trail_readclue_map(inter_356);
+
 [opheld1,_trail_clue_easy]
 ~full_trail_readclue(oc_param(last_item, trail_desc));
 
