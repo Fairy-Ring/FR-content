@@ -438,7 +438,7 @@ jobs:
           run_test tests/agility-pyramid/test_simon.mjs env NODE_MEMBERS=true NODE_XPRATE=1 node --import tsx ../content/tests/agility-pyramid/test_simon.mjs
           run_test tests/cat-c-ui/test_roguesden_ui.mjs env NODE_MEMBERS=true NODE_XPRATE=1 node --import tsx ../content/tests/cat-c-ui/test_roguesden_ui.mjs
           run_test tests/cat-c-ui/test_trail_maps.mjs env NODE_MEMBERS=true NODE_XPRATE=1 node --import tsx ../content/tests/cat-c-ui/test_trail_maps.mjs
-          run_test tests/cat-c-ui/test_quest_activity_ui.mjs env NODE_MEMBERS=true NODE_XPRATE=1 node --import tsx ../content/tests/cat-c-ui/test_quest_activity_ui.mjs
+          run_test tests/cat-c-ui/test_quest_activity_ui.mjs env NODE_MEMBERS=true NODE_XPRATE=1 node --import tsx --test --test-force-exit ../content/tests/cat-c-ui/test_quest_activity_ui.mjs
           exit "$failed"
 
       - name: Write job summary
