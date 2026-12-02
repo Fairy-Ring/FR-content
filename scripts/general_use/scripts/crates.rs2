@@ -31,6 +31,19 @@ if(map_members = ^true) {
     } else if(loc_coord = 0_50_150_19_17 & inv_total(inv, trail_clue_hard_riddle001) = 1) {
         ~trail_clue_hard_loc_interact(trail_clue_hard_riddle001);
         return;
+    // Crate map clues (CAT-C-UI-1201): each obj's trail_coord is the crate's tile in the 377 map.
+    } else if(loc_coord = oc_param(trail_clue_medium_map004, trail_coord) & inv_total(inv, trail_clue_medium_map004) = 1) {
+        ~trail_clue_medium_loc_interact(trail_clue_medium_map004);
+        return;
+    } else if(loc_coord = oc_param(trail_clue_medium_map006, trail_coord) & inv_total(inv, trail_clue_medium_map006) = 1) {
+        ~trail_clue_medium_loc_interact(trail_clue_medium_map006);
+        return;
+    } else if(loc_coord = oc_param(trail_clue_hard_map004, trail_coord) & inv_total(inv, trail_clue_hard_map004) = 1) {
+        ~trail_clue_hard_loc_interact(trail_clue_hard_map004);
+        return;
+    } else if(loc_coord = oc_param(trail_clue_hard_map005, trail_coord) & inv_total(inv, trail_clue_hard_map005) = 1) {
+        ~trail_clue_hard_loc_interact(trail_clue_hard_map005);
+        return;
     }
 } 
 if (random(^findsomethingnice_chance) = 0 & ~in_tutorial_island(coord) = false) { // complete guess

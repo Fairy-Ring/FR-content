@@ -5,6 +5,49 @@
 [opheld1,trail_clue_medium_map002]
 ~full_trail_readclue_map(trail_map04);
 
+// Map pictures 003-012 (CAT-C-UI-1201). Pairing CANDIDATE: each 377 interface, rendered offline from
+// its .if models, matches the OSRS map image for the location that RuneLite MapClue.java
+// (f621f01f9d) gives this obj (OSRS wiki Treasure_Trails/Guide/Maps/Medium oldid 15360117).
+// Hobgoblin peninsula west of the Crafting Guild; 377 marker treasure_trail_destination_offset3 at 0_45_51_29_31.
+[opheld1,trail_clue_medium_map003]
+~full_trail_readclue_map(inter_89);
+
+// Crate in McGrubor's Wood (search, crates.rs2); 377 marker treasure_trail_destination on the crate tile.
+[opheld1,trail_clue_medium_map004]
+~full_trail_readclue_map(inter_190);
+
+// South of East Ardougne; the 377 picture predates the Tower of Life drawn in the OSRS image.
+[opheld1,trail_clue_medium_map005]
+~full_trail_readclue_map(inter_195);
+
+// Crate west of the Clock Tower (search, crates.rs2); 377 marker treasure_trail_destination on the crate tile.
+[opheld1,trail_clue_medium_map006]
+~full_trail_readclue_map(inter_196);
+
+// Behind the Chemist's house in Rimmington.
+[opheld1,trail_clue_medium_map007]
+~full_trail_readclue_map(inter_197);
+
+// Miscellania, east of the castle.
+[opheld1,trail_clue_medium_map008]
+~full_trail_readclue_map(inter_359);
+
+// Mort Myre Swamp west of Mort'ton; 377 marker treasure_trail_destination at 0_53_51_42_2.
+[opheld1,trail_clue_medium_map009]
+~full_trail_readclue_map(inter_360);
+
+// West of the Observatory (OSRS: Ourania Cave entrance).
+[opheld1,trail_clue_medium_map010]
+~full_trail_readclue_map(inter_361);
+
+// Road from Rellekka to the Lighthouse.
+[opheld1,trail_clue_medium_map011]
+~full_trail_readclue_map(inter_362);
+
+// North of Seers' Village; 377 marker treasure_trail_destination at 0_41_55_43_42.
+[opheld1,trail_clue_medium_map012]
+~full_trail_readclue_map(inter_363);
+
 [opheld1,_trail_clue_medium]
 ~full_trail_readclue(oc_param(last_item, trail_desc));
 
