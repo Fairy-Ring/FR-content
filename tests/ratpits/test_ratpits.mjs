@@ -10,6 +10,8 @@ const { CoordGrid } = await load('engine/CoordGrid.ts');
 const { NpcStat } = await load('engine/entity/NpcStat.ts');
 const { NpcMode } = await load('engine/entity/NpcMode.ts');
 const JavaRandom = (await load('util/JavaRandom.ts')).default;
+const IfButton = (await load('network/game/client/model/IfButton.ts')).default;
+const wagerButtons = new (await load('network/game/client/handler/IfButtonHandler.ts')).default();
 const purse = id('InvType', 'ratpits_purse');
 const stageVar = b('ratcatch_var');
 const completeStage = 127;
@@ -92,11 +94,17 @@ function coinTotal(...players) {
     p.invTotal(bank, obj('coins')) + p.invTotal(purse, obj('coins')), 0);
 }
 
+function confirmWager(p) {
+  assert.equal(wagerButtons.handle(new IfButton(id('Component', 'players_cat:com_6')), p), true);
+  assert.equal(p.modalMain, id('Component', 'inter_372'));
+  button(p, 'inter_372:com_1');
+}
+
 function startMatch(a, b, host) {
   const coinsBefore = coinTotal(a, b);
-  button(a, 'players_cat:com_6');
+  confirmWager(a);
   assert.equal(npcValue(host, 'ratpits_accept_a'), 1, 'A acceptance is recorded without debiting');
-  button(b, 'players_cat:com_6');
+  confirmWager(b);
   assert.equal(npcValue(host, 'ratpits_accept_b'), 1, 'B acceptance is recorded without debiting');
   assert.equal(coinTotal(a, b), coinsBefore, 'accepted wagers remain untouched before host lock-in');
   tickHost(host);
@@ -299,8 +307,8 @@ for (const name of ['lazycat', 'lazycat_light', 'lazycat_brown', 'lazycat_black'
   const a = makeTrainer(4, { coins: 100 });
   const b = makeTrainer(4, { coins: 100 });
   const host = openOffer(a, b);
-  button(a, 'players_cat:com_6');
-  button(b, 'players_cat:com_6');
+  confirmWager(a);
+  confirmWager(b);
   assert.equal(coinTotal(a, b), 200);
   assert.equal(a.invTotal(purse, obj('coins')) + b.invTotal(purse, obj('coins')), 0);
   putNpcValue(host, 'ratpits_deadline', World.currentTick);
@@ -323,7 +331,7 @@ for (const name of ['lazycat', 'lazycat_light', 'lazycat_brown', 'lazycat_black'
   assert.equal(npcValue(host, 'ratpits_stake'), 50000, 'increments stop at the source-backed 50,000 cap');
   button(a, 'players_cat:com_20');
   assert.equal(npcValue(host, 'ratpits_stake'), 50000, 'the real increment button cannot exceed the cap');
-  button(a, 'players_cat:com_6');
+  confirmWager(a);
   button(b, 'players_cat:com_6');
   assert.equal(npcValue(host, 'ratpits_accept_a'), 1);
   assert.equal(npcValue(host, 'ratpits_accept_b'), 0, 'an underfunded opponent cannot accept');

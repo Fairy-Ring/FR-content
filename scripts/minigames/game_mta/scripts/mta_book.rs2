@@ -1,0 +1,163 @@
+// CANDIDATE: 377 inter_314 chapter rows, arrows and First Page; layout and
+// illustrations corroborated by OSRS Arena book gallery (oldid 15297867).
+// Text: OSRS Transcript:Arena book oldid 8226037, with the opening as pictured.
+[opheld1,magictraining_arenalorebook]
+%book_page = 0;
+if_openmain(inter_314);
+~mta_book_spread;
+
+[if_button,inter_314:com_3]
+if_close;
+
+[if_button,inter_314:com_95]
+if (%book_page > 0) {
+    %book_page = sub(%book_page, 2);
+    ~mta_book_spread;
+}
+
+[if_button,inter_314:com_97]
+def_int $end = add(~mta_book_chapter_start(7), 2);
+split_init(~mta_book_chapter_text(7), 200, 15, q8_full);
+if (add(%book_page, 2) < add($end, split_pagecount)) {
+    %book_page = add(%book_page, 2);
+    ~mta_book_spread;
+}
+
+[if_button,inter_314:com_161]
+%book_page = 0;
+~mta_book_spread;
+
+[if_button,inter_314:com_106] ~mta_book_jump(1);
+[if_button,inter_314:com_108] ~mta_book_jump(2);
+[if_button,inter_314:com_110] ~mta_book_jump(3);
+[if_button,inter_314:com_112] ~mta_book_jump(4);
+[if_button,inter_314:com_114] ~mta_book_jump(5);
+[if_button,inter_314:com_116] ~mta_book_jump(6);
+
+[proc,mta_book_jump](int $chapter)
+if (%book_page = 0) {
+    %book_page = multiply(divide(~mta_book_chapter_start($chapter), 2), 2);
+    ~mta_book_spread;
+}
+
+[proc,mta_book_spread]
+def_int $spread = %book_page;
+if_settext(inter_314:com_4, "Magic Training Arena Lore Book");
+if_settext(inter_314:com_99, "<tostring(add($spread, 1))>");
+if_settext(inter_314:com_100, "<tostring(add($spread, 2))>");
+def_boolean $first = true;
+if ($spread > 0) $first = false;
+if_sethide(inter_314:com_96, $first);
+if_sethide(inter_314:com_161, $first);
+if_sethide(inter_314:com_9, true);
+if_sethide(inter_314:com_23, true);
+if_sethide(inter_314:com_39, true);
+if_sethide(inter_314:com_53, true);
+def_boolean $more = ~mta_book_page($spread, 0);
+$more = ~mta_book_page(add($spread, 1), 15);
+if ($more = true) if_sethide(inter_314:com_98, false);
+else if_sethide(inter_314:com_98, true);
+def_int $chapter = 1;
+while ($chapter <= 6) {
+    def_component $button = enum(int, component, mta_book_chapter_buttons, sub($chapter, 1));
+    if ($first = true) if_settext($button, "<tostring($chapter)>) <enum(int, string, mta_book_chapter_titles, $chapter)>");
+    else if_settext($button, "");
+    $chapter = add($chapter, 1);
+}
+
+[proc,mta_book_chapter_start](int $chapter)(int)
+def_int $page = 1;
+def_int $at = 1;
+while ($at < $chapter) {
+    split_init(~mta_book_chapter_text($at), 200, 15, q8_full);
+    $page = add($page, split_pagecount);
+    $at = add($at, 1);
+}
+return($page);
+
+[proc,mta_book_page](int $page, int $offset)(boolean)
+if ($page = 0) {
+    if_settext(inter_314:com_65, "@red@Chapters");
+    ~mta_book_clear_lines(1, 0);
+    return(true);
+}
+$page = sub($page, 1);
+def_int $chapter = 1;
+while ($chapter <= 6) {
+    split_init(~mta_book_chapter_text($chapter), 200, 15, q8_full);
+    if ($page < split_pagecount) {
+        ~mta_book_split_page($page, $offset);
+        return(true);
+    }
+    $page = sub($page, split_pagecount);
+    $chapter = add($chapter, 1);
+}
+if ($page < 2) {
+    // The four 377 graveyard bone models, in banana-value order.
+    def_obj $top = magictraining_bones1;
+    def_obj $bottom = magictraining_bones2;
+    if ($page = 1) {
+        $top = magictraining_bones3;
+        $bottom = magictraining_bones4;
+    }
+    // UNKNOWN visual scale: enlarge the inventory models for the illustrated page.
+    def_int $scale = 180;
+    if ($offset = 0) {
+        if_setobject(inter_314:com_10, $top, $scale);
+        if_sethide(inter_314:com_9, false);
+        if_sethide(inter_314:com_23, false);
+        if_setobject(inter_314:com_24, $bottom, $scale);
+    } else {
+        if_setobject(inter_314:com_40, $top, $scale);
+        if_sethide(inter_314:com_39, false);
+        if_sethide(inter_314:com_53, false);
+        if_setobject(inter_314:com_54, $bottom, $scale);
+    }
+    ~mta_book_clear_lines(0, $offset);
+    def_int $value = add(multiply($page, 2), 1);
+    if_settext(enum(int, component, mta_book_lines, add($offset, 5)), "@blu@gives <tostring($value)> <~mta_book_bananas($value)>.");
+    if_settext(enum(int, component, mta_book_lines, add($offset, 12)), "@blu@gives <tostring(add($value, 1))> bananas.");
+    return(true);
+}
+$page = sub($page, 2);
+split_init(~mta_book_chapter_text(7), 200, 15, q8_full);
+if ($page >= split_pagecount) {
+    ~mta_book_clear_lines(0, $offset);
+    if_settext(inter_314:com_100, "");
+    return(false);
+}
+~mta_book_split_page($page, $offset);
+if (add($page, 1) < split_pagecount) return(true);
+return(false);
+
+[proc,mta_book_bananas](int $value)(string)
+if ($value = 1) return("banana");
+return("bananas");
+
+[proc,mta_book_split_page](int $page, int $offset)
+def_int $line = 0;
+while ($line < split_linecount($page)) {
+    if_settext(enum(int, component, mta_book_lines, add($offset, $line)), split_get($page, $line));
+    $line = add($line, 1);
+}
+~mta_book_clear_lines($line, $offset);
+
+[proc,mta_book_clear_lines](int $line, int $offset)
+while ($line < 15) {
+    if_settext(enum(int, component, mta_book_lines, add($offset, $line)), "");
+    $line = add($line, 1);
+}
+
+[proc,mta_book_chapter_text](int $chapter)(string)
+def_string $title = "<tostring($chapter)>) @blu@<enum(int, string, mta_book_chapter_titles, $chapter)>@bla@||";
+switch_int ($chapter) {
+    case 1 :
+        def_string $history = "As the manufacture of runestones intensified at the start of the Fifth Age, the magic arts became available to people of a great varying age and background. It soon became evident just how dangerous this was, with a great many tragic accidents occurring due to inexperienced wizards. Wizards and victims alike were calling for something to be done, but it was only due to a tragic accident involving one of the leaders of that time that the training arena was constructed. Established with all skill levels in mind, it was used for a great many years until it was destroyed due to conflict of opinion. There were many warriors of melee and ranged combat that took offence to this new art of magic, and taking matters into their own hands, they destroyed the arena.";
+        return("<$title><$history> At the time of the writing of this book, a collection of Wizards took it upon themselves to resurrect the building along with all Guardians of Magic that were destroyed with it. These Guardians were created out of the very same essence as runestones, embodying the magic power and authority needed to oversee the arena.");
+    case 2 : return("<$title>The arena wants to reward mages for their perseverance in such a complex skill. Four types of Pizazz Points can be earnt from the four areas in the arena. There are:||- Telekinetic Pizazz Points|- Enchantment Pizazz Points|- Alchemist Pizazz Points|- Graveyard Pizazz Points||By earning points for performing the tasks in the four areas, a mage can prove his adeptness at the different skills, and claim items to display his skill. In order to keep track of the mage's progress, a special type of hat was commissioned. Carrying this chap around, and by talking to it nicely, he will keep track of a mage's Pizazz Points for future record. The best way to please the hat is by collecting points, by which many astute students have noticed the visual change in the hat. However, there is a limit to the total number of points that can be collected without spending them, but this won't stop mages from continuing in their training.");
+    case 3 : return("<$title>The ability to use magic to sense the existence of objects and then move them has a great many purposes in day-to-day life. This theatre employs the mage to use their telekinetic spell to move a statue around a maze. Standing on the side they wish to move the statue towards, the goal is to get the statue to the solution square. This also improves the awareness of the mage, assessing the consequences of casting the spell: just how will the object move? Once the maze has been solved, the statue will be brought to life, providing the option to move onto the next maze. Reward is given in the form of 2 Telekinetic Pizazz Points for each maze solved, and a bonus for every five mazes solved in a row.");
+    case 4 : return("<$title>The arena is free to all those that wish to train here, but it costs to maintain the building, and the Guardians don't work for free! The popularity of the alchemy spell has become apparent over the years, and so in this playground of sorts, the art of alchemy can be practiced by finding the most expensive items in the playground and converting them into coins.||The money must be deposited in the receptacle opposite the entrance before leaving, otherwise it is taken upon leaving the playground without reward. Although we would rather trust the mages, some are just far too greedy and deceitful! Every 100 coins will reward the mage with one Alchemy Pizazz Point, and you'll also get 10% of your coins back as an added thank you.");
+    case 5 : return("<$title>When the wizard first created the arena, they created special artefacts that would change shape and react to the attempt to enchant them. These artefacts could store the power from the spell and be used to drive magical devices. Hence in this arena, enchanting the various shapes will create orbs that can be deposited to help give power back to the arena itself. For every ten shapes enchanted, Pizazz Points are awarded depending on the level of enchantment spell used, and for every 20 orbs given, an item of mage equipment is awarded. An extra Pizazz Point is also given for every shape enchanted as indicated by the Enchantment Guardian on hand. It's also a good idea to watch out for dragon stones which share similar properties as the shapes, but can be converted for extra Pizazz Points.");
+    case 6 : return("<$title>A lot of death occurs around RuneScape leaving remains lying around for all to see. The wizards took it upon themselves to tidy up this mess and put the bones gathered to a better use. Teleporting the bones into this graveyard, the Bones to Bananas spell can be used to create food which can be delivered to hungry beasts around RuneScape. There are different types, which will reward you with 1,2,3 or 4 bananas, as thus:");
+    case default : return("Different piles will yield different bones, changing type as people take from them. Mages can even practice to earn the right to learn a new spell - the Bones to Peaches spell, which can be bought from the Rewards Guardian above the entrance hall. A great many runestones are also found with the remains of bodies, and the wizards have gathered those as a reward for supplying food. There is a downside to the graveyard however: the bones are often teleported right on-top of the mages, and so the food may come in handy to recover from any damage received!||Good luck!");
+}

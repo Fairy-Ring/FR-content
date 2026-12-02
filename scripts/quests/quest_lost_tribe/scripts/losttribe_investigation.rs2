@@ -77,6 +77,10 @@ if (inv_total(inv, lost_tribe_brooch) = 0) {
 }
 return(true);
 
+// CANDIDATE pairing: 377 Look-at option and inter_271's titled brooch model.
+[opheld1,lost_tribe_brooch]
+if_openmain(inter_271);
+
 [oploc1,lost_tribe_bookcase]
 if (%lost_tribe_quest < 5 | %lost_tribe_contact = 0) {
     mes("You find nothing to interest you.");

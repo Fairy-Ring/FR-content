@@ -57,9 +57,9 @@ if (inv_total(inv, snake_flute) = 0) inv_add(inv, snake_flute, 1);
 mes("Play the eight notes on the music scroll near the Port Sarim manhole or docks.");
 
 [opheld1,ratcatchers_music]
-// UNKNOWN fixed engineering tune; the original cache determines its note encoding, not its order.
-~quest_journal("Music scroll", "D | E | F# | G | A | B | C# | High D ||Select one note on each of the eight pages, then press PLAY.|Raise an octave only for the final note.");
-
+// VERIFIED 377 melody: inter_323 closed-hole models match inter_322's selected
+// models; com_18 raises the fifth note. Also OSRS Ratcatchers/Quick guide oldid 15315327.
+if_openmain(inter_323);
 
 [proc,ratcatch_flute_open]()(boolean)
 if (%ratcatch_var < 19) return(false);
@@ -152,7 +152,7 @@ if (coordy(coord) ! 0 | coordx(coord) < ^ratcatch_sarim_min_x | coordx(coord) > 
     mes("Play the tune near the Port Sarim manhole or docks.");
     return;
 }
-if (%vc_note1 ! ^ratcatch_tune_d | %vc_note2 ! ^ratcatch_tune_e | %vc_note3 ! ^ratcatch_tune_fs | %vc_note4 ! ^ratcatch_tune_g | %vc_note5 ! ^ratcatch_tune_a | %vc_note6 ! ^ratcatch_tune_b | %vc_note7 ! ^ratcatch_tune_cs | %vc_note8 ! ^ratcatch_tune_high_d) {
+if (%vc_note1 ! ^ratcatch_tune_d | %vc_note2 ! ^ratcatch_tune_g | %vc_note3 ! ^ratcatch_tune_e | %vc_note4 ! ^ratcatch_tune_fs | %vc_note5 ! ^ratcatch_tune_high_d | %vc_note6 ! ^ratcatch_tune_b | %vc_note7 ! ^ratcatch_tune_cs | %vc_note8 ! ^ratcatch_tune_a) {
     mes("That does not match the music scroll.");
     return;
 }

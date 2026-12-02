@@ -283,9 +283,9 @@ button(p, 'inter_322:com_21'); assert.equal(stage(p), 19, 'wrong location cannot
 [p.level, p.x, p.z] = [0, 3018, 3231];
 button(p, 'inter_322:com_21'); assert.equal(stage(p), 19, 'blank tune cannot complete');
 for (let page = 0; page < 8; page++) {
-  button(p, `inter_322:com_${page < 7 ? 13 + page : 13}`);
-  if (page === 7) button(p, 'inter_322:com_12');
-  assert.equal(p.getVarBit(b(`vc_note${page + 1}`)), [63, 62, 60, 56, 48, 32, 1, 127][page]);
+  button(p, `inter_322:com_${[13, 16, 14, 15, 13, 18, 19, 17][page]}`);
+  if (page === 4) button(p, 'inter_322:com_12');
+  assert.equal(p.getVarBit(b(`vc_note${page + 1}`)), [63, 56, 62, 60, 127, 32, 1, 48][page]);
   button(p, 'inter_322:com_22');
 }
 assert.equal(p.getVarBit(b('vc_note_number')), 7, 'next is bounded at eight pages');

@@ -47,12 +47,20 @@ if (inv_total(inv, water_skin4) = 0 | inv_total(inv, tinderbox) = 0) {
 ~chatnpc("<p,neutral>Good... Now, look into my eyes...");
 ~chatnpc("<p,neutral>Look deeply into them...");
 ~chatnpc("<p,neutral>Don't blink...");
+// CANDIDATE: 377 inter_97/ics_overlay; OSRS Transcript oldid 15355461
+// places the fade after "Don't blink", corroborating the period hypnosis.
+if_close;
+if_openoverlay(inter_97);
+p_delay(max(1, divide(add(seqlength(ics_overlay), 29), 30)));
 // Commit the accepted supplies and hypnosis before the journey.
 inv_del(inv, water_skin4, 1);
 inv_del(inv, tinderbox, 1);
 %ics_ent_open = 1;
 %ics_little_var = 2;
 p_telejump(^ics_little_pyramid_surface);
+// Keep the cover for the map change; clear before any cancellable dialogue.
+p_delay(1);
+if_openoverlay(null);
 ~mesbox("You wake in Sophanem, with no memory of your journey.");
 
 [proc,ics_little_has_cat]()(boolean)

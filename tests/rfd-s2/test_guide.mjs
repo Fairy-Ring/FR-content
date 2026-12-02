@@ -5,9 +5,29 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  PlayerStat, nativeLoc, nativeNpc, operate, talk, useItems, useLoc,
-  run, player, give, count, bit, setBit, setVar, id, bank, remove, skill, text, types
+  PlayerStat, nativeLoc, nativeNpc, operate, talk as nativeTalk, useItems, useLoc,
+  run, player, give, count, bit, setBit, setVar, id, bank, remove, skill, text, types,
+  load, ScriptState
 } from '../rfd-s1/runtime.mjs';
+
+const IfButton = await load('network/game/client/model/IfButton.ts');
+const buttons = new (await load('network/game/client/handler/IfButtonHandler.ts'))();
+const flourPanel = id('Component', 'inter_375');
+const flourContinue = id('Component', 'inter_375:com_73');
+
+function talk(p, actor, choices) {
+  const execute = p.executeScript;
+  p.executeScript = function(state, ...args) {
+    const result = execute.call(this, state, ...args);
+    // The memory grid advances with its own button, not a chatbox Continue.
+    if (state.execution === ScriptState.PAUSEBUTTON && this.modalMain === flourPanel) {
+      assert.equal(buttons.handle(new IfButton(flourContinue), this), true);
+    }
+    return result;
+  };
+  try { return nativeTalk(p, actor, choices); }
+  finally { p.executeScript = execute; }
+}
 
 const content = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const config = path.join(content, 'scripts/quests/quest_100/configs');
@@ -111,8 +131,7 @@ talk(p, traiborn, [2]);
 assert.equal(bit(p, '100guide_eggdone'), 1);
 assert.equal(count(p, 'egg'), 0);
 assert.equal(count(p, '100guide_egg'), 1);
-assert.match(text(p), /Green ghostly person/i);
-assert.match(text(p), /Lady in purple/i);
+assert.match(text(p), /Name that person!/i);
 
 // Flour panels follow the five retained examples in listed order; only three correct answers enchant the flour.
 talk(p, traiborn, [2]);
