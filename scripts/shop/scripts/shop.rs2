@@ -97,7 +97,7 @@ def_int $total_cost = 0;
 while($i < $amount) {
     def_int $added_amt = ~adjusted_item_cost_buying($obj, calc($shop_stock - $i));
     def_int $current_stock = calc($shop_stock - $i);
-    if(calc($total_cost + $added_amt) > $current_gp) {
+    if($added_amt > sub($current_gp, $total_cost)) {
         if ($i > 0) {
             wealth_event(^wealth_shop_buy, oc_debugname($obj), $i, $total_cost);
         }
@@ -111,9 +111,13 @@ while($i < $amount) {
         mes("The shop has run out of stock.");
         return;
     }
-    // do calc($total_cost + $added_amt) ! $current_gp for the case where the exact gp required for the purchase
-    // is used. Not sure if this should be the case in 2004
-    if($space_overflow >= calc($amount - $i) & calc($total_cost + $added_amt) ! $current_gp) {
+    // Spending exact remaining GP frees the currency slot, which helps only when the bought
+    // item needs a new slot (not when an existing stackable item is already at MAX_INT).
+    def_boolean $exact_gp_frees_slot = false;
+    if ($added_amt = sub($current_gp, $total_cost) & (oc_stackable($obj) = false | inv_total(inv, $obj) = 0)) {
+        $exact_gp_frees_slot = true;
+    }
+    if($space_overflow >= calc($amount - $i) & $exact_gp_frees_slot = false) {
         if ($i > 0) {
             wealth_event(^wealth_shop_buy, oc_debugname($obj), $i, $total_cost);
         }
@@ -133,12 +137,10 @@ def_namedobj $pay = ~shop_pay_obj;
 def_int $shop_total = inv_total(%shop, oc_uncert($obj));
 def_int $total_value = 0;
 def_int $sell_amount = ~calculate_items_amount_sold($obj, $amount);
-if(~can_sell_obj($obj) = false) {
+if ($sell_amount <= 0) {
     return;
 }
-// Check if you will have space in your inventory to hold the coins after selling
-if(inv_itemspace(inv, $pay, $sell_amount, inv_size(inv)) = false & oc_stackable($obj) = true & inv_total(inv, $obj) > $sell_amount) {
-    mes("You don't have enough inventory space.");
+if(~can_sell_obj($obj) = false) {
     return;
 }
 // Check if the shop will have enough space to hold the obj
@@ -146,12 +148,29 @@ if(inv_itemspace(%shop, oc_uncert($obj), $sell_amount, inv_size(%shop)) = false)
     mes("The shop has run out of space.");
     return;
 }
-// Iteration to calc the total value of the sale
+// Iteration to calc the total value of the sale (with int32 overflow guard)
 def_int $i = 0;
 while($i < $sell_amount) {
     def_int $added_amt = ~adjusted_item_cost_selling(oc_uncert($obj), calc($shop_total + $i));
+    if ($added_amt > sub(^max_32bit_int, $total_value)) {
+        mes("You don't have enough inventory space.");
+        return;
+    }
     $total_value = calc($total_value + $added_amt);
     $i = calc($i + 1);
+}
+// Check if player inventory can hold the payout coins without overflowing MAX_INT or running out of slots
+if ($total_value > 0) {
+    def_int $pay_total = inv_total(inv, $pay);
+    if ($pay_total > 0) {
+        if (sub(^max_32bit_int, $pay_total) < $total_value) {
+            mes("You don't have enough inventory space.");
+            return;
+        }
+    } else if (inv_freespace(inv) = 0 & oc_stackable($obj) = true & inv_total(inv, $obj) > $sell_amount) {
+        mes("You don't have enough inventory space.");
+        return;
+    }
 }
 // now perform the transaction 
 inv_moveitem_uncert(inv, %shop, $obj, $sell_amount);
@@ -209,6 +228,9 @@ return ($sell_amount);
 [label,shop_request](inv $shop_inv, int $slot, int $amount)
 // Check if the slot was empty.
 def_obj $item = inv_getobj($shop_inv, $slot);
+if ($item = null) {
+    return;
+}
 if($shop_inv = %shop) {
     @buy_item($item, $amount);
 } else {

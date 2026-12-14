@@ -39,8 +39,12 @@ if (~tbw_parcel_blocked($item) = true) {
     return;
 }
 def_int $n = inv_total(inv, $item);
-def_int $fee = multiply($n, ^tbw_parcel_fee);
 def_string $name = oc_name($item);
+if ($n > divide(^max_32bit_int, ^tbw_parcel_fee)) {
+    mes("<$name>: packing that many would cost too many trading sticks.");
+    return;
+}
+def_int $fee = multiply($n, ^tbw_parcel_fee);
 mes("<$name>: packing all <tostring($n)> would cost <tostring($fee)> trading sticks.");
 
 [label,tbw_parcel_pack](int $slot, int $requested_number)
@@ -64,6 +68,10 @@ if ($n > $have) {
     $n = $have;
 }
 if ($n < 1) {
+    return;
+}
+if ($n > divide(^max_32bit_int, ^tbw_parcel_fee)) {
+    mes("You don't have enough trading sticks to pack that many.");
     return;
 }
 def_int $fee = multiply($n, ^tbw_parcel_fee);

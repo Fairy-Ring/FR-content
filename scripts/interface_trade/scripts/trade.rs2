@@ -52,9 +52,11 @@ if (~wilderness_level(coord) >= 1 | ~wilderness_level(.coord) >= 1) {
 %tradepartner = .uid;
 
 if (.%tradepartner = uid & %tradestatus = ^tradestatus_received) {
-    if (.p_finduid(.uid) = true) {
-        .p_stopaction;
+    if (.p_finduid(.uid) = false) {
+        mes("<.displayname> is busy at the moment.");
+        return;
     }
+    .p_stopaction;
     if_settext(trademain:status, "");
     if_settext(trademain:otherplayer, "Trading With: <.displayname>");
     inv_transmit(tradeoffer, trademain:inv);
@@ -80,7 +82,7 @@ if (.%tradepartner = uid & %tradestatus = ^tradestatus_received) {
 [if_button,trademain:accept]
 %tradestatus = ^tradestatus_pending_accept;
 
-if (.finduid(%tradepartner) = true) {
+if (.finduid(%tradepartner) = true & .%tradepartner = uid) {
     if (.%tradestatus = ^tradestatus_pending_accept) {
         inv_stoptransmit(trademain:inv);
         inv_stoptransmit(trademain:otherinv);
@@ -249,7 +251,7 @@ inv_stoptransmit(tradeside:inv);
 
 ~moveallinv(tradeoffer, inv);
 
-if (.finduid(%tradepartner) = true) {
+if (.finduid(%tradepartner) = true & .%tradepartner = uid) {
     .%tradepartner = null;
     .if_close;
     if (%tradestatus ! 1 & .%tradestatus ! 1) {
@@ -263,7 +265,7 @@ if (.finduid(%tradepartner) = true) {
 if (~champions_inventory_check = false) return;
 %tradestatus = ^tradestatus_pending_confirm;
 
-if (.finduid(%tradepartner) = true) {
+if (.finduid(%tradepartner) = true & .%tradepartner = uid) {
     if (.%tradestatus = ^tradestatus_pending_confirm) {
         mes("Accepted trade.");
         .mes("Accepted trade.");
@@ -289,7 +291,7 @@ inv_stoptransmit(tradeconfirm:otherinv1);
 inv_stoptransmit(tradeconfirm:otherinv2);
 
 ~moveallinv(tradeoffer, inv);
-if (.finduid(%tradepartner) = true) {
+if (.finduid(%tradepartner) = true & .%tradepartner = uid) {
     .%tradepartner = null;
     .if_close;
     .mes("Other player declined trade."); // osrs
@@ -312,13 +314,15 @@ if ($amount <= 0) {
 }
 
 def_obj $obj = inv_getobj(tradeoffer, $slot);
+if ($obj = null) return;
 def_int $total = inv_total(tradeoffer, $obj);
+if ($total <= 0) return;
 if ($amount < $total) $total = $amount;
 inv_moveitem(tradeoffer, inv, $obj, $total);
 
 %tradestatus = ^tradestatus_reset;
 if_settext(trademain:status, "");
-if (.finduid(%tradepartner) = true) {
+if (.finduid(%tradepartner) = true & .%tradepartner = uid) {
     session_log(^log_moderator, "Removed offer <oc_debugname($obj)> x<tostring($total)> to <.name>");
     .%tradestatus = ^tradestatus_reset;
     .if_settext(trademain:status, "");
@@ -340,6 +344,7 @@ if ($amount <= 0) {
 }
 
 def_obj $obj = inv_getobj(inv, $slot);
+if ($obj = null) return;
 
 if (oc_tradeable($obj) = false) {
     mes("You can't trade this item.");
@@ -357,12 +362,13 @@ if ($obj = macro_cube) {
 }
 
 def_int $total = inv_total(inv, $obj);
+if ($total <= 0) return;
 if ($amount < $total) $total = $amount;
 inv_moveitem(inv, tradeoffer, $obj, $total);
 
 %tradestatus = ^tradestatus_reset;
 if_settext(trademain:status, "");
-if (.finduid(%tradepartner) = true) {
+if (.finduid(%tradepartner) = true & .%tradepartner = uid) {
     session_log(^log_moderator, "Added offer <oc_debugname($obj)> x<tostring($total)> to <.name>");
     .%tradestatus = ^tradestatus_reset;
     .if_settext(trademain:status, "");
