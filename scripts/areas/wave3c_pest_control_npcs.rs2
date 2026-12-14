@@ -1,0 +1,124 @@
+// Wave 3C: Pest Control Outpost Talk-to NPC handlers (revision 377).
+// Aligns with scripts/minigames/game_pest/ (pest_exchange.rs2, pest_shops.rs2, pest_lander.rs2).
+
+[opnpc1,pest_voidknight_1]
+@wave3c_pest_voidknight_talk;
+
+[opnpc1,pest_voidknight_2]
+@wave3c_pest_voidknight_talk;
+
+[opnpc1,pest_voidknight_3]
+@wave3c_pest_voidknight_talk;
+
+[opnpc1,pest_voidknight_4]
+@wave3c_pest_voidknight_talk;
+
+// CANDIDATE: Void Knight Outpost dialogue; option 3 jumps to @pest_open_training.
+[label,wave3c_pest_voidknight_talk]
+~chatnpc("<p,neutral>Hi, how can I help you?");
+def_int $choice = ~p_choice4("Who are you?", 1, "What's going on here?", 2, "I'd like to exchange my commendation points.", 3, "I'm fine, thanks.", 4);
+switch_int($choice) {
+    case 1 :
+        ~chatplayer("<p,quiz>Who are you?");
+        ~chatnpc("<p,neutral>We are the Void Knights, an order of paladins dedicated to Guthix. We strive to maintain balance across Gielinor.");
+        ~chatnpc("<p,neutral>Right now our task is to hold back the Pests pouring through dimensional portals onto the neighbouring island.");
+    case 2 :
+        ~chatplayer("<p,quiz>What's going on here?");
+        ~chatnpc("<p,neutral>Strange portals have opened on an island nearby, unleashing swarms of Pests. If left unchecked, they could overrun the mainland.");
+        ~chatnpc("<p,neutral>Board the lander at the southern dock - you'll need at least combat level 40. Protect our Void Knight in the centre while you and your allies destroy all four portals.");
+        ~chatnpc("<p,happy>Survive and close the portals, and we will reward you with coins and commendation points you can exchange with any Void Knight for combat training.");
+    case 3 :
+        ~chatplayer("<p,happy>I'd like to exchange my commendation points.");
+        @pest_open_training;
+    case 4 :
+        ~chatplayer("<p,neutral>I'm fine, thanks.");
+        ~chatnpc("<p,neutral>May balance guide you.");
+}
+
+[opnpc1,pest_squire_1]
+~wave3c_pest_squire_talk;
+
+[opnpc1,pest_squire_2]
+~wave3c_pest_squire_talk;
+
+[opnpc1,pest_squire_3]
+~wave3c_pest_squire_talk;
+
+[opnpc1,pest_squire_4]
+~wave3c_pest_squire_talk;
+
+// CANDIDATE: Outpost squires serving the Void Knights.
+[proc,wave3c_pest_squire_talk]
+~chatnpc("<p,happy>Hi, how can I help you?");
+def_int $choice = ~p_choice3("Who are you?", 1, "What is this place?", 2, "Nothing, just looking around.", 3);
+switch_int($choice) {
+    case 1 :
+        ~chatplayer("<p,quiz>Who are you?");
+        ~chatnpc("<p,neutral>I'm a Squire for the Void Knights. One day, when I've proven myself in the cause of balance, I hope to become a Void Knight myself.");
+    case 2 :
+        ~chatplayer("<p,quiz>What is this place?");
+        ~chatnpc("<p,neutral>This is the Void Knights' Outpost. From here we send teams aboard the lander to fight back the Pests - Brawlers, Shifters, Spinners, Splatters, and worse!");
+        ~chatnpc("<p,happy>Speak to a Void Knight if you want to exchange commendation points, or head to the southern dock to join the fight.");
+    case 3 :
+        ~chatplayer("<p,neutral>Nothing, just looking around.");
+        ~chatnpc("<p,happy>Very well. Let us know if you're ready to lend a hand against the Pests!");
+}
+
+// CANDIDATE: Pest Control archery store squire; opnpc3 opens pest_archery_store.
+[opnpc1,pest_squire_rangeshop]
+~chatnpc("<p,happy>Greetings! Need arrows, bows, or leather armour before heading out to fight the Pests?");
+switch_int(~p_choice2("Yes, let's see your archery stock.", 1, "Not right now, thanks.", 2)) {
+    case 1 :
+        ~chatplayer("<p,happy>Yes, let's see your archery stock.");
+        ~openshop(pest_archery_store, 600, 1000, 1, "Void Knight Archery Store");
+    case 2 :
+        ~chatplayer("<p,neutral>Not right now, thanks.");
+        ~chatnpc("<p,neutral>Alright. Keep your quiver full out there!");
+}
+
+// CANDIDATE: Pest Control blacksmith squire (repairs / forge flavour; no shop in 377).
+[opnpc1,pest_squire_blacksmith]
+~chatnpc("<p,neutral>Good day, warrior. I keep the outpost's blades sharp and our barricades in working order.");
+~chatplayer("<p,quiz>Any advice for fighting the Pests?");
+~chatnpc("<p,neutral>Don't forget a hammer and a few logs if you want to repair the island's gates and barricades! Keeping the Pests away from the Void Knight is half the battle.");
+
+// CANDIDATE: Pest Control magic store squire; opnpc3 opens pest_rune_store.
+[opnpc1,pest_squire_runeshop]
+~chatnpc("<p,happy>Hello there! Looking to stock up on runes before boarding the lander?");
+switch_int(~p_choice2("Yes, show me what runes you have.", 1, "No thanks.", 2)) {
+    case 1 :
+        ~chatplayer("<p,happy>Yes, show me what runes you have.");
+        ~openshop(pest_rune_store, 600, 1000, 1, "Void Knight Magic Store");
+    case 2 :
+        ~chatplayer("<p,neutral>No thanks.");
+        ~chatnpc("<p,neutral>May your spells strike true against the portals!");
+}
+
+// CANDIDATE: Pest Control general store squire; opnpc3 opens pest_general_store.
+[opnpc1,pest_squire_storemaster]
+~chatnpc("<p,happy>Welcome to the outpost's general store! Need any tools or supplies for the battle?");
+switch_int(~p_choice2("Yes please, let's trade.", 1, "No thank you.", 2)) {
+    case 1 :
+        ~chatplayer("<p,happy>Yes please, let's trade.");
+        ~openshop(pest_general_store, 400, 1300, 3, "Void Knight General Store");
+    case 2 :
+        ~chatplayer("<p,neutral>No thank you.");
+        ~chatnpc("<p,happy>Good luck out on the island!");
+}
+
+// CANDIDATE: Pest Control lander squire at the southern dock (combat 40 requirement verified in pest_lander.rs2).
+[opnpc1,pest_squire_lander]
+~chatnpc("<p,neutral>Greetings, adventurer! Are you here to board the lander and help us fight the Pests?");
+def_int $choice = ~p_choice3("How does Pest Control work?", 1, "How do I board the lander?", 2, "Just passing by.", 3);
+switch_int($choice) {
+    case 1 :
+        ~chatplayer("<p,quiz>How does Pest Control work?");
+        ~chatnpc("<p,neutral>Once the lander departs, you'll arrive on an island under siege by four dimensional portals. Your mission is to destroy all four portals before the Pests defeat our Void Knight in the centre.");
+        ~chatnpc("<p,happy>Win the battle and you'll earn gold and a commendation point to exchange with the Void Knights here at the outpost.");
+    case 2 :
+        ~chatplayer("<p,quiz>How do I board the lander?");
+        ~chatnpc("<p,neutral>Simply cross the gangplank right beside me! You must be at least combat level 40 to board, and the boat departs once enough fighters are aboard.");
+    case 3 :
+        ~chatplayer("<p,neutral>Just passing by.");
+        ~chatnpc("<p,neutral>Well, if you change your mind, the Void Knights can always use another brave fighter.");
+}

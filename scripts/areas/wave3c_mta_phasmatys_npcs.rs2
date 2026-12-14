@@ -1,0 +1,94 @@
+// Wave 3C: Mage Training Arena Talk-to NPC handlers (revision 377).
+// Room rules align with scripts/minigames/game_mta/scripts/ (April 2006 KB 2334).
+
+// CANDIDATE: Telekinetic Guardian (Telekinetic Theatre, level 33 Magic).
+[opnpc1,magictraining_guard_tele]
+~chatnpc("<p,neutral>Greetings, mage! Welcome to the Telekinetic Theatre.");
+def_int $choice = ~p_choice3("How does this room work?", 1, "What rewards do I earn here?", 2, "Thanks, I'll get started.", 3);
+switch_int($choice) {
+    case 1 :
+        ~chatplayer("<p,quiz>How does this room work?");
+        ~chatnpc("<p,neutral>Stand along any of the four sides of the maze and cast Telekinetic Grab on the guardian statue to pull it toward your side until it hits a wall.");
+        ~chatnpc("<p,neutral>Guide the statue onto the marked goal tile. Once it reaches the goal, speak to the Maze Guardian to claim your points and begin the next maze!");
+    case 2 :
+        ~chatplayer("<p,quiz>What rewards do I earn here?");
+        ~chatnpc("<p,happy>Each solved maze earns you 2 Telekinetic Pizazz Points. Solve five mazes in a row and you'll receive a bonus of 8 points, 1,000 Magic experience, and 10 law runes!");
+        ~chatnpc("<p,neutral>Remember to wear or carry your Progress hat so your points are recorded.");
+    case 3 :
+        ~chatplayer("<p,happy>Thanks, I'll get started.");
+        ~chatnpc("<p,happy>May your mind stay sharp, mage!");
+}
+
+// CANDIDATE: Alchemy Guardian (Alchemists' Playground, level 21 Magic).
+[opnpc1,magictraining_guard_alchem]
+~chatnpc("<p,neutral>Welcome to the Alchemists' Playground! Ready to turn junk into gold?");
+def_int $choice = ~p_choice3("How do I earn points here?", 1, "Any tips for this room?", 2, "I'm ready, thanks.", 3);
+switch_int($choice) {
+    case 1 :
+        ~chatplayer("<p,quiz>How do I earn points here?");
+        ~chatnpc("<p,neutral>Search the cupboards around the room to find items, then cast Low or High Level Alchemy on them to turn them into arena coins.");
+        ~chatnpc("<p,neutral>Deposit your coins in the coin collector to earn Alchemist Pizazz Points and bonus Magic experience. Be sure to deposit before leaving, or any coins you hold will vanish!");
+    case 2 :
+        ~chatplayer("<p,quiz>Any tips for this room?");
+        ~chatnpc("<p,happy>Keep an eye on the display! Every so often the cupboard contents and item values rotate. One item is even marked for free alchemy casts that use no runes!");
+    case 3 :
+        ~chatplayer("<p,happy>I'm ready, thanks.");
+        ~chatnpc("<p,happy>Good luck, alchemist!");
+}
+
+// CANDIDATE: Enchantment Guardian (Enchanting Chamber, level 7+ Magic).
+[opnpc1,magictraining_guard_encha]
+~chatnpc("<p,neutral>Welcome to the Enchanting Chamber! Here you will hone your enchantment spells.");
+def_int $choice = ~p_choice3("What do I need to do here?", 1, "How do bonus shapes work?", 2, "Got it, thanks.", 3);
+switch_int($choice) {
+    case 1 :
+        ~chatplayer("<p,quiz>What do I need to do here?");
+        ~chatnpc("<p,neutral>Take shapes - cubes, cylinders, icosahedrons, or pentamids - from the piles in the corners and cast any Enchant jewellery spell on them to form orbs.");
+        ~chatnpc("<p,neutral>Drop your orbs into the central hole to collect Enchantment Pizazz Points. Higher-level enchant spells grant more points per orb!");
+    case 2 :
+        ~chatplayer("<p,quiz>How do bonus shapes work?");
+        ~chatnpc("<p,happy>Watch the room display for the highlighted bonus shape. Enchanting that shape awards extra Pizazz Points, and every tenth orb you deposit earns bonus points and runes!");
+    case 3 :
+        ~chatplayer("<p,happy>Got it, thanks.");
+        ~chatnpc("<p,happy>Enchant wisely!");
+}
+
+// CANDIDATE: Graveyard Guardian (Creature Graveyard, level 15+ Magic).
+[opnpc1,magictraining_guard_grave]
+~chatnpc("<p,neutral>Welcome to the Creature Graveyard. Mind your head - the bones have a habit of falling from above!");
+def_int $choice = ~p_choice3("How do I play in this room?", 1, "How do I stay alive in here?", 2, "Thanks, I'll be careful.", 3);
+switch_int($choice) {
+    case 1 :
+        ~chatplayer("<p,quiz>How do I play in this room?");
+        ~chatnpc("<p,neutral>Gather bones from the four piles around the graveyard and cast Bones to Bananas - or Bones to Peaches if you have unlocked it - to turn them into fruit.");
+        ~chatnpc("<p,neutral>Deposit the fruit into the food chutes in the walls to earn Graveyard Pizazz Points. Different bone types turn into more fruit per cast!");
+    case 2 :
+        ~chatplayer("<p,quiz>How do I stay alive in here?");
+        ~chatnpc("<p,neutral>Falling bones will chip away at your health while you are in here. Eat some of the bananas or peaches you conjure to keep your Hitpoints up!");
+    case 3 :
+        ~chatplayer("<p,happy>Thanks, I'll be careful.");
+        ~chatnpc("<p,neutral>Stay alert, mage.");
+}
+
+// CANDIDATE: Charmed Warriors (animated empty armour at MTA; no head model -> use npc_say + ~mesbox).
+// Checks Ghostspeak amulet (ordinary or enchanted).
+[opnpc1,magictraining_ghost_shoes]
+~wave3c_mta_charmed_warrior_talk;
+
+[opnpc1,magictraining_ghost_shoes2]
+~wave3c_mta_charmed_warrior_talk;
+
+[opnpc1,magictraining_ghost_shoes3]
+~wave3c_mta_charmed_warrior_talk;
+
+[opnpc1,magictraining_ghost_shoes4]
+~wave3c_mta_charmed_warrior_talk;
+
+[proc,wave3c_mta_charmed_warrior_talk]
+if (inv_total(worn, amulet_of_ghostspeak) > 0 | inv_total(worn, amulet_of_ghostspeak_enchanted) > 0) {
+    npc_say("Beware the enchantments...");
+    ~mesbox("A faint, echoing voice speaks from within the charmed armour: 'Mind your spells in the Mage Training Arena... one stray enchantment left us walking without bodies!'");
+} else {
+    npc_say("Woooo wooo!");
+    ~mesbox("An eerie voice echoes from inside the floating armour: 'Woooo wooo!' You cannot understand what it is saying.");
+}

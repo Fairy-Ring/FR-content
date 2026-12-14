@@ -1,0 +1,56 @@
+// Wave 3C: TzHaar City Talk-to NPC handlers (revision 377).
+// Authentic TzHaar speech ("JalYt", Tokkul, volcanic city); merchants open their category shop via ~openshop_activenpc.
+
+// CANDIDATE: TzHaar-Hur-Tel (Equipment Store; category=shop_keeper, owned_shop=tzhaar_shop_equipment).
+[opnpc1,tzhaar_merchant_equipment]
+~chatnpc("<p,neutral>Can I help you, JalYt? I craft weapons and armour from the volcanic obsidian of our city.");
+switch_int(~p_choice2("I'd like to see your equipment store.", 1, "No thanks, just looking.", 2)) {
+    case 1 :
+        ~chatplayer("<p,happy>I'd like to see your equipment store.");
+        ~openshop_activenpc;
+    case 2 :
+        ~chatplayer("<p,neutral>No thanks, just looking.");
+        ~chatnpc("<p,neutral>Very well, JalYt. Return if you have Tokkul to spend.");
+}
+
+// CANDIDATE: TzHaar-Hur-Lek (Ore and Gem Store; category=shop_keeper, owned_shop=tzhaar_shop_oreandgem).
+[opnpc1,tzhaar_merchant_oreandgem]
+~chatnpc("<p,neutral>Greetings, JalYt. Do you seek fine ores and precious gems from the heart of the volcano?");
+switch_int(~p_choice2("Yes, show me your ores and gems.", 1, "Not right now.", 2)) {
+    case 1 :
+        ~chatplayer("<p,happy>Yes, show me your ores and gems.");
+        ~openshop_activenpc;
+    case 2 :
+        ~chatplayer("<p,neutral>Not right now.");
+        ~chatnpc("<p,neutral>As you wish, JalYt.");
+}
+
+// CANDIDATE: TzHaar-Mej-Roh (Rune Store; category=shop_keeper, owned_shop=tzhaar_shop_rune).
+[opnpc1,tzhaar_merchant_rune]
+~chatnpc("<p,neutral>Peace to you, JalYt. Are you in need of magical runes?");
+switch_int(~p_choice2("Yes please, let's trade.", 1, "No thank you.", 2)) {
+    case 1 :
+        ~chatplayer("<p,happy>Yes please, let's trade.");
+        ~openshop_activenpc;
+    case 2 :
+        ~chatplayer("<p,neutral>No thank you.");
+        ~chatnpc("<p,neutral>May the sacred fires warm your path, JalYt.");
+}
+
+// CANDIDATE: TzHaar-Ket guarding the volcanic spawning pools.
+[opnpc1,tzhaar_guard_spawningpool]
+~chatnpc("<p,neutral>Hold, JalYt. You stand near the sacred birthing pools where the eggs of our people are warmed.");
+~chatplayer("<p,quiz>Are those TzHaar eggs in the lava?");
+~chatnpc("<p,neutral>They are the future of the TzHaar. You may look, JalYt, but show respect and disturb nothing here.");
+
+// CANDIDATE: TzHaar-Ket guarding the entrance border of TzHaar City.
+[opnpc1,tzhaar_guard_border]
+~chatnpc("<p,neutral>Welcome to the city of the TzHaar, JalYt. Walk in peace within our caverns.");
+switch_int(~p_choice2("What is there to do in this city?", 1, "I will be respectful.", 2)) {
+    case 1 :
+        ~chatplayer("<p,quiz>What is there to do in this city?");
+        ~chatnpc("<p,neutral>Our craftsmen trade obsidian gear, gems, and runes for Tokkul. If you seek glory in battle, test your strength in the TzHaar Fight Pit or the Fight Cave deeper inside.");
+    case 2 :
+        ~chatplayer("<p,neutral>I will be respectful.");
+        ~chatnpc("<p,neutral>Good. Cause no trouble here, JalYt, and you are welcome.");
+}

@@ -1,0 +1,74 @@
+// Wave 3C: Dorgeshuun Caves, Silver Mines, and Goblin Talk-to NPC handlers (revision 377).
+
+// CANDIDATE: Red-armoured goblin wandering west of Lumbridge; no head model -> npc_say + ~mesbox.
+[opnpc1,goblin_red_soldier_1]
+npc_say("Red armour best! Go away, human!");
+~mesbox("The goblin clutches its red armour and mutters stubbornly about General Bentnoze.");
+
+// CANDIDATE: Dorgeshuun cave goblins in the Lumbridge Swamp Caves / tunnels.
+[opnpc1,cave_goblin]
+~chatnpc("<p,scared>Oh! A surface-dweller! Please don't hurt me, we are peaceful folk down here.");
+~chatplayer("<p,happy>Don't worry, I come in peace.");
+~chatnpc("<p,happy>Oh, good! Most surface-dwellers only know the violent goblins up above. We Dorgeshuun left the old wars behind long ago.");
+
+[opnpc1,cave_goblin2]
+~chatnpc("<p,neutral>Hello, surface-dweller. Your light is very bright for our eyes!");
+~chatplayer("<p,quiz>How do you see down here in the dark?");
+~chatnpc("<p,happy>Our big eyes are used to the dim caves. We grew up underground, far away from the blazing sun.");
+
+[opnpc1,cave_goblin3]
+~chatnpc("<p,quiz>Are you visiting our tunnels from Lumbridge?");
+~chatplayer("<p,happy>Yes, I came down through the caves.");
+~chatnpc("<p,neutral>If you get lost in the mines, look for Kazgar or Mistag. They know every passage down here.");
+
+[opnpc1,cave_goblin4]
+~chatnpc("<p,neutral>Greetings, surface friend! Have you ever tried frogburgers or cave eels? Nothing tastes finer!");
+~chatplayer("<p,confused>Er... I think I'll stick to bread and trout for now.");
+~chatnpc("<p,happy>Suit yourself! More cave eels for us.");
+
+// CANDIDATE: Dorgeshuun silver mine workers (desc: "This one is slacking off.").
+[opnpc1,cave_goblin_miner]
+~wave3c_cave_goblin_slacker_talk;
+
+[opnpc1,cave_goblin_miner2]
+~wave3c_cave_goblin_slacker_talk;
+
+[opnpc1,cave_goblin_miner3]
+~wave3c_cave_goblin_slacker_talk;
+
+[opnpc1,cave_goblin_miner4]
+~wave3c_cave_goblin_slacker_talk;
+
+[proc,wave3c_cave_goblin_slacker_talk]
+switch_int(random(3)) {
+    case 0 :
+        ~chatnpc("<p,shifty>Shhh! Don't tell Mistag I'm taking a little break. Mining silver ore is hard work!");
+        ~chatplayer("<p,happy>Your secret is safe with me.");
+    case 1 :
+        ~chatnpc("<p,bored>Phew, my arms ache from swinging a pickaxe all day. You're welcome to mine some of the silver rocks yourself if you want!");
+    case 2 :
+        ~chatnpc("<p,neutral>Hello, surface-dweller! This cavern is full of fine silver veins. Just watch out that you don't let your lantern go out in the dark tunnels.");
+}
+
+// CANDIDATE: Dorgeshuun silver mine workers actively mining (desc: "He's working away.").
+[opnpc1,cave_goblin_miner2_mining]
+~wave3c_cave_goblin_working_talk;
+
+[opnpc1,cave_goblin_miner4_mining]
+~wave3c_cave_goblin_working_talk;
+
+[proc,wave3c_cave_goblin_working_talk]
+~chatnpc("<p,neutral>Clink, clank... sorry, surface-dweller, can't stop to chat! I've got a quota of silver ore to bring back to Dorgeshuun.");
+~chatplayer("<p,happy>I'll let you get back to it.");
+
+// CANDIDATE: Dorgeshuun mine guards protecting the miners.
+[opnpc1,cave_goblin_guard1]
+~wave3c_cave_goblin_guard_talk;
+
+[opnpc1,cave_goblin_guard2]
+~wave3c_cave_goblin_guard_talk;
+
+[proc,wave3c_cave_goblin_guard_talk]
+~chatnpc("<p,neutral>Halt, surface-dweller. I stand watch here to keep the miners safe.");
+~chatplayer("<p,happy>I mean no harm, I'm just exploring.");
+~chatnpc("<p,neutral>Good. Respect our treaty with Lumbridge and leave the miners in peace, and you are welcome in the mines.");

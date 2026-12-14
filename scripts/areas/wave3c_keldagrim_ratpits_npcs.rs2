@@ -1,0 +1,87 @@
+// Wave 3C: Keldagrim, Between a Rock, & Rat Pits Talk-to NPC handlers (revision 377).
+
+// CANDIDATE: Arzinian Being of Bordanzan (Between a Rock gold mine; matches dwarfrock_mine.rs2).
+[opnpc1,dwarf_rock_actual_demon]
+~chatnpc("<p,angry>Insolent mortal! How dare you address the Arzinian Being of Bordanzan so lightly!");
+~chatplayer("<p,scared>I meant no offence!");
+~chatnpc("<p,neutral>See that you remember your place in my domain of gold and fire, puny creature.");
+
+// CANDIDATE: Rat Pits house cats (The Beast, Bellemorde, Bones, Gertrude's cat).
+// Checks Catspeak amulet (either ics_little_amulet_of_catspeak or twocats_amuletofcatspeak).
+[opnpc1,vc_the_beast]
+if (~wave3c_has_catspeak = true) {
+    ~chatnpc("<p,angry>Mrow! Who ate all the rats? I did! And I'll eat the next dozen too!");
+} else {
+    ~chatnpc("<p,neutral>Mrow! Meow!");
+}
+
+[opnpc1,vc_bellemorde]
+if (~wave3c_has_catspeak = true) {
+    ~chatnpc("<p,bored>Don't touch my coat, human. Being the champion of Port Sarim's rat pits is messy work.");
+} else {
+    ~chatnpc("<p,neutral>Meow... hiss!");
+}
+
+[opnpc1,vc_bones]
+if (~wave3c_has_catspeak = true) {
+    ~chatnpc("<p,happy>Purrrr... bring your finest cat to the Ardougne pits, human. Let's see if it can match my paws!");
+} else {
+    ~chatnpc("<p,happy>Meow! Purrrr...");
+}
+
+[opnpc1,vc_gertrudescat]
+if (~wave3c_has_catspeak = true) {
+    ~chatnpc("<p,happy>Purr... hello there! Gertrude spoils me with seasoned sardines whenever I'm not watching the Varrock rat pits.");
+} else {
+    ~chatnpc("<p,happy>Meow!");
+    ~mesbox("The cat purrs happily and rubs against your leg.");
+}
+
+[proc,wave3c_has_catspeak]()(boolean)
+if (inv_total(worn, ics_little_amulet_of_catspeak) > 0 | inv_total(worn, twocats_amuletofcatspeak) > 0) {
+    return(true);
+}
+return(false);
+
+// CANDIDATE: Keldagrim Rat Pits dwarves (Vaeringk, Oxi, Fior, Sagira, Anleif).
+[opnpc1,vc_dwarf_rich2]
+~chatnpc("<p,shifty>Hey, keep it quiet! I'm off duty from the Black Guard today - just here to enjoy a few rounds at the rat pits and relax.");
+
+[opnpc1,vc_dwarf_poor1]
+~chatnpc("<p,happy>Hello there! I'm Oxi, the rat keeper for Keldagrim's pit. Plenty of plump, lively rats ready for any cat brave enough to step inside!");
+
+[opnpc1,vc_dwarf_poor2]
+~chatnpc("<p,happy>Ah, nothing beats a day off from the mines watching the cats chase rats in the pit! Care to place a wager with the host?");
+
+[opnpc1,vc_dwarf_poor3]
+~chatnpc("<p,neutral>Good match today, isn't it? You'd be surprised how fast some of these overgrown felines can move when gold's on the line.");
+
+[opnpc1,vc_dwarf_poor4]
+~chatnpc("<p,neutral>Good day. I do hope your cat is properly groomed if you plan on entering the Keldagrim pits.");
+
+// CANDIDATE: Rat Pits gamblers across Varrock, Port Sarim, and Ardougne.
+[opnpc1,vc_gambler_rich4]
+~wave3c_ratpits_gambler_talk;
+
+[opnpc1,vc_gambler_woman1]
+~wave3c_ratpits_gambler_talk;
+
+[opnpc1,vc_gambler_woman2]
+~wave3c_ratpits_gambler_talk;
+
+[opnpc1,vc_gambler_woman3]
+~wave3c_ratpits_gambler_talk;
+
+[opnpc1,vc_gambler_poor1]
+~wave3c_ratpits_gambler_talk;
+
+[opnpc1,vc_gambler_poor2]
+~wave3c_ratpits_gambler_talk;
+
+[proc,wave3c_ratpits_gambler_talk]
+switch_int(random(4)) {
+    case 0 : ~chatnpc("<p,happy>Come on, kitty! Catch that rat! I've got good gold riding on this match!");
+    case 1 : ~chatnpc("<p,sad>Ugh, I knew I shouldn't have bet against a lazy cat... my purse is getting lighter by the minute.");
+    case 2 : ~chatnpc("<p,neutral>Speak to the pit host if you've brought a cat and want to challenge another player to a rat-catching wager!");
+    case 3 : ~chatnpc("<p,laugh>Ha! Now THAT was a catch! Best entertainment this side of Gielinor!");
+}

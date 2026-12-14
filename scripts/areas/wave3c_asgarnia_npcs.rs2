@@ -1,0 +1,121 @@
+// Wave 3C: Asgarnia / Falador / Port Sarim / Draynor Talk-to NPC handlers (revision 377).
+
+// CANDIDATE: Black Knight inside Black Knights' Fortress (near secret meeting grill).
+[opnpc1,grillknight]
+~chatnpc("<p,angry>Hey! What are you doing sneaking around the Fortress?! This area is strictly off limits!");
+~chatplayer("<p,shifty>Just inspecting the stonework, carry on.");
+~chatnpc("<p,angry>Move along before I report you to the Captain!");
+
+// CANDIDATE: Draynor Bank guard posted outside after the Wise Old Man's bank robbery.
+[opnpc1,wom_bankguard]
+~chatnpc("<p,neutral>Move along, citizen. Draynor Bank is under strict guard now.");
+def_int $choice = ~p_choice2("What happened to the bank?", 1, "Good work, keep it up.", 2);
+if ($choice = 1) {
+    ~chatplayer("<p,quiz>What happened to the bank?");
+    ~chatnpc("<p,angry>Some lunatic old wizard in a blue partyhat blew a hole right through the wall and made off with a fortune! Don't worry though - it won't happen on my watch.");
+    ~chatplayer("<p,neutral>Glad to hear security is tightened up.");
+} else {
+    ~chatplayer("<p,happy>Good work, keep it up.");
+    ~chatnpc("<p,neutral>Thank you, citizen. Keep your eyes peeled for suspicious old men in blue hats!");
+}
+
+// CANDIDATE: Musa Point man near the docks / banana plantation.
+[opnpc1,man4_for_musa_point]
+~chatnpc("<p,happy>Hello there! Enjoying the tropical breeze on Karamja?");
+~chatplayer("<p,happy>It's certainly warmer than Asgarnia.");
+~chatnpc("<p,neutral>Aye! Plenty of bananas to pick at Luthas's plantation, good fishing off the dock, and the ship back to Port Sarim sails right from Musa Point.");
+
+// CANDIDATE: Rusty Anchor Inn patrons in Port Sarim (Jack Seagull, Longbow Ben, Ahab).
+[opnpc1,sarim_pub_drinker_1]
+~chatnpc("<p,happy>Arrr, ahoy there, landlubber! Care to hear a tale from the high seas?");
+def_int $choice = ~p_choice2("Sure, tell me a sea yarn.", 1, "No thanks, maybe another time.", 2);
+if ($choice = 1) {
+    ~chatplayer("<p,happy>Sure, tell me a sea yarn.");
+    ~chatnpc("<p,laugh>I once sailed clear from Port Sarim to Karamja in a gale so fierce the seagulls were flying backwards! Nothing a mug of Asgarnian Ale couldn't cure, though.");
+} else {
+    ~chatplayer("<p,neutral>No thanks, maybe another time.");
+    ~chatnpc("<p,neutral>Suit yourself! More rum for old Jack Seagull.");
+}
+
+[opnpc1,sarim_pub_drinker_2]
+~chatnpc("<p,happy>Greetings, friend! Pull up a stool at the Rusty Anchor.");
+~chatplayer("<p,quiz>Why do they call you Longbow Ben?");
+~chatnpc("<p,laugh>Ha! Wouldn't you like to know? Let's just say it's a long story - almost as long as my bow!");
+
+[opnpc1,sarim_pub_sitting_patron]
+~chatnpc("<p,drunk>Arrr... *hic*... what shall we do with a drunken sailor, eh?");
+~chatplayer("<p,quiz>Have you had a bit too much to drink, Ahab?");
+~chatnpc("<p,drunk>Nonsense, matey! *hic* Just resting me sea legs at the Rusty Anchor!");
+
+// CANDIDATE: Port Sarim Jail guards (sleeping guard has no head model -> npc_say + ~mesbox).
+[opnpc1,jail_guard_sleeping]
+npc_say("Zzzzz...");
+~mesbox("The guard is fast asleep. You decide it is best not to wake him.");
+
+[opnpc1,jail_guard_lookout]
+~chatnpc("<p,neutral>Keep moving, citizen. I'm keeping an eye out for any troublemakers or jailbreaks around Port Sarim.");
+~chatplayer("<p,neutral>I'm just passing through.");
+~chatnpc("<p,neutral>See that you stay out of those cells!");
+
+// VERIFIED: Port Sarim -> Entrana ferry monks (reuses exact checks & sail proc from monk_of_entrana.rs2).
+[opnpc1,shipmonk1_b]
+@wave3c_shipmonk_to_entrana;
+
+[opnpc1,shipmonk1_c]
+@wave3c_shipmonk_to_entrana;
+
+[label,wave3c_shipmonk_to_entrana]
+if (map_members = ^false) {
+    mes("You need to be on a members' world to access this content.");
+    return;
+}
+~chatnpc("<p,quiz>Do you seek passage to holy Entrana? If so, you must leave your weaponry and armour behind. This is Saradomin's will.");
+def_int $option = ~p_choice2("No, not right now.", 1, "Yes, okay, I'm ready to go.", 2);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>No, not right now.");
+    ~chatnpc("<p,neutral>Very well.");
+} else if ($option = 2) {
+    ~chatplayer("<p,happy>Yes, okay, I'm ready to go.");
+    ~chatnpc("<p,neutral>Very well. One moment please.");
+    ~mesbox("The monk quickly searches you.");
+    if (~devious_ferry_refuse = true) return;
+    if (~has_entrana_restricted_items = true) {
+        ~chatnpc("<p,angry>NO WEAPONS OR ARMOUR are permitted on holy Entrana AT ALL. We will not allow you to travel there in breach of mighty Saradomin's edict.");
+        ~chatnpc("<p,neutral>Do not try and deceive us again. Come back when you have laid down your Zamorakian instruments of death.");
+        return;
+    }
+    ~chatnpc("<p,neutral>All is satisfactory. You may board the boat now.");
+    ~set_sail("Entrana", "After a quick search, the monk smiles at you and allows you to board.", 1_44_52_18_3, ^sail_port_sarim_to_entrana, 13);
+}
+
+// VERIFIED: Tina at Rising Sun Inn, Falador -> wires into existing @falador_bar_dialogue (barmaid.rs2).
+[opnpc1,risingsun_barmaid3]
+@falador_bar_dialogue;
+
+// CANDIDATE: Falador workmen (Apprentice workman & Workman).
+[opnpc1,falador_workman_young]
+~chatnpc("<p,bored>Phew! Carrying timber and fixing roofs all day is tougher than I thought. Still, I'm learning the trade!");
+~chatplayer("<p,happy>Keep at it, you'll be a master builder in no time.");
+
+[opnpc1,falador_workman_fat]
+~chatnpc("<p,neutral>Watch your step around the tools, mate! White Knights keep us busy patching up Falador from morning till dusk.");
+~chatplayer("<p,neutral>I'll keep out of your way.");
+
+// CANDIDATE: Shady loiterers north of Falador near Doric's road ('Cuffs', Narf, Rusty, Jeff) & watching Guard.
+[opnpc1,falador_doric_area_man1]
+~chatnpc("<p,shifty>What are you looking at? Never seen a bloke taking the air outside Falador before?");
+~chatplayer("<p,neutral>Just passing by.");
+~chatnpc("<p,shifty>Yeah, well keep walking. Nothing dodgy going on here.");
+
+[opnpc1,falador_doric_area_man2]
+~chatnpc("<p,angry>Beat it! I'm not in the mood for small talk.");
+
+[opnpc1,falador_doric_area_man3]
+~chatnpc("<p,shifty>Mind your own business, mate. Just waiting for a few friends out here on the north road.");
+
+[opnpc1,falador_doric_area_man4]
+~chatnpc("<p,shifty>Hey, you didn't see us here, alright? Especially if any of those Falador guards ask.");
+
+[opnpc1,falador_doric_area_guard]
+~chatnpc("<p,neutral>Keeping a close eye on that shifty lot loitering north of the city walls. They haven't broken any laws yet, so all I can do is watch them.");
+~chatplayer("<p,neutral>Good luck keeping the peace.");
