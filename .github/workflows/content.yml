@@ -440,6 +440,7 @@ jobs:
           run_test tests/cat-c-ui/test_trail_maps.mjs env NODE_MEMBERS=true NODE_XPRATE=1 node --import tsx ../content/tests/cat-c-ui/test_trail_maps.mjs
           run_test tests/cat-c-ui/test_quest_activity_ui.mjs env NODE_MEMBERS=true NODE_XPRATE=1 node --import tsx --test --test-force-exit ../content/tests/cat-c-ui/test_quest_activity_ui.mjs
           run_test tests/wave1-correctness/test_wave1_correctness.mjs env NODE_MEMBERS=true NODE_XPRATE=1 node --import tsx ../content/tests/wave1-correctness/test_wave1_correctness.mjs
+          run_test tests/wave2-locs/test_wave2_locs.mjs env NODE_MEMBERS=true NODE_XPRATE=1 node --import tsx ../content/tests/wave2-locs/test_wave2_locs.mjs
           exit "$failed"
 
       - name: Write job summary
