@@ -15,7 +15,14 @@ assert.equal(care, 519, 'assigned original slot, not an appended varp');
 assert.equal(types.VarPlayerType.get(care).transmit, false, 'care is server-only');
 const careBits = types.VarBitType.configs.filter(row => row && row.basevar === care);
 assert.equal(careBits.length, 0, 'no original or new client varbit reads care');
-const all = [id('VarPlayerType', 'farming_allotment_varp_1'), id('VarPlayerType', 'farming_allotment_varp_2'), id('VarPlayerType', 'farming_hops_varp')];
+const all = [
+  id('VarPlayerType', 'farming_allotment_varp_1'),
+  id('VarPlayerType', 'farming_allotment_varp_2'),
+  id('VarPlayerType', 'farming_hops_varp'),
+  id('VarPlayerType', 'farming_bush_varp'),
+  id('VarPlayerType', 'farming_tree_varp'),
+  id('VarPlayerType', 'farming_fruit_tree_varp')
+];
 const setStage = (p, patch, stage) => p.setVar(all[Math.floor(patch / 4)], (p.getVar(all[Math.floor(patch / 4)]) & ~(255 << ((patch % 4) * 8))) | (stage << ((patch % 4) * 8)));
 const stage = (p, patch) => (p.getVar(all[Math.floor(patch / 4)]) >>> ((patch % 4) * 8)) & 255;
 const watched = (p, patch) => (p.getVar(care) >>> patch) & 1;
@@ -37,32 +44,44 @@ const crops = [
   ['hops_barley', 49, 53, 55, 'bucket_compost', 3],
   ['hops_jute', 56, 61, 63, 'barley_malt', 6]
 ];
+const laterCrops = [
+  { name: 'bush_redberry', future: 'bush_redberry', row: 'farming_bush_redberry', patch: 12, actor: 'farming_gardener_bush_1', advance: 'farming_bush_advance_all', first: 5, mature: 10, last: 14, claim: 250, diseased: 70, dead: 134, payment: 'sack_cabbage_10', quantity: 4, invoice: 'If you like, but I want 4 sacks of cabbages for that.', partial: 'sack_cabbage_9' },
+  { name: 'bush_cadavaberry', future: 'bush_cadavaberry', row: 'farming_bush_cadavaberry', patch: 12, actor: 'farming_gardener_bush_1', advance: 'farming_bush_advance_all', first: 15, mature: 21, last: 25, claim: 251, diseased: 80, dead: 144, payment: 'basket_tomato_5', quantity: 3, invoice: 'If you like, but I want 3 baskets of tomatoes for that.', partial: 'basket_tomato_4' },
+  { name: 'bush_dwellberry', future: 'bush_dwellberry', row: 'farming_bush_dwellberry', patch: 12, actor: 'farming_gardener_bush_1', advance: 'farming_bush_advance_all', first: 26, mature: 33, last: 37, claim: 252, diseased: 91, dead: 155, payment: 'basket_strawberry_5', quantity: 3, invoice: 'If you like, but I want 3 baskets of strawberries for that.', partial: 'basket_strawberry_4' },
+  { name: 'bush_jangerberry', future: 'bush_jangerberry', row: 'farming_bush_jangerberry', patch: 12, actor: 'farming_gardener_bush_1', advance: 'farming_bush_advance_all', first: 38, mature: 46, last: 50, claim: 253, diseased: 103, dead: 167, payment: 'watermelon', quantity: 6, invoice: 'If you like, but I want 6 watermelons for that.' },
+  { name: 'bush_whiteberry', future: 'bush_whiteberry', row: 'farming_bush_whiteberry', patch: 12, actor: 'farming_gardener_bush_1', advance: 'farming_bush_advance_all', first: 51, mature: 59, last: 63, claim: 254, diseased: 116, dead: 180, payment: 'bittercap_mushroom', quantity: 8, invoice: 'If you like, but I want 8 bittercap mushrooms for that.' },
+  { name: 'bush_poison_ivy', future: 'bush_poison_ivy', row: 'farming_bush_poison_ivy', patch: 12, actor: 'farming_gardener_bush_1', advance: 'farming_bush_advance_all', first: 197, mature: 205, last: 209, claim: 255, diseased: 210, dead: 217, payment: 'coconut', quantity: 15, invoice: 'If you like, but I want 15 coconuts for that.' },
+  { name: 'tree_oak', future: 'wood_oak', row: 'farming_tree_oak', patch: 16, actor: 'farming_gardener_tree_1', advance: 'farming_tree_advance_all', first: 8, mature: 12, last: 13, claim: 13, stump: 14, diseased: 73, dead: 137, payment: 'basket_tomato_5', quantity: 1, invoice: 'If you like, but I want one basket of tomatoes for that.', partial: 'basket_tomato_4' },
+  { name: 'tree_willow', future: 'wood_willow', row: 'farming_tree_willow', patch: 16, actor: 'farming_gardener_tree_1', advance: 'farming_tree_advance_all', first: 15, mature: 21, last: 22, claim: 22, stump: 23, diseased: 80, dead: 144, payment: 'basket_apple_5', quantity: 1, invoice: 'If you like, but I want one basket of apples for that.', partial: 'basket_apple_4' },
+  { name: 'tree_maple', future: 'wood_maple', row: 'farming_tree_maple', patch: 16, actor: 'farming_gardener_tree_1', advance: 'farming_tree_advance_all', first: 24, mature: 32, last: 33, claim: 33, stump: 34, diseased: 89, dead: 153, payment: 'basket_orange_5', quantity: 1, invoice: 'If you like, but I want one basket of oranges for that.', partial: 'basket_orange_4' },
+  { name: 'tree_yew', future: 'wood_yew', row: 'farming_tree_yew', patch: 16, actor: 'farming_gardener_tree_1', advance: 'farming_tree_advance_all', first: 35, mature: 45, last: 46, claim: 46, stump: 47, diseased: 100, dead: 164, payment: 'cactus_spine', quantity: 10, invoice: 'If you like, but I want 10 cactus spines for that.' },
+  { name: 'tree_magic', future: 'wood_magic', row: 'farming_tree_magic', patch: 16, actor: 'farming_gardener_tree_1', advance: 'farming_tree_advance_all', first: 48, mature: 60, last: 61, claim: 61, stump: 62, diseased: 113, dead: 177, payment: 'coconut', quantity: 25, invoice: 'If you like, but I want 25 coconuts for that.' },
+  { name: 'fruit_tree_apple', future: 'fruit_apple', row: 'farming_fruit_tree_apple', patch: 20, actor: 'farming_gardener_fruit_1', advance: 'farming_fruit_tree_advance_all', first: 8, mature: 14, last: 20, claim: 34, diseased: 21, dead: 27, stump: 33, payment: 'sweetcorn', quantity: 9, invoice: 'If you like, but I want 9 sweetcorn for that.' },
+  { name: 'fruit_tree_banana', future: 'fruit_banana', row: 'farming_fruit_tree_banana', patch: 20, actor: 'farming_gardener_fruit_1', advance: 'farming_fruit_tree_advance_all', first: 35, mature: 41, last: 47, claim: 61, diseased: 48, dead: 54, stump: 60, payment: 'basket_apple_5', quantity: 4, invoice: 'If you like, but I want 4 baskets of apples for that.', partial: 'basket_apple_4' },
+  { name: 'fruit_tree_orange', future: 'fruit_orange', row: 'farming_fruit_tree_orange', patch: 20, actor: 'farming_gardener_fruit_1', advance: 'farming_fruit_tree_advance_all', first: 72, mature: 78, last: 84, claim: 98, diseased: 85, dead: 91, stump: 97, payment: 'basket_strawberry_5', quantity: 3, invoice: 'If you like, but I want 3 baskets of strawberries for that.', partial: 'basket_strawberry_4' },
+  { name: 'fruit_tree_curry', future: 'fruit_curry', row: 'farming_fruit_tree_curry', patch: 20, actor: 'farming_gardener_fruit_1', advance: 'farming_fruit_tree_advance_all', first: 99, mature: 105, last: 111, claim: 125, diseased: 112, dead: 118, stump: 124, payment: 'basket_banana_5', quantity: 5, invoice: 'If you like, but I want 5 baskets of bananas for that.', partial: 'basket_banana_4' },
+  { name: 'fruit_tree_pineapple', future: 'fruit_pineapple', row: 'farming_fruit_tree_pineapple', patch: 20, actor: 'farming_gardener_fruit_1', advance: 'farming_fruit_tree_advance_all', first: 136, mature: 142, last: 148, claim: 162, diseased: 149, dead: 155, stump: 161, payment: 'watermelon', quantity: 10, invoice: 'If you like, but I want 10 watermelons for that.' },
+  { name: 'fruit_tree_papaya', future: 'fruit_papaya', row: 'farming_fruit_tree_papaya', patch: 20, actor: 'farming_gardener_fruit_1', advance: 'farming_fruit_tree_advance_all', first: 163, mature: 169, last: 175, claim: 189, diseased: 176, dead: 182, stump: 188, payment: 'pineapple', quantity: 10, invoice: 'If you like, but I want 10 pineapples for that.' },
+  { name: 'fruit_tree_palm', future: 'fruit_palm', row: 'farming_fruit_tree_palm', patch: 20, actor: 'farming_gardener_fruit_1', advance: 'farming_fruit_tree_advance_all', first: 200, mature: 206, last: 212, claim: 226, diseased: 213, dead: 219, stump: 225, payment: 'papaya', quantity: 15, invoice: 'If you like, but I want 15 papaya fruit for that.' }
+];
 let checks = 0;
 function test(name, action) { action(); checks++; console.log(`PASS ${name}`); }
-// The same period table retains later-family fees without enabling their care.
-const futurePayments = [
-  ['bush_redberry', 'sack_cabbage_10', 4], ['bush_cadavaberry', 'basket_tomato_5', 3],
-  ['bush_dwellberry', 'basket_strawberry_5', 3], ['bush_jangerberry', 'watermelon', 6],
-  ['bush_whiteberry', 'bittercap_mushroom', 8], ['bush_poison_ivy', 'coconut', 15],
-  ['wood_oak', 'basket_tomato_5', 1], ['wood_willow', 'basket_apple_5', 1],
-  ['wood_maple', 'basket_orange_5', 1], ['wood_yew', 'cactus_spine', 10], ['wood_magic', 'coconut', 25],
-  ['fruit_apple', 'sweetcorn', 9], ['fruit_banana', 'basket_apple_5', 4],
-  ['fruit_orange', 'basket_strawberry_5', 3], ['fruit_curry', 'basket_banana_5', 5],
-  ['fruit_pineapple', 'watermelon', 10], ['fruit_papaya', 'pineapple', 10], ['fruit_palm', 'papaya', 15]
-];
-test('all eighteen future-family fees are compiled data, not enabled crop costs', () => {
+test('all eighteen bush, wood-tree and fruit-tree fee rows match live farming_protection_cost', () => {
   const p = player();
   let table;
-  for (const [name, payment, quantity] of futurePayments) {
-    const rowId = id('DbRowType', `farming_protection_future_${name}`), row = types.DbRowType.get(rowId);
-    table ??= row.tableId;
-    assert.equal(row.tableId, table);
-    assert.deepEqual(row.getValue(0, 0), [id('ObjType', payment)]);
-    assert.deepEqual(row.getValue(1, 0), [quantity]);
-    const unavailable = proc(p, 'farming_protection_cost', rowId);
-    assert.deepEqual(unavailable.intStack.slice(0, unavailable.isp), [-1, 0]);
+  for (const crop of laterCrops) {
+    const futureId = id('DbRowType', `farming_protection_future_${crop.future}`), futureRow = types.DbRowType.get(futureId);
+    table ??= futureRow.tableId;
+    assert.equal(futureRow.tableId, table);
+    assert.deepEqual(futureRow.getValue(0, 0), [id('ObjType', crop.payment)]);
+    assert.deepEqual(futureRow.getValue(1, 0), [crop.quantity]);
+    const rawFuture = proc(p, 'farming_protection_cost', futureId);
+    assert.deepEqual(rawFuture.intStack.slice(0, rawFuture.isp), [-1, 0]);
+    const liveCost = proc(p, 'farming_protection_cost', id('DbRowType', crop.row));
+    assert.deepEqual(liveCost.intStack.slice(0, liveCost.isp), [id('ObjType', crop.payment), crop.quantity],
+      `${crop.name} live cost matches Tip.It 2006 table`);
   }
-  assert.equal(types.DbRowType.getInTable(table).length, futurePayments.length);
+  assert.equal(types.DbRowType.getInTable(table).length, laterCrops.length);
   p.unlink();
 });
 for (const [name, first, mature, last, payment, quantity] of crops) {
@@ -119,6 +138,69 @@ for (const [name, first, mature, last, payment, quantity] of crops) {
     } finally { Runner.HANDLERS[ScriptOpcode.RANDOM] = original; p.unlink(); }
   });
 }
+for (const crop of laterCrops) {
+  test(`${crop.name}: exact full-item cost and atomic missing/partial/duplicate payment`, () => {
+    const p = player();
+    setStage(p, crop.patch, crop.first);
+    const cost = proc(p, 'farming_protection_cost', id('DbRowType', crop.row));
+    assert.deepEqual(cost.intStack.slice(0, cost.isp), [id('ObjType', crop.payment), crop.quantity]);
+    if (crop.partial) {
+      add(p, crop.partial, crop.quantity);
+      assert.equal(result(p, 'farming_protection_hire', crop.patch), 0, 'partial containers do not satisfy full-container fees');
+      assert.equal(count(p, crop.partial), crop.quantity);
+      assert.equal(p.getVar(care), 0);
+      p.invClear(inv);
+    }
+    if (crop.quantity > 1) add(p, crop.payment, crop.quantity - 1);
+    const before = count(p, crop.payment);
+    assert.equal(result(p, 'farming_protection_hire', crop.patch), 0);
+    assert.equal(count(p, crop.payment), before);
+    assert.equal(p.getVar(care), 0);
+    add(p, crop.payment, crop.quantity - before);
+    assert.equal(result(p, 'farming_protection_hire', crop.patch), 1);
+    assert.equal(count(p, crop.payment), 0);
+    assert.equal(p.getVar(care), 1 << crop.patch);
+    add(p, crop.payment, crop.quantity);
+    assert.equal(result(p, 'farming_protection_hire', crop.patch), 0);
+    assert.equal(count(p, crop.payment), crop.quantity);
+    p.unlink();
+  });
+  test(`${crop.name}: noted and mixed payments buy exactly one planting`, () => {
+    for (const plain of new Set([0, Math.min(1, crop.quantity)])) {
+      const p = player(); setStage(p, crop.patch, crop.first + 1);
+      if (plain) add(p, crop.payment, plain);
+      if (crop.quantity > plain) add(p, `cert_${crop.payment}`, crop.quantity - plain);
+      assert.equal(result(p, 'farming_protection_hire', crop.patch), 1);
+      assert.equal(count(p, crop.payment), 0); assert.equal(count(p, `cert_${crop.payment}`), 0);
+      assert.equal(watched(p, crop.patch), 1);
+      p.unlink();
+    }
+  });
+  test(`${crop.name}: planted/growing eligibility, no empty/mature/claim/stump/diseased/dead hire`, () => {
+    const refused = [0, 3, crop.mature, crop.last, crop.claim, crop.diseased, crop.dead];
+    if (crop.stump !== undefined) refused.push(crop.stump);
+    for (const value of new Set(refused)) {
+      const p = player(); setStage(p, crop.patch, value); add(p, crop.payment, crop.quantity);
+      assert.equal(result(p, 'farming_protection_hire', crop.patch), 0, `refuse ${value}`);
+      assert.equal(count(p, crop.payment), crop.quantity); assert.equal(p.getVar(care), 0);
+      p.unlink();
+    }
+  });
+  test(`${crop.name}: watched growth makes no disease roll and reaches maturity/claim`, () => {
+    const p = player();
+    const original = Runner.HANDLERS[ScriptOpcode.RANDOM];
+    Runner.HANDLERS[ScriptOpcode.RANDOM] = () => assert.fail('watched healthy crop must not roll disease');
+    try {
+      const target = crop.patch >= 16 && crop.patch < 20 ? crop.mature : crop.claim;
+      for (const value of [crop.first, crop.first + 1]) {
+        setStage(p, crop.patch, value); p.setVar(care, 1 << crop.patch);
+        proc(p, crop.advance, 30, 0);
+        assert.equal(stage(p, crop.patch), target);
+        assert.equal(watched(p, crop.patch), 1, 'maturity retains the current planting flag');
+      }
+    } finally { Runner.HANDLERS[ScriptOpcode.RANDOM] = original; p.unlink(); }
+  });
+}
 const placements = { loc: new Map(), npc: new Map() };
 for (const file of fs.readdirSync(path.join(content, 'maps')).filter(file => /^m\d+_\d+\.jm2$/.test(file))) {
   const [, mx, mz] = /^m(\d+)_(\d+)\.jm2$/.exec(file).map(Number);
@@ -153,7 +235,12 @@ test('map determines four reserved patches per later family, each beside its gar
   }
 });
 function patchLoc(patch) {
-  const name = patch < 8 ? `farming_veg_patch_${patch + 1}` : `farming_hops_patch_${patch - 7}`;
+  let name;
+  if (patch < 8) name = `farming_veg_patch_${patch + 1}`;
+  else if (patch < 12) name = `farming_hops_patch_${patch - 7}`;
+  else if (patch < 16) name = `farming_bush_patch_${patch - 11}`;
+  else if (patch < 20) name = `farming_tree_patch_${patch - 15}`;
+  else name = `farming_fruit_tree_patch_${patch - 19}`;
   const at = placements.loc.get(name)[0];
   return World.getLoc(at.x, at.z, at.level, at.type);
 }
@@ -185,13 +272,33 @@ for (let patch = 0; patch < 12; patch++) {
     p.unlink();
   });
 }
+for (let patch = 12; patch < 24; patch++) {
+  test(`patch ${patch}: native spade clear removes only its own flag`, () => {
+    const p = player(); p.setLevel(PlayerStat.FARMING, 99); add(p, 'spade');
+    const loc = patchLoc(patch); assert(loc); approach(p, loc);
+    const livingClear = patch < 16 ? 10 : patch < 20 ? 14 : 33;
+    const deadClear = patch < 16 ? 134 : patch < 20 ? 137 : 27;
+    setStage(p, patch, livingClear); p.setVar(care, 0x7fffffff);
+    assert(use(p, 'spade', loc));
+    assert.equal(stage(p, patch), 3);
+    assert.equal(p.getVar(care), 0x7fffffff & ~(1 << patch));
+    setStage(p, patch, deadClear); p.setVar(care, 0x7fffffff);
+    assert(use(p, 'spade', loc));
+    assert.equal(stage(p, patch), 3);
+    assert.equal(p.getVar(care), 0x7fffffff & ~(1 << patch));
+    p.unlink();
+  });
+}
 test('saved flags survive serialization and retain other families/reserved bits', () => {
-  const p = player(); p.setVar(care, 0x7fffffff); setStage(p, 0, 7); setStage(p, 8, 5);
+  const p = player(); p.setVar(care, 0x7fffffff);
+  setStage(p, 0, 7); setStage(p, 8, 5); setStage(p, 12, 6); setStage(p, 16, 9); setStage(p, 20, 9);
   const q = player(p.save());
-  assert.equal(q.getVar(care), 0x7fffffff); assert.equal(stage(q, 0), 7); assert.equal(stage(q, 8), 5);
+  assert.equal(q.getVar(care), 0x7fffffff);
+  assert.equal(stage(q, 0), 7); assert.equal(stage(q, 8), 5);
+  assert.equal(stage(q, 12), 6); assert.equal(stage(q, 16), 9); assert.equal(stage(q, 20), 9);
   p.unlink(); q.unlink();
 });
-test('all twelve paid plantings survive save/load and the real online/offline scheduler', () => {
+test('all twenty-four paid plantings survive save/load and the real online/offline scheduler', () => {
   const date = Runner.HANDLERS[ScriptOpcode.DATE_MINUTES];
   const random = Runner.HANDLERS[ScriptOpcode.RANDOM];
   let minute = 605;
@@ -200,29 +307,37 @@ test('all twelve paid plantings survive save/load and the real online/offline sc
   const p = player();
   let q;
   try {
-    add(p, 'bucket_compost', 16); add(p, 'marigold', 4);
-    for (let patch = 0; patch < 12; patch++) {
-      setStage(p, patch, patch < 8 ? 6 : 4);
+    add(p, 'bucket_compost', 16);
+    add(p, 'marigold', 4);
+    add(p, 'cert_sack_cabbage_10', 16);
+    add(p, 'cert_basket_tomato_5', 4);
+    add(p, 'cert_sweetcorn', 36);
+    const initial = patch => patch < 8 ? 6 : patch < 12 ? 4 : patch < 16 ? 5 : 8;
+    for (let patch = 0; patch < 24; patch++) {
+      setStage(p, patch, initial(patch));
       assert.equal(result(p, 'farming_protection_hire', patch), 1);
     }
-    assert.equal(p.getVar(care), 0xfff);
+    assert.equal(p.getVar(care), 0xffffff);
     proc(p, 'farming_login');
     const timer = Scripts.getByName('[softtimer,farming_growth]');
     assert.equal(p.timers.get(timer.id).interval, 500);
     minute = 610; World.currentTick += 500;
     p.processTimers(PlayerTimerType.SOFT);
-    for (let patch = 0; patch < 12; patch++) assert.equal(stage(p, patch), patch < 8 ? 7 : 5);
+    for (let patch = 0; patch < 12; patch++) assert.equal(stage(p, patch), initial(patch) + 1);
     q = player(p.save());
-    assert.equal(q.getVar(care), 0xfff);
+    assert.equal(q.getVar(care), 0xffffff);
     minute = 625;
     proc(q, 'farming_login');
-    for (let patch = 0; patch < 12; patch++) assert.equal(stage(q, patch), patch < 8 ? 8 : 6);
+    for (let patch = 0; patch < 12; patch++) assert.equal(stage(q, patch), initial(patch) + 2);
+    for (let patch = 12; patch < 16; patch++) assert.equal(stage(q, patch), initial(patch) + 1);
     proc(q, 'farming_reconcile', 1);
-    for (let patch = 0; patch < 12; patch++) assert.equal(stage(q, patch), patch < 8 ? 8 : 6);
-    minute = 660;
+    for (let patch = 0; patch < 12; patch++) assert.equal(stage(q, patch), initial(patch) + 2);
+    for (let patch = 12; patch < 16; patch++) assert.equal(stage(q, patch), initial(patch) + 1);
+    minute = 2000;
     proc(q, 'farming_reconcile', 1);
-    for (let patch = 0; patch < 12; patch++) {
-      assert.equal(stage(q, patch), patch < 8 ? 10 : 8);
+    for (let patch = 0; patch < 24; patch++) {
+      const done = patch < 8 ? 10 : patch < 12 ? 8 : patch < 16 ? 250 : patch < 20 ? 12 : 34;
+      assert.equal(stage(q, patch), done, `patch ${patch} reaches expected mature/claim stage`);
       assert.equal(watched(q, patch), 1);
     }
   } finally {
@@ -352,8 +467,14 @@ const allotmentCaptions = new Map([
   ['kragen', ['The northern allotment.', 'The southern allotment.']],
   ['lyra', ['The north-western allotment.', 'The south-eastern allotment.']]
 ]);
-const owners = [['elstan', 0], ['dantaera', 2], ['kragen', 4], ['lyra', 6],
-  ['farming_gardener_hops_1', 8], ['francis', 9], ['farming_gardener_hops_3', 10], ['farming_gardener_hops_4', 11]];
+const owners = [
+  ['elstan', 0], ['dantaera', 2], ['kragen', 4], ['lyra', 6],
+  ['farming_gardener_hops_1', 8], ['francis', 9], ['farming_gardener_hops_3', 10], ['farming_gardener_hops_4', 11],
+  ['farming_gardener_bush_1', 12], ['farming_gardener_bush_2', 13], ['farming_gardener_bush_3', 14], ['farming_gardener_bush_4', 15],
+  ['farming_gardener_tree_1', 16], ['farming_gardener_tree_2', 17], ['farming_gardener_tree_3', 18], ['farming_gardener_tree_4', 19],
+  ['farming_gardener_fruit_1', 20], ['farming_gardener_fruit_2', 21], ['farming_gardener_fruit_3', 22], ['farming_gardener_fruit_4', 23]
+];
+assert.equal(owners.length, gardeners.length, 'every mapped gardener owns its active patch slot');
 for (const [name, base] of owners.filter(([, base]) => base < 8)) test(`${name}: caption directions match both original map plots`, () => {
   const north = placements.loc.get(`farming_veg_patch_${base + 1}`);
   const south = placements.loc.get(`farming_veg_patch_${base + 2}`);
@@ -363,13 +484,20 @@ for (const [name, base] of owners.filter(([, base]) => base < 8)) test(`${name}:
   if (['elstan', 'lyra'].includes(name)) assert(northX[1] < southX[0], 'option 1 is west of option 2');
   else assert.deepEqual(northX, southX, 'the north/south plots share their east/west extent');
 });
+const ownerFixture = patch => {
+  if (patch < 8) return { first: 6, mature: 10, diseased: 6 + 129, dead: 6 + 193, payment: 'bucket_compost', quantity: 2 };
+  if (patch < 12) return { first: 4, mature: 8, diseased: 4 + 129, dead: 4 + 193, payment: 'marigold', quantity: 1 };
+  if (patch < 16) return { first: 5, mature: 10, claim: 250, diseased: 70, dead: 134, payment: 'sack_cabbage_10', quantity: 4 };
+  if (patch < 20) return { first: 8, mature: 12, stump: 14, diseased: 73, dead: 137, payment: 'basket_tomato_5', quantity: 1 };
+  return { first: 8, mature: 14, claim: 34, stump: 33, diseased: 21, dead: 27, payment: 'sweetcorn', quantity: 9 };
+};
 for (const [name, base] of owners) for (let offset = 0; offset < (base < 8 ? 2 : 1); offset++) {
   const patch = base + offset, choices = base < 8 ? [3, offset + 1] : [3];
+  const sample = ownerFixture(patch);
   test(`${name}: native menu buys only mapped patch ${patch}`, () => {
     const p = player(); p.setVarBit(fairy, 1); p.setVarBit(garden, 1);
-    setStage(p, patch, patch < 8 ? 6 : 4);
-    const payment = patch < 8 ? 'bucket_compost' : 'marigold', quantity = patch < 8 ? 2 : 1;
-    add(p, payment, quantity);
+    setStage(p, patch, sample.first);
+    add(p, sample.payment, sample.quantity);
     const textPackets = [], text = talk(p, name, [...choices, 1], textPackets);
     assert(text.includes("Leave it with me - I'll make sure that patch grows for you."));
     if (base < 8) {
@@ -383,34 +511,39 @@ for (const [name, base] of owners) for (let offset = 0; offset < (base < 8 ? 2 :
       assert(echoes.includes(captions[offset]), 'player echoes the selected plot');
       assert(!echoes.includes(captions[1 - offset]), 'player does not echo the other plot');
     }
-    assert.equal(count(p, payment), 0); assert.equal(p.getVar(care), 1 << patch);
+    assert.equal(count(p, sample.payment), 0); assert.equal(p.getVar(care), 1 << patch);
     assert.equal(p.getVarBit(fairy), 1); assert.equal(p.getVarBit(garden), 1); assert.equal(p.getVar(visited), 0);
-    for (let other = 0; other < 12; other++) assert.equal(stage(p, other), other === patch ? (patch < 8 ? 6 : 4) : 0);
-    add(p, payment, quantity);
+    for (let other = 0; other < 24; other++) assert.equal(stage(p, other), other === patch ? sample.first : 0);
+    add(p, sample.payment, sample.quantity);
     assert(talk(p, name, [...choices]).includes("I'm already looking after that patch for you."));
-    assert.equal(count(p, payment), quantity); assert.equal(p.getVar(care), 1 << patch);
+    assert.equal(count(p, sample.payment), sample.quantity); assert.equal(p.getVar(care), 1 << patch);
     p.unlink();
   });
   test(`${name}: decline and crop-state refusals consume nothing for patch ${patch}`, () => {
-    const p = player(), first = patch < 8 ? 6 : 4;
-    const payment = patch < 8 ? 'bucket_compost' : 'marigold', quantity = patch < 8 ? 2 : 1;
-    add(p, payment, quantity); setStage(p, patch, first);
+    const p = player();
+    add(p, sample.payment, sample.quantity); setStage(p, patch, sample.first);
     assert(talk(p, name, [...choices, 2]).includes("Well, I'm not wasting my time for free."));
-    for (const [value, expected] of [[0, "You don't have any seeds planted in that patch."],
-      [patch < 8 ? 10 : 8, 'That patch is already fully grown!'],
-      [first + 129, 'That patch is diseased - you should cure it'],
-      [first + 193, "That patch is dead - it's too late"]]) {
+    const refusals = [
+      [0, "You don't have any seeds planted in that patch."],
+      [sample.diseased, 'That patch is diseased - you should cure it'],
+      [sample.dead, "That patch is dead - it's too late"]
+    ];
+    if (patch < 16) refusals.push([sample.mature, 'That patch is already fully grown!']);
+    if (patch >= 12 && patch < 16) refusals.push([sample.claim, 'That patch is already fully grown!']);
+    for (const [value, expected] of refusals) {
       setStage(p, patch, value); assert(talk(p, name, [...choices]).includes(expected));
-      assert.equal(count(p, payment), quantity); assert.equal(p.getVar(care), 0);
+      assert.equal(count(p, sample.payment), sample.quantity); assert.equal(p.getVar(care), 0);
+    }
+    if (patch >= 16) {
+      setStage(p, patch, sample.mature); p.setVar(care, 0x7fffffff); add(p, 'coins', 200);
+      assert(talk(p, name, [...choices, 2]).includes('Clear my tree for 200 coins.'));
+      assert.equal(stage(p, patch), sample.mature); assert.equal(count(p, 'coins'), 200);
+      assert.equal(watched(p, patch), 1);
+      talk(p, name, [...choices, 1]);
+      assert.equal(stage(p, patch), 3); assert.equal(count(p, 'coins'), 0);
+      assert.equal(p.getVar(care), 0x7fffffff & ~(1 << patch));
     }
     p.unlink();
-  });
-}
-for (const name of gardeners.filter(name => !owners.some(([owner]) => owner === name))) {
-  test(`${name}: unbuilt crop family has no care service or charge`, () => {
-    const p = player(); add(p, 'bucket_compost', 2);
-    assert(talk(p, name, [3]).includes("You don't have any seeds planted in that patch."));
-    assert.equal(p.getVar(care), 0); assert.equal(count(p, 'bucket_compost'), 2); p.unlink();
   });
 }
 // Kragen's concrete allotment invoices retain "one"; the shared invoice template
@@ -444,6 +577,65 @@ for (const [name, first, , , payment, quantity] of crops) test(`${name}: compile
     assert.equal(count(p, payment), quantity - 1);
   }
   assert.equal(p.getVar(care), 0); p.unlink();
+});
+for (const crop of laterCrops) test(`${crop.name}: compiled invoice, missing, partial and accepted payment via Talk-to`, () => {
+  const p = player();
+  setStage(p, crop.patch, crop.first);
+  let text = talk(p, crop.actor, [3]);
+  assert(text.includes(crop.invoice), `${crop.name} invoice expected "${crop.invoice}", got "${text}"`);
+  assert(text.includes("I'm afraid I don't have any of those at the moment."));
+  if (crop.quantity > 1) {
+    add(p, crop.payment, crop.quantity - 1);
+    text = talk(p, crop.actor, [3]);
+    assert(text.includes("I'm afraid I don't have enough of those at the moment."));
+    assert.equal(count(p, crop.payment), crop.quantity - 1);
+    add(p, `cert_${crop.payment}`, 1);
+  } else {
+    add(p, `cert_${crop.payment}`, 1);
+  }
+  assert.equal(p.getVar(care), 0);
+  text = talk(p, crop.actor, [3, 1]);
+  assert(text.includes("Leave it with me - I'll make sure that patch grows for you."));
+  assert.equal(count(p, crop.payment), 0);
+  assert.equal(count(p, `cert_${crop.payment}`), 0);
+  assert.equal(p.getVar(care), 1 << crop.patch);
+  p.unlink();
+});
+test('Wave 1 filled basket and sack are accepted by tree and bush gardeners', () => {
+  const p = player();
+  const fillBasket = Scripts.getByTrigger(Trigger.OPHELD1, id('ObjType', 'basket_empty'));
+  assert(fillBasket, 'basket_empty has native Fill handler');
+  add(p, 'basket_empty', 1);
+  add(p, 'orange', 5);
+  p.lastSlot = 0;
+  p.executeScript(Runner.init(fillBasket, p), true, true);
+  assert.equal(count(p, 'basket_orange_5'), 1);
+  assert.equal(count(p, 'orange'), 0);
+  setStage(p, 16, 24); // maple tree seedling
+  let text = talk(p, 'farming_gardener_tree_1', [3, 1]);
+  assert(text.includes('If you like, but I want one basket of oranges for that.'));
+  assert(text.includes("Leave it with me - I'll make sure that patch grows for you."));
+  assert.equal(count(p, 'basket_orange_5'), 0);
+  assert.equal(watched(p, 16), 1);
+
+  p.invClear(inv);
+  const fillSack = Scripts.getByTrigger(Trigger.OPHELD1, id('ObjType', 'sack_empty'));
+  assert(fillSack, 'sack_empty has native Fill handler');
+  add(p, 'sack_empty', 1);
+  add(p, 'cabbage', 10);
+  p.lastSlot = 0;
+  p.executeScript(Runner.init(fillSack, p), true, true);
+  assert.equal(count(p, 'sack_cabbage_10'), 1);
+  assert.equal(count(p, 'cabbage'), 0);
+  add(p, 'cert_sack_cabbage_10', 3);
+  setStage(p, 12, 5); // redberry bush seedling
+  text = talk(p, 'farming_gardener_bush_1', [3, 1]);
+  assert(text.includes('If you like, but I want 4 sacks of cabbages for that.'));
+  assert(text.includes("Leave it with me - I'll make sure that patch grows for you."));
+  assert.equal(count(p, 'sack_cabbage_10'), 0);
+  assert.equal(count(p, 'cert_sack_cabbage_10'), 0);
+  assert.equal(watched(p, 12), 1);
+  p.unlink();
 });
 // Six-item/page oracle: retained Dantaera RS3 2021 layout, Old School quote wording.
 const sales = [

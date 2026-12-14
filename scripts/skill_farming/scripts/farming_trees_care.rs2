@@ -17,6 +17,7 @@ if ($crop = null | $stage < $first | $stage >= $mature) return(false);
 def_obj $payment;
 def_int $quantity;
 $payment, $quantity = ~farming_protection_cost($crop);
+if ($payment = null | $quantity <= 0) return(false);
 def_obj $noted = oc_cert($payment);
 def_int $plain = min($quantity, inv_total(inv, $payment));
 def_int $available = $plain;

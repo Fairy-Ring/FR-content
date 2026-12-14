@@ -36,7 +36,7 @@ return(false);
 if ($bit = -1) return;
 %farming_protection = setbit_range_toint(%farming_protection, 0, $bit, $bit);
 
-// Allotment gardeners own the north/south pair; hop and bush gardeners own one patch.
+// Allotment gardeners own the north/south pair; hops, bush, wood-tree and fruit-tree gardeners own one patch.
 [proc,farming_gardener_patch]()(int)
 switch_npc (npc_type) {
     case elstan : return(0);
@@ -63,6 +63,7 @@ switch_npc (npc_type) {
 }
 
 [proc,farming_protection_stage](int $patch)(int)
+if ($patch < 0 | $patch >= 24) return(-1);
 if ($patch >= 16 & $patch < 20) return(~farming_tree_patch_stage(sub($patch, 16)));
 if ($patch >= 20 & $patch < 24) return(~farming_fruit_tree_patch_stage(sub($patch, 20)));
 if ($patch < 4) {
@@ -141,6 +142,7 @@ return(null, 0);
 // CANDIDATE later gardener account: one payment per planting, notes accepted.
 // The final inventory check precedes every mutation. A refusal consumes nothing.
 [proc,farming_protection_hire](int $patch)(boolean)
+if ($patch < 0 | $patch >= 24) return(false);
 if ($patch >= 16) return(~farming_trees_protection_hire($patch));
 if (~farming_protection_watched($patch) = true) return(false);
 def_dbrow $crop;
@@ -158,6 +160,7 @@ if ($patch >= 12) {
 def_obj $payment;
 def_int $quantity;
 $payment, $quantity = ~farming_protection_cost($crop);
+if ($payment = null | $quantity <= 0) return(false);
 def_obj $noted = oc_cert($payment);
 def_int $plain = min($quantity, inv_total(inv, $payment));
 def_int $available = $plain;
@@ -253,7 +256,11 @@ if ($patch >= 12) {
 def_obj $payment;
 def_int $quantity;
 $payment, $quantity = ~farming_protection_cost($crop);
-def_string $payment_name = ~farming_protection_payment_name($payment);
+if ($payment = null | $quantity <= 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_string $payment_name = ~farming_protection_payment_name($payment, $quantity);
 def_string $amount;
 if ($quantity = 1) $amount = "one";
 else $amount = tostring($quantity);
@@ -281,23 +288,62 @@ if (~farming_protection_hire($patch) = true) {
     ~displaymessage(^dm_default);
 }
 
-// Nouns expand the transcript's [number] [item] template with the period charges.
-[proc,farming_protection_payment_name](obj $payment)(string)
+// VERIFIED: Tip.It 2006-04-28 Farmer charge tables across all 32 allotment, hops, bush, wood-tree and fruit-tree crops.
+// Nouns expand the transcript's [number] [item] template with singular/plural period charges.
+[proc,farming_protection_payment_name](obj $payment, int $quantity)(string)
 switch_obj ($payment) {
-    case bucket_compost : return("buckets of compost");
-    case sack_potato_10 : return("sack of potatoes");
-    case sack_onion_10 : return("sack of onions");
-    case sack_cabbage_10 : return("sacks of cabbages");
-    case jute_fibre : return("jute fibres");
-    case basket_apple_5 : return("basket of apples");
-    case curry_leaf : return("curry leaves");
+    case bucket_compost :
+        if ($quantity = 1) return("bucket of compost");
+        return("buckets of compost");
+    case sack_potato_10 :
+        if ($quantity = 1) return("sack of potatoes");
+        return("sacks of potatoes");
+    case sack_onion_10 :
+        if ($quantity = 1) return("sack of onions");
+        return("sacks of onions");
+    case sack_cabbage_10 :
+        if ($quantity = 1) return("sack of cabbages");
+        return("sacks of cabbages");
+    case jute_fibre :
+        if ($quantity = 1) return("jute fibre");
+        return("jute fibres");
+    case basket_apple_5 :
+        if ($quantity = 1) return("basket of apples");
+        return("baskets of apples");
+    case curry_leaf :
+        if ($quantity = 1) return("curry leaf");
+        return("curry leaves");
     case marigold : return("marigold");
-    case basket_tomato_5 : return("basket of tomatoes");
+    case basket_tomato_5 :
+        if ($quantity = 1) return("basket of tomatoes");
+        return("baskets of tomatoes");
     case nasturtium : return("nasturtium");
     case barley_malt : return("barley malt");
-    case basket_strawberry_5 : return("baskets of strawberries");
-    case bittercap_mushroom : return("bittercap mushrooms");
-    case watermelon : return("watermelons");
-    case coconut : return("coconuts");
+    case basket_strawberry_5 :
+        if ($quantity = 1) return("basket of strawberries");
+        return("baskets of strawberries");
+    case basket_orange_5 :
+        if ($quantity = 1) return("basket of oranges");
+        return("baskets of oranges");
+    case basket_banana_5 :
+        if ($quantity = 1) return("basket of bananas");
+        return("baskets of bananas");
+    case bittercap_mushroom :
+        if ($quantity = 1) return("bittercap mushroom");
+        return("bittercap mushrooms");
+    case watermelon :
+        if ($quantity = 1) return("watermelon");
+        return("watermelons");
+    case coconut :
+        if ($quantity = 1) return("coconut");
+        return("coconuts");
+    case cactus_spine :
+        if ($quantity = 1) return("cactus spine");
+        return("cactus spines");
+    case sweetcorn : return("sweetcorn");
+    case pineapple :
+        if ($quantity = 1) return("pineapple");
+        return("pineapples");
+    case papaya : return("papaya fruit");
     case default : return(oc_name($payment));
 }

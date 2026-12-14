@@ -1,6 +1,6 @@
-// VERIFIED Tip.It Farming guide captured 28 April 2006: Farmer charge tables.
-// Full sacks/baskets are required. These are data rows, not reachable services.
-// Bush, wood-tree and fruit-tree growing/care remains outside this unit.
+// VERIFIED: Tip.It 2006-04-28 Farmer charge tables.
+// Full sacks/baskets are required (loose produce and partial containers do not qualify).
+// Bush care reads these rows directly; wood-tree and fruit-tree care uses matching rows in farming_tree/farming_fruit_tree.
 [farming_protection_future_bush_redberry]
 table=farming_protection_future
 data=payment,sack_cabbage_10
