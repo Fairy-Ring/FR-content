@@ -1,0 +1,223 @@
+// Wave 2B (revision 377): Unhandled traversal ladders and ship ladders.
+// All climb-up / climb-down actions reuse ~climb_ladder (human_reachforladder / human_pickupfloor).
+// No client-visible .loc fields are altered.
+
+// --- Ape Atoll & Mos Le'Harmless Bamboo Ladders ---
+// VERIFIED: lostcity-289 quest_mm.rs2 & ape_atoll_dungeon.rs2 patterns, cross-checked against all 377 .jm2 placements.
+
+[oploc1,mm_bamboo_ladder]
+p_arrivedelay;
+~climb_ladder(movecoord(coord, 0, 1, 0), true);
+mes("You climb up the ladder.");
+
+[oploc1,mm_bamboo_ladder_top]
+p_arrivedelay;
+~climb_ladder(movecoord(coord, 0, -1, 0), false);
+mes("You climb down the ladder.");
+
+[oploc1,mm_bamboo_ladder_reverse]
+p_arrivedelay;
+def_int $dx = 0;
+def_int $dz = 0;
+switch_int (loc_angle) {
+    case ^loc_west : $dx = -1;
+    case ^loc_north : $dz = 1;
+    case ^loc_east : $dx = 1;
+    case ^loc_south : $dz = -1;
+}
+~climb_ladder(movecoord(loc_coord, $dx, 1, $dz), true);
+mes("You climb up the ladder.");
+
+[oploc1,mm_bamboo_ladder_top_reverse]
+p_arrivedelay;
+def_int $dx = 0;
+def_int $dz = 0;
+switch_int (loc_angle) {
+    case ^loc_west : $dx = 1;
+    case ^loc_north : $dz = -1;
+    case ^loc_east : $dx = -1;
+    case ^loc_south : $dz = 1;
+}
+~climb_ladder(movecoord(loc_coord, $dx, -1, $dz), false);
+mes("You climb down the ladder.");
+
+[oploc1,mm_bamboo_ladder_watchtower_east]
+p_arrivedelay;
+// Watchtower ladders span L0 <-> L2 (L1 is an unreachable decorative middle shaft).
+if (coordy(loc_coord) = 0) {
+    ~climb_ladder(movecoord(coord, 0, 2, 0), true);
+} else {
+    ~climb_ladder(movecoord(coord, 0, 1, 0), true);
+}
+mes("You climb up the ladder.");
+
+[oploc1,mm_bamboo_ladder_top_watchtower_east]
+p_arrivedelay;
+~climb_ladder(movecoord(coord, 0, -2, 0), false);
+mes("You climb down the ladder.");
+
+[oploc1,mm_bamboo_ladder_watchtower_west]
+p_arrivedelay;
+if (coordy(loc_coord) = 0) {
+    ~climb_ladder(movecoord(coord, 0, 2, 0), true);
+} else {
+    ~climb_ladder(movecoord(coord, 0, 1, 0), true);
+}
+mes("You climb up the ladder.");
+
+[oploc1,mm_bamboo_ladder_top_watchtower_west]
+p_arrivedelay;
+~climb_ladder(movecoord(coord, 0, -2, 0), false);
+mes("You climb down the ladder.");
+
+[oploc1,mm_bridge_ladder]
+p_arrivedelay;
+~climb_ladder(movecoord(loc_coord, 0, 2, -1), true);
+mes("You climb up the ladder.");
+
+[oploc1,mm_bridge_ladder_top]
+p_arrivedelay;
+~climb_ladder(movecoord(loc_coord, 0, -2, 1), false);
+mes("You climb down the ladder.");
+
+[oploc1,mm_bamboo_ladder_dungeon_entrance]
+p_arrivedelay;
+~climb_ladder(movecoord(coord, 0, 0, 6400), false);
+mes("You climb down the ladder.");
+
+[oploc1,mm_bamboo_ladder_dungeon_exit]
+p_arrivedelay;
+~climb_ladder(movecoord(coord, 0, 0, -6400), true);
+mes("You climb up the ladder.");
+
+// --- Mos Le'Harmless (Cabin Fever) & Ghost Ship (Ghosts Ahoy) Angled Ship Ladders ---
+// CANDIDATE: follows shipladder_angled orientation geometry in 377 .jm2, using ~climb_ladder animations.
+
+[oploc1,fever_shipladder_angled]
+@wave2_angled_shipladder_up;
+
+[oploc1,fever_shipladder_top_angled]
+@wave2_angled_shipladder_down;
+
+[oploc1,ahoy_ghostshipladder_angled]
+@wave2_angled_shipladder_up;
+
+[oploc1,ahoy_ghostshipladder_top_angled]
+@wave2_angled_shipladder_down;
+
+[label,wave2_angled_shipladder_up]
+p_arrivedelay;
+switch_int (loc_angle) {
+    case 0 : ~climb_ladder(movecoord(loc_coord, 0, 1, 1), true);
+    case 1 : ~climb_ladder(movecoord(loc_coord, 1, 1, 0), true);
+    case 2 : ~climb_ladder(movecoord(loc_coord, 0, 1, -1), true);
+    case 3 : ~climb_ladder(movecoord(loc_coord, -1, 1, 0), true);
+}
+
+[label,wave2_angled_shipladder_down]
+p_arrivedelay;
+switch_int (loc_angle) {
+    case 0 : ~climb_ladder(movecoord(loc_coord, 0, -1, 1), false);
+    case 1 : ~climb_ladder(movecoord(loc_coord, 1, -1, 0), false);
+    case 2 : ~climb_ladder(movecoord(loc_coord, 0, -1, -1), false);
+    case 3 : ~climb_ladder(movecoord(loc_coord, -1, -1, 0), false);
+}
+
+// --- Lletya Elf Village Ladders ---
+// VERIFIED: 377 all.loc ops (Climb-up / Climb,Climb-up,Climb-down / Climb-down) and m36_49.jm2 floor alignment.
+
+[oploc1,elf_village_ladder]
+p_arrivedelay;
+~climb_ladder(movecoord(coord, 0, 1, 0), true);
+
+[oploc1,elf_village_ladder_mid]
+p_arrivedelay;
+@ladder_options(movecoord(coord, 0, 1, 0), movecoord(coord, 0, -1, 0));
+
+[oploc2,elf_village_ladder_mid]
+p_arrivedelay;
+~climb_ladder(movecoord(coord, 0, 1, 0), true);
+
+[oploc3,elf_village_ladder_mid]
+p_arrivedelay;
+~climb_ladder(movecoord(coord, 0, -1, 0), false);
+
+[oploc1,elf_village_ladder_top]
+p_arrivedelay;
+~climb_ladder(movecoord(coord, 0, -1, 0), false);
+
+// --- Burgh de Rott Floorboard Hatch Ladders ---
+// VERIFIED: 377 m54_50.jm2 paired placements (0_54_50_22_24 <-> 1_54_50_22_24, 0_54_50_35_44 <-> 1_54_50_35_44).
+
+[oploc1,burgh_ladder_hatch_up]
+p_arrivedelay;
+~climb_ladder(movecoord(coord, 0, 1, 0), true);
+
+[oploc1,burgh_floorboard_hatch]
+p_arrivedelay;
+~climb_ladder(movecoord(coord, 0, -1, 0), false);
+
+// --- Burthorpe Games Room Ladders ---
+// CANDIDATE: paired L0 <-> L1 ladders in m34_77.jm2. aploc1 handles native forceapproach=north facing wall.
+
+[oploc1,boardgames_ladderup]
+@wave2_boardgames_ladderup;
+
+[aploc1,boardgames_ladderup]
+if (distance(coord, loc_coord) > 1) {
+    p_aprange(1);
+    return;
+}
+@wave2_boardgames_ladderup;
+
+[label,wave2_boardgames_ladderup]
+p_arrivedelay;
+switch_coord (loc_coord) {
+    case 0_34_77_8_24 : ~climb_ladder(1_34_77_9_24, true);
+    case 0_34_77_55_24 : ~climb_ladder(1_34_77_54_24, true);
+}
+
+[oploc1,boardgames_ladderdown]
+p_arrivedelay;
+switch_coord (loc_coord) {
+    case 1_34_77_8_24 : ~climb_ladder(0_34_77_8_25, false);
+    case 1_34_77_55_24 : ~climb_ladder(0_34_77_55_25, false);
+}
+
+// --- Diango's Workshop (Christmas 2005, m31_69.jm2) Ladders & Exit Steps ---
+// VERIFIED: 377 m31_69.jm2 opposite-side approaches (ladder_10707 forceapproach=east, ladder_10708 forceapproach=west).
+// UNKNOWN: trapdoor_steps exit lands near Diango's market stall in Draynor Village (0_48_50_10_49); L2 placement 2_31_69_20_10 has no walkable floor.
+
+[oploc1,ladder_10707]
+p_arrivedelay;
+switch_coord (loc_coord) {
+    case 0_31_69_22_15 : ~climb_ladder(1_31_69_21_15, true);
+    case 0_31_69_25_15 : ~climb_ladder(1_31_69_26_15, true);
+}
+
+[oploc1,ladder_10708]
+p_arrivedelay;
+switch_coord (loc_coord) {
+    case 1_31_69_22_15 : ~climb_ladder(0_31_69_23_15, false);
+    case 1_31_69_25_15 : ~climb_ladder(0_31_69_24_15, false);
+}
+
+[oploc1,trapdoor_steps]
+p_arrivedelay;
+if (loc_coord = 1_31_69_20_10) {
+    ~climb_ladder(0_48_50_10_49, true);
+}
+
+// --- Port Phasmatys Brewery Cellar Ladder ---
+// VERIFIED: 377 m57_155.jm2 cellar (0_57_155_34_42) pairs with phasmatys_brewery_trapdoor in Green Dragon Inn (0_57_54_33_42).
+
+[oploc1,phasmatys_brewery_ladder]
+p_arrivedelay;
+~climb_ladder(0_57_54_33_41, true);
+
+// --- Werewolf Skullball Dungeon Exit Ladder ---
+// VERIFIED: 377 m55_154.jm2 cellar (0_55_154_29_8) pairs with trapdoor_5131 (0_55_54_23_6) in Morytania swamp.
+
+[oploc1,ladder_5130]
+p_arrivedelay;
+~climb_ladder(0_55_54_23_7, true);

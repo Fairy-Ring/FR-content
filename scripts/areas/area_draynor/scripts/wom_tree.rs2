@@ -1,0 +1,9 @@
+// Wise Old Man's Draynor scenery tree (revision 377, m48_50.jm2: 0_48_50_13_43).
+// VERIFIED: 377 all.loc desc="The legs probably aren't a natural feature of the tree.", op1=Chop down, op2=Talk to.
+// UNKNOWN: exact 2006 response wording; functional refusal prevents chopping an occupied gag tree.
+
+[oploc1,wom_tree]
+mes("I don't think whoever is stuck in there would appreciate that!");
+
+[oploc2,wom_tree]
+mes("You hear muffled groaning from inside the tree.");

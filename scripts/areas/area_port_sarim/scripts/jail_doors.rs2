@@ -1,0 +1,23 @@
+// Port Sarim & Falador prison cell doors (revision 377).
+// VERIFIED: 377 all.loc ops (port_sarim_jaildoor: op1=Open, op5=Pick-lock; prisonbarsdoor_locked: op1=Open).
+// CANDIDATE: lockpick check uses authentic 377 human_picklock_cagedoor anim (3692) and open_and_close_door2.
+
+[oploc1,port_sarim_jaildoor]
+sound_synth(irondoor_locked, 0, 0);
+mes("The door is locked.");
+
+[oploc5,port_sarim_jaildoor]
+if (inv_total(inv, lockpick) < 1) {
+    mes("You need a lockpick to pick this lock.");
+    return;
+}
+p_arrivedelay;
+anim(human_picklock_cagedoor, 0);
+sound_synth(unlock, 0, 0);
+p_delay(1);
+mes("You manage to pick the lock.");
+~open_and_close_door2(port_sarim_jaildoor_inactive, ~check_axis(coord, loc_coord, loc_angle), iron_door_open);
+
+[oploc1,prisonbarsdoor_locked]
+sound_synth(irondoor_locked, 0, 0);
+mes("The cell door is firmly locked.");

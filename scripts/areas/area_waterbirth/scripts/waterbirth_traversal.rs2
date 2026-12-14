@@ -173,6 +173,12 @@ p_arrivedelay;
 p_arrivedelay;
 ~climb_ladder(^waterbirth_traversal_kings_ladder_down, true);
 
+// VERIFIED: 377 m30_68.jm2 exit ladder (3_30_68_55_56) returns to Waterbirth Island entrance.
+// NOTE: dagannoth_ladder_base at 1_39_158_50_31 sits on an empty/unwalkable L1 plane above dagannoth_ladder_base_ext2 (already handled above).
+[oploc1,dagexp_exit_ladder]
+p_arrivedelay;
+~climb_ladder(^waterbirth_traversal_rock_entrance, true);
+
 [label,waterbirth_traversal_ladder_options](coord $up, coord $down)
 def_int $option = ~p_choice2_header("Climb Up.", 1, "Climb Down.", 2, "Climb up or down the ladder?");
 if_close;
