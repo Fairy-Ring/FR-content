@@ -105,6 +105,8 @@ hitpoints=37
 attack=37
 strength=37
 defence=37
+// CANDIDATE: OSRS 2007-base Pest Control monsters drop nothing.
+param=death_drop,null
 
 [pest_shifter_1b]
 name=Shifter
@@ -268,6 +270,8 @@ hitpoints=35
 attack=35
 strength=35
 defence=35
+// CANDIDATE: OSRS 2007-base Pest Control monsters drop nothing.
+param=death_drop,null
 
 [pest_ravager_2]
 name=Ravager
@@ -370,6 +374,8 @@ hitpoints=37
 attack=37
 strength=37
 defence=37
+// CANDIDATE: OSRS 2007-base Pest Control monsters drop nothing.
+param=death_drop,null
 
 [pest_spinner_2]
 name=Spinner
@@ -486,6 +492,8 @@ hitpoints=41
 attack=41
 strength=41
 defence=41
+// CANDIDATE: OSRS 2007-base Pest Control monsters drop nothing.
+param=death_drop,null
 
 [pest_torcher_1b]
 name=Torcher
@@ -613,6 +621,8 @@ hitpoints=41
 attack=41
 strength=41
 defence=41
+// CANDIDATE: OSRS 2007-base Pest Control monsters drop nothing.
+param=death_drop,null
 
 [pest_defiler_1b]
 name=Defiler
@@ -777,6 +787,8 @@ hitpoints=50
 attack=50
 strength=50
 defence=50
+// CANDIDATE: OSRS 2007-base Pest Control monsters drop nothing.
+param=death_drop,null
 
 [pest_brawler_2]
 name=Brawler

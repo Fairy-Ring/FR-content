@@ -1,4 +1,8 @@
-[opheld3,ogre_bow]
+[opheld3,ogre_bow] @ogre_bow_check_kills;
+// CANDIDATE: Comp ogre bow shares the Ogre bow chompy kill-check action.
+[opheld3,zogre_bow] @ogre_bow_check_kills;
+
+[label,ogre_bow_check_kills]
 if (%chompybird < ^chompybird_complete) {
     mes("You've scratched up no kills yet!");
     mes("You've got to complete the quest first!");

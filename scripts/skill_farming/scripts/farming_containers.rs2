@@ -1,0 +1,387 @@
+// Farming fruit baskets (max 5) and vegetable sacks (max 10).
+// CANDIDATE: OSRS 2007-base Fill / Remove-one / item-on-container mechanics using 377 cache objs.
+// UNKNOWN: exact refusal message wording where no 2006 capture was checked.
+
+// --- Fruit Baskets (capacity 5) ---
+
+[proc,farming_basket_obj](namedobj $fruit, int $count)(namedobj)
+if ($count <= 0) return(basket_empty);
+switch_namedobj ($fruit) {
+    case cooking_apple :
+        switch_int ($count) {
+            case 1 : return(basket_apple_1);
+            case 2 : return(basket_apple_2);
+            case 3 : return(basket_apple_3);
+            case 4 : return(basket_apple_4);
+            case 5 : return(basket_apple_5);
+        }
+    case orange :
+        switch_int ($count) {
+            case 1 : return(basket_orange_1);
+            case 2 : return(basket_orange_2);
+            case 3 : return(basket_orange_3);
+            case 4 : return(basket_orange_4);
+            case 5 : return(basket_orange_5);
+        }
+    case strawberry :
+        switch_int ($count) {
+            case 1 : return(basket_strawberry_1);
+            case 2 : return(basket_strawberry_2);
+            case 3 : return(basket_strawberry_3);
+            case 4 : return(basket_strawberry_4);
+            case 5 : return(basket_strawberry_5);
+        }
+    case banana :
+        switch_int ($count) {
+            case 1 : return(basket_banana_1);
+            case 2 : return(basket_banana_2);
+            case 3 : return(basket_banana_3);
+            case 4 : return(basket_banana_4);
+            case 5 : return(basket_banana_5);
+        }
+    case tomato :
+        switch_int ($count) {
+            case 1 : return(basket_tomato_1);
+            case 2 : return(basket_tomato_2);
+            case 3 : return(basket_tomato_3);
+            case 4 : return(basket_tomato_4);
+            case 5 : return(basket_tomato_5);
+        }
+}
+return(basket_empty);
+
+[proc,farming_basket_fill](int $slot, namedobj $fruit, int $cur, int $max_add)
+if ($cur >= 5) {
+    mes("The basket is already full.");
+    return;
+}
+def_int $have = inv_total(inv, $fruit);
+if ($have < 1) {
+    mes("You don't have any more <lowercase(oc_name($fruit))> to put in the basket.");
+    return;
+}
+def_int $space = sub(5, $cur);
+def_int $add = min($have, min($space, $max_add));
+if ($add < 1) return;
+inv_del(inv, $fruit, $add);
+inv_setslot(inv, $slot, ~farming_basket_obj($fruit, add($cur, $add)), 1);
+
+[proc,farming_basket_remove_one](int $slot, namedobj $fruit, int $cur)
+if ($cur < 1) return;
+if (inv_freespace(inv) < 1) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_setslot(inv, $slot, ~farming_basket_obj($fruit, sub($cur, 1)), 1);
+inv_add(inv, $fruit, 1);
+
+[proc,farming_basket_use](int $slot, namedobj $expected_fruit, int $cur, obj $used)
+if ($used = $expected_fruit) {
+    ~farming_basket_fill($slot, $expected_fruit, $cur, 1);
+    return;
+}
+if ($used = cooking_apple | $used = orange | $used = strawberry | $used = banana | $used = tomato) {
+    mes("You can't put that in this basket.");
+    return;
+}
+~displaymessage(^dm_default);
+
+[opheld1,basket_empty]
+if (inv_total(inv, cooking_apple) > 0) {
+    ~farming_basket_fill(last_slot, cooking_apple, 0, 5);
+} else if (inv_total(inv, orange) > 0) {
+    ~farming_basket_fill(last_slot, orange, 0, 5);
+} else if (inv_total(inv, strawberry) > 0) {
+    ~farming_basket_fill(last_slot, strawberry, 0, 5);
+} else if (inv_total(inv, banana) > 0) {
+    ~farming_basket_fill(last_slot, banana, 0, 5);
+} else if (inv_total(inv, tomato) > 0) {
+    ~farming_basket_fill(last_slot, tomato, 0, 5);
+} else {
+    mes("You don't have any fruit to fill the basket with.");
+}
+
+[opheldu,basket_empty]
+switch_obj (last_useitem) {
+    case cooking_apple : ~farming_basket_fill(last_slot, cooking_apple, 0, 1);
+    case orange : ~farming_basket_fill(last_slot, orange, 0, 1);
+    case strawberry : ~farming_basket_fill(last_slot, strawberry, 0, 1);
+    case banana : ~farming_basket_fill(last_slot, banana, 0, 1);
+    case tomato : ~farming_basket_fill(last_slot, tomato, 0, 1);
+    case default : ~displaymessage(^dm_default);
+}
+
+[opheld1,basket_apple_1] ~farming_basket_fill(last_slot, cooking_apple, 1, 5);
+[opheld1,basket_apple_2] ~farming_basket_fill(last_slot, cooking_apple, 2, 5);
+[opheld1,basket_apple_3] ~farming_basket_fill(last_slot, cooking_apple, 3, 5);
+[opheld1,basket_apple_4] ~farming_basket_fill(last_slot, cooking_apple, 4, 5);
+[opheld1,basket_apple_5] ~farming_basket_fill(last_slot, cooking_apple, 5, 5);
+[opheld2,basket_apple_1] ~farming_basket_remove_one(last_slot, cooking_apple, 1);
+[opheld2,basket_apple_2] ~farming_basket_remove_one(last_slot, cooking_apple, 2);
+[opheld2,basket_apple_3] ~farming_basket_remove_one(last_slot, cooking_apple, 3);
+[opheld2,basket_apple_4] ~farming_basket_remove_one(last_slot, cooking_apple, 4);
+[opheld2,basket_apple_5] ~farming_basket_remove_one(last_slot, cooking_apple, 5);
+[opheldu,basket_apple_1] ~farming_basket_use(last_slot, cooking_apple, 1, last_useitem);
+[opheldu,basket_apple_2] ~farming_basket_use(last_slot, cooking_apple, 2, last_useitem);
+[opheldu,basket_apple_3] ~farming_basket_use(last_slot, cooking_apple, 3, last_useitem);
+[opheldu,basket_apple_4] ~farming_basket_use(last_slot, cooking_apple, 4, last_useitem);
+[opheldu,basket_apple_5] ~farming_basket_use(last_slot, cooking_apple, 5, last_useitem);
+
+[opheld1,basket_orange_1] ~farming_basket_fill(last_slot, orange, 1, 5);
+[opheld1,basket_orange_2] ~farming_basket_fill(last_slot, orange, 2, 5);
+[opheld1,basket_orange_3] ~farming_basket_fill(last_slot, orange, 3, 5);
+[opheld1,basket_orange_4] ~farming_basket_fill(last_slot, orange, 4, 5);
+[opheld1,basket_orange_5] ~farming_basket_fill(last_slot, orange, 5, 5);
+[opheld2,basket_orange_1] ~farming_basket_remove_one(last_slot, orange, 1);
+[opheld2,basket_orange_2] ~farming_basket_remove_one(last_slot, orange, 2);
+[opheld2,basket_orange_3] ~farming_basket_remove_one(last_slot, orange, 3);
+[opheld2,basket_orange_4] ~farming_basket_remove_one(last_slot, orange, 4);
+[opheld2,basket_orange_5] ~farming_basket_remove_one(last_slot, orange, 5);
+[opheldu,basket_orange_1] ~farming_basket_use(last_slot, orange, 1, last_useitem);
+[opheldu,basket_orange_2] ~farming_basket_use(last_slot, orange, 2, last_useitem);
+[opheldu,basket_orange_3] ~farming_basket_use(last_slot, orange, 3, last_useitem);
+[opheldu,basket_orange_4] ~farming_basket_use(last_slot, orange, 4, last_useitem);
+[opheldu,basket_orange_5] ~farming_basket_use(last_slot, orange, 5, last_useitem);
+
+[opheld1,basket_strawberry_1] ~farming_basket_fill(last_slot, strawberry, 1, 5);
+[opheld1,basket_strawberry_2] ~farming_basket_fill(last_slot, strawberry, 2, 5);
+[opheld1,basket_strawberry_3] ~farming_basket_fill(last_slot, strawberry, 3, 5);
+[opheld1,basket_strawberry_4] ~farming_basket_fill(last_slot, strawberry, 4, 5);
+[opheld1,basket_strawberry_5] ~farming_basket_fill(last_slot, strawberry, 5, 5);
+[opheld2,basket_strawberry_1] ~farming_basket_remove_one(last_slot, strawberry, 1);
+[opheld2,basket_strawberry_2] ~farming_basket_remove_one(last_slot, strawberry, 2);
+[opheld2,basket_strawberry_3] ~farming_basket_remove_one(last_slot, strawberry, 3);
+[opheld2,basket_strawberry_4] ~farming_basket_remove_one(last_slot, strawberry, 4);
+[opheld2,basket_strawberry_5] ~farming_basket_remove_one(last_slot, strawberry, 5);
+[opheldu,basket_strawberry_1] ~farming_basket_use(last_slot, strawberry, 1, last_useitem);
+[opheldu,basket_strawberry_2] ~farming_basket_use(last_slot, strawberry, 2, last_useitem);
+[opheldu,basket_strawberry_3] ~farming_basket_use(last_slot, strawberry, 3, last_useitem);
+[opheldu,basket_strawberry_4] ~farming_basket_use(last_slot, strawberry, 4, last_useitem);
+[opheldu,basket_strawberry_5] ~farming_basket_use(last_slot, strawberry, 5, last_useitem);
+
+[opheld1,basket_banana_1] ~farming_basket_fill(last_slot, banana, 1, 5);
+[opheld1,basket_banana_2] ~farming_basket_fill(last_slot, banana, 2, 5);
+[opheld1,basket_banana_3] ~farming_basket_fill(last_slot, banana, 3, 5);
+[opheld1,basket_banana_4] ~farming_basket_fill(last_slot, banana, 4, 5);
+[opheld1,basket_banana_5] ~farming_basket_fill(last_slot, banana, 5, 5);
+[opheld2,basket_banana_1] ~farming_basket_remove_one(last_slot, banana, 1);
+[opheld2,basket_banana_2] ~farming_basket_remove_one(last_slot, banana, 2);
+[opheld2,basket_banana_3] ~farming_basket_remove_one(last_slot, banana, 3);
+[opheld2,basket_banana_4] ~farming_basket_remove_one(last_slot, banana, 4);
+[opheld2,basket_banana_5] ~farming_basket_remove_one(last_slot, banana, 5);
+[opheldu,basket_banana_1] ~farming_basket_use(last_slot, banana, 1, last_useitem);
+[opheldu,basket_banana_2] ~farming_basket_use(last_slot, banana, 2, last_useitem);
+[opheldu,basket_banana_3] ~farming_basket_use(last_slot, banana, 3, last_useitem);
+[opheldu,basket_banana_4] ~farming_basket_use(last_slot, banana, 4, last_useitem);
+[opheldu,basket_banana_5] ~farming_basket_use(last_slot, banana, 5, last_useitem);
+
+[opheld1,basket_tomato_1] ~farming_basket_fill(last_slot, tomato, 1, 5);
+[opheld1,basket_tomato_2] ~farming_basket_fill(last_slot, tomato, 2, 5);
+[opheld1,basket_tomato_3] ~farming_basket_fill(last_slot, tomato, 3, 5);
+[opheld1,basket_tomato_4] ~farming_basket_fill(last_slot, tomato, 4, 5);
+[opheld1,basket_tomato_5] ~farming_basket_fill(last_slot, tomato, 5, 5);
+[opheld2,basket_tomato_1] ~farming_basket_remove_one(last_slot, tomato, 1);
+[opheld2,basket_tomato_2] ~farming_basket_remove_one(last_slot, tomato, 2);
+[opheld2,basket_tomato_3] ~farming_basket_remove_one(last_slot, tomato, 3);
+[opheld2,basket_tomato_4] ~farming_basket_remove_one(last_slot, tomato, 4);
+[opheld2,basket_tomato_5] ~farming_basket_remove_one(last_slot, tomato, 5);
+[opheldu,basket_tomato_1] ~farming_basket_use(last_slot, tomato, 1, last_useitem);
+[opheldu,basket_tomato_2] ~farming_basket_use(last_slot, tomato, 2, last_useitem);
+[opheldu,basket_tomato_3] ~farming_basket_use(last_slot, tomato, 3, last_useitem);
+[opheldu,basket_tomato_4] ~farming_basket_use(last_slot, tomato, 4, last_useitem);
+[opheldu,basket_tomato_5] ~farming_basket_use(last_slot, tomato, 5, last_useitem);
+
+// --- Vegetable Sacks (capacity 10) ---
+
+[proc,farming_sack_obj](namedobj $veg, int $count)(namedobj)
+if ($count <= 0) return(sack_empty);
+switch_namedobj ($veg) {
+    case potato :
+        switch_int ($count) {
+            case 1 : return(sack_potato_1);
+            case 2 : return(sack_potato_2);
+            case 3 : return(sack_potato_3);
+            case 4 : return(sack_potato_4);
+            case 5 : return(sack_potato_5);
+            case 6 : return(sack_potato_6);
+            case 7 : return(sack_potato_7);
+            case 8 : return(sack_potato_8);
+            case 9 : return(sack_potato_9);
+            case 10 : return(sack_potato_10);
+        }
+    case onion :
+        switch_int ($count) {
+            case 1 : return(sack_onion_1);
+            case 2 : return(sack_onion_2);
+            case 3 : return(sack_onion_3);
+            case 4 : return(sack_onion_4);
+            case 5 : return(sack_onion_5);
+            case 6 : return(sack_onion_6);
+            case 7 : return(sack_onion_7);
+            case 8 : return(sack_onion_8);
+            case 9 : return(sack_onion_9);
+            case 10 : return(sack_onion_10);
+        }
+    case cabbage :
+        switch_int ($count) {
+            case 1 : return(sack_cabbage_1);
+            case 2 : return(sack_cabbage_2);
+            case 3 : return(sack_cabbage_3);
+            case 4 : return(sack_cabbage_4);
+            case 5 : return(sack_cabbage_5);
+            case 6 : return(sack_cabbage_6);
+            case 7 : return(sack_cabbage_7);
+            case 8 : return(sack_cabbage_8);
+            case 9 : return(sack_cabbage_9);
+            case 10 : return(sack_cabbage_10);
+        }
+}
+return(sack_empty);
+
+[proc,farming_sack_fill](int $slot, namedobj $veg, int $cur, int $max_add)
+if ($cur >= 10) {
+    mes("The sack is already full.");
+    return;
+}
+def_int $have = inv_total(inv, $veg);
+if ($have < 1) {
+    mes("You don't have any more <lowercase(oc_name($veg))> to put in the sack.");
+    return;
+}
+def_int $space = sub(10, $cur);
+def_int $add = min($have, min($space, $max_add));
+if ($add < 1) return;
+inv_del(inv, $veg, $add);
+inv_setslot(inv, $slot, ~farming_sack_obj($veg, add($cur, $add)), 1);
+
+[proc,farming_sack_remove_one](int $slot, namedobj $veg, int $cur)
+if ($cur < 1) return;
+if (inv_freespace(inv) < 1) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_setslot(inv, $slot, ~farming_sack_obj($veg, sub($cur, 1)), 1);
+inv_add(inv, $veg, 1);
+
+[proc,farming_sack_use](int $slot, namedobj $expected_veg, int $cur, obj $used)
+if ($used = $expected_veg) {
+    ~farming_sack_fill($slot, $expected_veg, $cur, 1);
+    return;
+}
+if ($used = potato | $used = onion | $used = cabbage) {
+    mes("You can't put that in this sack.");
+    return;
+}
+~displaymessage(^dm_default);
+
+[opheld1,sack_empty]
+if (inv_total(inv, potato) > 0) {
+    ~farming_sack_fill(last_slot, potato, 0, 10);
+} else if (inv_total(inv, onion) > 0) {
+    ~farming_sack_fill(last_slot, onion, 0, 10);
+} else if (inv_total(inv, cabbage) > 0) {
+    ~farming_sack_fill(last_slot, cabbage, 0, 10);
+} else {
+    mes("You don't have any potatoes, onions or cabbages to fill the sack with.");
+}
+
+[opheldu,sack_empty]
+switch_obj (last_useitem) {
+    case potato : ~farming_sack_fill(last_slot, potato, 0, 1);
+    case onion : ~farming_sack_fill(last_slot, onion, 0, 1);
+    case cabbage : ~farming_sack_fill(last_slot, cabbage, 0, 1);
+    case default : ~displaymessage(^dm_default);
+}
+
+[opheld1,sack_potato_1] ~farming_sack_fill(last_slot, potato, 1, 10);
+[opheld1,sack_potato_2] ~farming_sack_fill(last_slot, potato, 2, 10);
+[opheld1,sack_potato_3] ~farming_sack_fill(last_slot, potato, 3, 10);
+[opheld1,sack_potato_4] ~farming_sack_fill(last_slot, potato, 4, 10);
+[opheld1,sack_potato_5] ~farming_sack_fill(last_slot, potato, 5, 10);
+[opheld1,sack_potato_6] ~farming_sack_fill(last_slot, potato, 6, 10);
+[opheld1,sack_potato_7] ~farming_sack_fill(last_slot, potato, 7, 10);
+[opheld1,sack_potato_8] ~farming_sack_fill(last_slot, potato, 8, 10);
+[opheld1,sack_potato_9] ~farming_sack_fill(last_slot, potato, 9, 10);
+[opheld1,sack_potato_10] ~farming_sack_fill(last_slot, potato, 10, 10);
+[opheld2,sack_potato_1] ~farming_sack_remove_one(last_slot, potato, 1);
+[opheld2,sack_potato_2] ~farming_sack_remove_one(last_slot, potato, 2);
+[opheld2,sack_potato_3] ~farming_sack_remove_one(last_slot, potato, 3);
+[opheld2,sack_potato_4] ~farming_sack_remove_one(last_slot, potato, 4);
+[opheld2,sack_potato_5] ~farming_sack_remove_one(last_slot, potato, 5);
+[opheld2,sack_potato_6] ~farming_sack_remove_one(last_slot, potato, 6);
+[opheld2,sack_potato_7] ~farming_sack_remove_one(last_slot, potato, 7);
+[opheld2,sack_potato_8] ~farming_sack_remove_one(last_slot, potato, 8);
+[opheld2,sack_potato_9] ~farming_sack_remove_one(last_slot, potato, 9);
+[opheld2,sack_potato_10] ~farming_sack_remove_one(last_slot, potato, 10);
+[opheldu,sack_potato_1] ~farming_sack_use(last_slot, potato, 1, last_useitem);
+[opheldu,sack_potato_2] ~farming_sack_use(last_slot, potato, 2, last_useitem);
+[opheldu,sack_potato_3] ~farming_sack_use(last_slot, potato, 3, last_useitem);
+[opheldu,sack_potato_4] ~farming_sack_use(last_slot, potato, 4, last_useitem);
+[opheldu,sack_potato_5] ~farming_sack_use(last_slot, potato, 5, last_useitem);
+[opheldu,sack_potato_6] ~farming_sack_use(last_slot, potato, 6, last_useitem);
+[opheldu,sack_potato_7] ~farming_sack_use(last_slot, potato, 7, last_useitem);
+[opheldu,sack_potato_8] ~farming_sack_use(last_slot, potato, 8, last_useitem);
+[opheldu,sack_potato_9] ~farming_sack_use(last_slot, potato, 9, last_useitem);
+[opheldu,sack_potato_10] ~farming_sack_use(last_slot, potato, 10, last_useitem);
+
+[opheld1,sack_onion_1] ~farming_sack_fill(last_slot, onion, 1, 10);
+[opheld1,sack_onion_2] ~farming_sack_fill(last_slot, onion, 2, 10);
+[opheld1,sack_onion_3] ~farming_sack_fill(last_slot, onion, 3, 10);
+[opheld1,sack_onion_4] ~farming_sack_fill(last_slot, onion, 4, 10);
+[opheld1,sack_onion_5] ~farming_sack_fill(last_slot, onion, 5, 10);
+[opheld1,sack_onion_6] ~farming_sack_fill(last_slot, onion, 6, 10);
+[opheld1,sack_onion_7] ~farming_sack_fill(last_slot, onion, 7, 10);
+[opheld1,sack_onion_8] ~farming_sack_fill(last_slot, onion, 8, 10);
+[opheld1,sack_onion_9] ~farming_sack_fill(last_slot, onion, 9, 10);
+[opheld1,sack_onion_10] ~farming_sack_fill(last_slot, onion, 10, 10);
+[opheld2,sack_onion_1] ~farming_sack_remove_one(last_slot, onion, 1);
+[opheld2,sack_onion_2] ~farming_sack_remove_one(last_slot, onion, 2);
+[opheld2,sack_onion_3] ~farming_sack_remove_one(last_slot, onion, 3);
+[opheld2,sack_onion_4] ~farming_sack_remove_one(last_slot, onion, 4);
+[opheld2,sack_onion_5] ~farming_sack_remove_one(last_slot, onion, 5);
+[opheld2,sack_onion_6] ~farming_sack_remove_one(last_slot, onion, 6);
+[opheld2,sack_onion_7] ~farming_sack_remove_one(last_slot, onion, 7);
+[opheld2,sack_onion_8] ~farming_sack_remove_one(last_slot, onion, 8);
+[opheld2,sack_onion_9] ~farming_sack_remove_one(last_slot, onion, 9);
+[opheld2,sack_onion_10] ~farming_sack_remove_one(last_slot, onion, 10);
+[opheldu,sack_onion_1] ~farming_sack_use(last_slot, onion, 1, last_useitem);
+[opheldu,sack_onion_2] ~farming_sack_use(last_slot, onion, 2, last_useitem);
+[opheldu,sack_onion_3] ~farming_sack_use(last_slot, onion, 3, last_useitem);
+[opheldu,sack_onion_4] ~farming_sack_use(last_slot, onion, 4, last_useitem);
+[opheldu,sack_onion_5] ~farming_sack_use(last_slot, onion, 5, last_useitem);
+[opheldu,sack_onion_6] ~farming_sack_use(last_slot, onion, 6, last_useitem);
+[opheldu,sack_onion_7] ~farming_sack_use(last_slot, onion, 7, last_useitem);
+[opheldu,sack_onion_8] ~farming_sack_use(last_slot, onion, 8, last_useitem);
+[opheldu,sack_onion_9] ~farming_sack_use(last_slot, onion, 9, last_useitem);
+[opheldu,sack_onion_10] ~farming_sack_use(last_slot, onion, 10, last_useitem);
+
+[opheld1,sack_cabbage_1] ~farming_sack_fill(last_slot, cabbage, 1, 10);
+[opheld1,sack_cabbage_2] ~farming_sack_fill(last_slot, cabbage, 2, 10);
+[opheld1,sack_cabbage_3] ~farming_sack_fill(last_slot, cabbage, 3, 10);
+[opheld1,sack_cabbage_4] ~farming_sack_fill(last_slot, cabbage, 4, 10);
+[opheld1,sack_cabbage_5] ~farming_sack_fill(last_slot, cabbage, 5, 10);
+[opheld1,sack_cabbage_6] ~farming_sack_fill(last_slot, cabbage, 6, 10);
+[opheld1,sack_cabbage_7] ~farming_sack_fill(last_slot, cabbage, 7, 10);
+[opheld1,sack_cabbage_8] ~farming_sack_fill(last_slot, cabbage, 8, 10);
+[opheld1,sack_cabbage_9] ~farming_sack_fill(last_slot, cabbage, 9, 10);
+[opheld1,sack_cabbage_10] ~farming_sack_fill(last_slot, cabbage, 10, 10);
+[opheld2,sack_cabbage_1] ~farming_sack_remove_one(last_slot, cabbage, 1);
+[opheld2,sack_cabbage_2] ~farming_sack_remove_one(last_slot, cabbage, 2);
+[opheld2,sack_cabbage_3] ~farming_sack_remove_one(last_slot, cabbage, 3);
+[opheld2,sack_cabbage_4] ~farming_sack_remove_one(last_slot, cabbage, 4);
+[opheld2,sack_cabbage_5] ~farming_sack_remove_one(last_slot, cabbage, 5);
+[opheld2,sack_cabbage_6] ~farming_sack_remove_one(last_slot, cabbage, 6);
+[opheld2,sack_cabbage_7] ~farming_sack_remove_one(last_slot, cabbage, 7);
+[opheld2,sack_cabbage_8] ~farming_sack_remove_one(last_slot, cabbage, 8);
+[opheld2,sack_cabbage_9] ~farming_sack_remove_one(last_slot, cabbage, 9);
+[opheld2,sack_cabbage_10] ~farming_sack_remove_one(last_slot, cabbage, 10);
+[opheldu,sack_cabbage_1] ~farming_sack_use(last_slot, cabbage, 1, last_useitem);
+[opheldu,sack_cabbage_2] ~farming_sack_use(last_slot, cabbage, 2, last_useitem);
+[opheldu,sack_cabbage_3] ~farming_sack_use(last_slot, cabbage, 3, last_useitem);
+[opheldu,sack_cabbage_4] ~farming_sack_use(last_slot, cabbage, 4, last_useitem);
+[opheldu,sack_cabbage_5] ~farming_sack_use(last_slot, cabbage, 5, last_useitem);
+[opheldu,sack_cabbage_6] ~farming_sack_use(last_slot, cabbage, 6, last_useitem);
+[opheldu,sack_cabbage_7] ~farming_sack_use(last_slot, cabbage, 7, last_useitem);
+[opheldu,sack_cabbage_8] ~farming_sack_use(last_slot, cabbage, 8, last_useitem);
+[opheldu,sack_cabbage_9] ~farming_sack_use(last_slot, cabbage, 9, last_useitem);
+[opheldu,sack_cabbage_10] ~farming_sack_use(last_slot, cabbage, 10, last_useitem);

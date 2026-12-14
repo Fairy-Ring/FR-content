@@ -484,6 +484,15 @@ walkanim=bdrag_walk
 readyanim=bdrag_ready
 op2=Attack
 vislevel=83
+// CANDIDATE: OSRS 2007-base Baby black dragon combat stats & babydragon_bones drop (matches babybluedragon/babyreddragon pattern).
+hitpoints=80
+attack=70
+strength=70
+defence=70
+respawnrate=60
+param=attack_anim,bdrag_attack
+param=attack_sound,babydragon_attack
+param=death_drop,babydragon_bones
 param=slayer_category,^slayer_blackdragon
 
 [poh_babyreddragon]

@@ -296,8 +296,7 @@ if (p_finduid($owner_uid) = true) {
             npc_telejump(map_findsquare(coord, 1, 1, ^map_findsquare_lineofwalk));
             npc_setmode(playerfollow);
         }
-        npc_finduid($rat_uid);
-        npc_del;
+        if (npc_finduid($rat_uid) = true) npc_del;
         return;
     }
     if (.npc_finduid($cat_uid) = false) {
@@ -307,17 +306,21 @@ if (p_finduid($owner_uid) = true) {
     }
     // CANDIDATE existing NPC melee rolls; UNKNOWN crush style for the private cat-versus-rat fight.
     def_int $rat_defence = ~npc_defence_roll_specific(^crush_style);
-    npc_finduid($cat_uid);
+    if (npc_finduid($cat_uid) = false) {
+        %ratcatch_withdrawfrom_kingrat = 1;
+        if (npc_finduid($rat_uid) = true) npc_del;
+        return;
+    }
     def_int $cat_attack = ~npc_melee_attack_roll_typeless;
     def_int $cat_maxhit = ~npc_melee_maxhit;
     npc_anim(cat_pounce, 0);
     if (randominc($cat_attack) > randominc($rat_defence)) {
         def_int $cat_damage = randominc($cat_maxhit);
-        npc_finduid($rat_uid);
+        if (npc_finduid($rat_uid) = false) return;
         if ($cat_damage > 0) npc_damage(^hitmark_damage, $cat_damage);
         else npc_damage(^hitmark_block, 0);
     } else {
-        npc_finduid($rat_uid);
+        if (npc_finduid($rat_uid) = false) return;
         npc_damage(^hitmark_block, 0);
     }
     if (npc_stat(hitpoints) <= 0) {
@@ -329,34 +332,35 @@ if (p_finduid($owner_uid) = true) {
             npc_setmode(playerfollow);
             npc_say("Meeeow!");
         }
-        npc_finduid($rat_uid);
-        npc_del;
+        if (npc_finduid($rat_uid) = true) npc_del;
         mes("Your cat defeats the King rat.");
         return;
     }
     def_int $rat_attack = ~npc_melee_attack_roll_typeless;
     def_int $rat_maxhit = ~npc_melee_maxhit;
     npc_anim(npc_param(attack_anim), 0);
-    npc_finduid($cat_uid);
+    if (npc_finduid($cat_uid) = false) {
+        %ratcatch_withdrawfrom_kingrat = 1;
+        if (npc_finduid($rat_uid) = true) npc_del;
+        return;
+    }
     def_int $cat_defence = ~npc_defence_roll_specific(^crush_style);
     if (randominc($rat_attack) > randominc($cat_defence)) {
         def_int $rat_damage = randominc($rat_maxhit);
-        npc_finduid($cat_uid);
+        if (npc_finduid($cat_uid) = false) return;
         if ($rat_damage > 0) npc_damage(^hitmark_damage, $rat_damage);
         else npc_damage(^hitmark_block, 0);
     } else {
-        npc_finduid($cat_uid);
+        if (npc_finduid($cat_uid) = false) return;
         npc_damage(^hitmark_block, 0);
     }
     if (npc_stat(hitpoints) <= 0) {
         ~follower_death;
-        npc_finduid($rat_uid);
-        npc_del;
+        if (npc_finduid($rat_uid) = true) npc_del;
         mes("The King rat defeats your cat. You must try again with another kitten or cat.");
         return;
     }
-    npc_finduid($rat_uid);
-    npc_settimer(npc_param(attackrate));
+    if (npc_finduid($rat_uid) = true) npc_settimer(npc_param(attackrate));
 } else if (finduid($owner_uid) = false) {
     npc_del;
 } else {

@@ -438,6 +438,8 @@ hitpoints=27
 attack=17
 strength=18
 defence=1
+// CANDIDATE: OSRS 2007-base Locust drops nothing (no bones).
+param=death_drop,null
 
 [ics_little_vulture]
 name=Vulture
@@ -467,6 +469,8 @@ hitpoints=10
 attack=18
 strength=10
 defence=1
+// CANDIDATE: OSRS 2007-base Plague Frog drops nothing (no bones).
+param=death_drop,null
 
 [ics_little_plague_cow1]
 name=Plagued Cow

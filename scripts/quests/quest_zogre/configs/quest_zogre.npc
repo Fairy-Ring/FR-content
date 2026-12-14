@@ -98,6 +98,8 @@ hitpoints=71
 attack=20
 strength=36
 defence=35
+// CANDIDATE: OSRS 2007-base Zogres/Skogres drop zogre_bones (not regular bones).
+param=death_drop,zogre_bones
 
 [zogre_2]
 name=Zogre
@@ -123,6 +125,8 @@ hitpoints=71
 attack=20
 strength=36
 defence=35
+// CANDIDATE: OSRS 2007-base Zogres/Skogres drop zogre_bones (not regular bones).
+param=death_drop,zogre_bones
 
 [zogre_3]
 name=Zogre
@@ -148,6 +152,8 @@ hitpoints=71
 attack=20
 strength=36
 defence=35
+// CANDIDATE: OSRS 2007-base Zogres/Skogres drop zogre_bones (not regular bones).
+param=death_drop,zogre_bones
 
 [zogre_4]
 name=Zogre
@@ -173,6 +179,8 @@ hitpoints=71
 attack=20
 strength=36
 defence=35
+// CANDIDATE: OSRS 2007-base Zogres/Skogres drop zogre_bones (not regular bones).
+param=death_drop,zogre_bones
 
 [zogre_5]
 name=Zogre
@@ -198,6 +206,8 @@ hitpoints=71
 attack=20
 strength=36
 defence=35
+// CANDIDATE: OSRS 2007-base Zogres/Skogres drop zogre_bones (not regular bones).
+param=death_drop,zogre_bones
 
 [zogre_6]
 name=Zogre
@@ -223,6 +233,8 @@ hitpoints=71
 attack=20
 strength=36
 defence=35
+// CANDIDATE: OSRS 2007-base Zogres/Skogres drop zogre_bones (not regular bones).
+param=death_drop,zogre_bones
 
 [zogre_skele_dance]
 name=Skogre
@@ -239,6 +251,8 @@ hitpoints=71
 attack=20
 strength=36
 defence=35
+// CANDIDATE: OSRS 2007-base Zogres/Skogres drop zogre_bones (not regular bones).
+param=death_drop,zogre_bones
 
 [zogre_dance_1]
 name=Zogre
@@ -264,6 +278,8 @@ hitpoints=71
 attack=20
 strength=36
 defence=35
+// CANDIDATE: OSRS 2007-base Zogres/Skogres drop zogre_bones (not regular bones).
+param=death_drop,zogre_bones
 
 [zogre_dance_2]
 name=Zogre
@@ -289,6 +305,8 @@ hitpoints=71
 attack=20
 strength=36
 defence=35
+// CANDIDATE: OSRS 2007-base Zogres/Skogres drop zogre_bones (not regular bones).
+param=death_drop,zogre_bones
 
 [zogre_dance_3]
 name=Zogre
@@ -314,6 +332,8 @@ hitpoints=71
 attack=20
 strength=36
 defence=35
+// CANDIDATE: OSRS 2007-base Zogres/Skogres drop zogre_bones (not regular bones).
+param=death_drop,zogre_bones
 
 [zogre_dance_4]
 name=Zogre
@@ -339,6 +359,8 @@ hitpoints=71
 attack=20
 strength=36
 defence=35
+// CANDIDATE: OSRS 2007-base Zogres/Skogres drop zogre_bones (not regular bones).
+param=death_drop,zogre_bones
 
 [zogre_drummer1]
 name=Zogre
@@ -364,6 +386,8 @@ hitpoints=71
 attack=20
 strength=36
 defence=35
+// CANDIDATE: OSRS 2007-base Zogres/Skogres drop zogre_bones (not regular bones).
+param=death_drop,zogre_bones
 
 [zogre_drummer2]
 name=Skogre
@@ -389,6 +413,8 @@ hitpoints=71
 attack=20
 strength=36
 defence=35
+// CANDIDATE: OSRS 2007-base Zogres/Skogres drop zogre_bones (not regular bones).
+param=death_drop,zogre_bones
 
 [zogre_skele]
 name=Skogre
@@ -405,6 +431,8 @@ hitpoints=71
 attack=20
 strength=36
 defence=35
+// CANDIDATE: OSRS 2007-base Zogres/Skogres drop zogre_bones (not regular bones).
+param=death_drop,zogre_bones
 
 [zogre_human_brentle_vahn]
 name=Zombie

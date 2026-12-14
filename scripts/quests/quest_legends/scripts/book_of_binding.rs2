@@ -9,6 +9,34 @@ if (getbit_range(%legends_bits, ^legends_opal_used, ^legends_emerald_used) = ^le
 %open_book = book_of_binding;
 @open_book_of_binding;
 
+// CANDIDATE: Lost City 289 Book of Binding vial enchantment flow exposed via 377 iop2=Enchant-Vials.
+[opheld2,book_of_binding]
+if_close;
+def_int $vial_count = min(10, inv_total(inv, vial_empty));
+~objbox(book_of_binding, "You prepare an incantation from the page...", 250, 0, 0);
+if (stat(magic) < 10) {
+    ~mesbox("You need a Magic level of at least 10 to cast this enchantment.");
+    return;
+}
+if (stat(prayer) < 10) {
+    ~mesbox("You need a Prayer level of at least 10 to cast this enchantment.");
+    return;
+}
+if ($vial_count > 0) {
+    def_int $op = 1;
+    if ($vial_count = 2) {
+        $op = ~p_choice2("Enchant 1 Vial", 1, "Enchant 2 Vials", 2);
+    } else if ($vial_count = 4) {
+        $op = ~p_choice3("Enchant 1 Vial", 1, "Enchant 2 Vials", 2, "Enchant 4 Vials", 4);
+    } else if ($vial_count >= 3) {
+        def_int $count2 = calc(($vial_count / 2) + 1);
+        $op = ~p_choice3("Enchant 1 Vial", 1, "Enchant <tostring($count2)> Vials", $count2, "Enchant <tostring($vial_count)> Vials", $vial_count);
+    }
+    @enchant_vials($op);
+    return;
+}
+~mesbox("However, you don't have the right components to cast this spell.");
+
 [label,open_book_of_binding]
 @book_flip_page(0, 0, 4, book_of_binding_page);
 

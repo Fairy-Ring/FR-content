@@ -1,4 +1,7 @@
-[ai_queue3,icegiant]
+[ai_queue3,icegiant] @icegiant_drop_table;
+[ai_queue3,icegiant_low_wanderrange] @icegiant_drop_table;
+
+[label,icegiant_drop_table]
 gosub(npc_death);
 if (npc_findhero = ^false) {
     return;

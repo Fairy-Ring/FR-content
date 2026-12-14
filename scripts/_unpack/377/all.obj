@@ -78260,6 +78260,8 @@ cost=50
 iop1=Open
 members=yes
 weight=5kg
+category=trail_casket_hard
+tradeable=no
 
 [trail_clue_hard_riddle030]
 name=Clue scroll

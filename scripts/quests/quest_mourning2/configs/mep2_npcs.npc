@@ -14,6 +14,8 @@ defence=5
 // Native aggression also survives target loss/reset.
 huntmode=aggressive_melee
 huntrange=^mep2_aggression_range
+// CANDIDATE: OSRS 2007-base Shadow (Temple of Light) drops nothing (no bones).
+param=death_drop,null
 
 [mourning_dark_beast]
 name=Dark Beast

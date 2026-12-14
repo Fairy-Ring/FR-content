@@ -1,6 +1,10 @@
 [ai_queue1,slayer_cockatrice] gosub(npc_default_retaliate_ap);
+[ai_queue1,slayer_cockatrice_daddy] gosub(npc_default_retaliate_ap);
 
-[ai_queue3,slayer_cockatrice]
+[ai_queue3,slayer_cockatrice] @slayer_cockatrice_death;
+[ai_queue3,slayer_cockatrice_daddy] @slayer_cockatrice_death;
+
+[label,slayer_cockatrice_death]
 gosub(npc_death);
 if (npc_findhero = ^false) {
     return;
@@ -59,14 +63,20 @@ if ($random < 21) {
     obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
 }
 
-[ai_applayer2,slayer_cockatrice]
+[ai_applayer2,slayer_cockatrice] @slayer_cockatrice_ap;
+[ai_applayer2,slayer_cockatrice_daddy] @slayer_cockatrice_ap;
+
+[label,slayer_cockatrice_ap]
 if(inv_total(worn, slayer_mirror_shield) < 1) {
     ~cockatrice_gaze;
     return;
 }
 npc_setmode(opplayer2);
 
-[ai_opplayer2,slayer_cockatrice]
+[ai_opplayer2,slayer_cockatrice] @slayer_cockatrice_op;
+[ai_opplayer2,slayer_cockatrice_daddy] @slayer_cockatrice_op;
+
+[label,slayer_cockatrice_op]
 if(inv_total(worn, slayer_mirror_shield) < 1) {
     npc_setmode(applayer2); // works pretty much the same as banshees 
     return;

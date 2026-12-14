@@ -951,6 +951,13 @@ op3=Pickpocket
 op1=Talk-to
 vislevel=2
 head1=obj_pickpocket_guide_man
+// CANDIDATE: Lost City 289 death_man_indoors1 stats & category.
+category=citizen_burthorpe
+hitpoints=10
+attack=3
+strength=8
+defence=3
+respawnrate=50
 
 [death_man_indoors2]
 name=Penda

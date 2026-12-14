@@ -182,7 +182,7 @@ npc_findallany($stand, 4, 0);
 while (npc_findnext = true) {
     if (npc_category = tzhaar_fightcave & %npc_attacking_uid = $owner & npc_stat(hitpoints) > 0) npc_statheal(hitpoints, 5, 0);
 }
-npc_finduid($self);
+if (npc_finduid($self) = false) return;
 
 [proc,fightcaves_hurkot_heal]
 def_npc_uid $self = npc_uid;

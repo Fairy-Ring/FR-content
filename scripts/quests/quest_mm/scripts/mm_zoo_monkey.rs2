@@ -97,3 +97,12 @@ return ($dialogue);
 
 [proc,mm_monkeyspeak]
 ~chatnpc("<p,neutral><~monkeyspeak_text>");
+
+// CANDIDATE: Monkey Madness backpack monkey Poke interaction (377 iop1=Poke).
+[opheld1,mm_monkey_in_backpack]
+sound_synth(ooks, 1, 0);
+if (inv_total(worn, mm_amulet_of_monkey_speak) > 0) {
+    ~chatnpc_specific(nc_name(mm_zoo_monkey), mm_zoo_monkey, "<p,quiz>Hey! Quit poking me! Are we there yet?");
+} else {
+    mes("You poke the monkey in your backpack. It pokes you back!");
+}

@@ -2401,6 +2401,8 @@ param=slayer_category,^slayer_bat
 param=slayer_category,^slayer_ghost
 huntmode=cowardly
 huntrange=2
+// CANDIDATE: OSRS 2007-base Death wing drops nothing.
+param=death_drop,null
 
 [camel]
 name=Camel
@@ -3657,6 +3659,8 @@ category=ice_warrior
 huntmode=cowardly
 huntrange=5
 wanderrange=3
+// CANDIDATE: OSRS 2007-base Ice warriors drop no bones.
+param=death_drop,null
 [otherworldly_being]
 name=Otherworldly being
 desc=Is he invisible or just a set of floating clothing?
@@ -4532,6 +4536,8 @@ huntmode=cowardly
 huntrange=1
 ranged=0
 magic=0
+// CANDIDATE: OSRS 2007-base Shadow warriors drop no bones.
+param=death_drop,null
 [gnomechildgreen]
 name=Gnome child
 desc=Small, even by gnome standards.
@@ -30341,6 +30347,8 @@ param=defend_sound,wolf_hit
 param=death_sound,wolf_death
 huntmode=aggressive_melee
 huntrange=10
+// CANDIDATE: OSRS 2007-base Dire Wolves drop wolf_bones.
+param=death_drop,wolf_bones
 [regicide_old_camp_tracker]
 name=Elf Tracker
 desc=An elf tracker.
@@ -30910,6 +30918,8 @@ param=death_anim,leechdeath
 param=attack_sound,leech_suck
 param=defend_sound,leech_hit
 param=death_sound,leech_death
+// CANDIDATE: OSRS 2007-base Leeches drop nothing.
+param=death_drop,null
 [vampire_flyer]
 category=vampire
 name=Vampire
@@ -35655,6 +35665,12 @@ head1=obj_pickpocket_guide_fremennik_citizen
 head2=idk_man_jaw_medium_head
 wanderrange=5
 respawnrate=50
+// CANDIDATE: standard lvl-1 Etceteria citizen stats (matches 289 respawnrate=50).
+hitpoints=7
+attack=1
+strength=1
+defence=1
+respawnrate=50
 [misc_etc_man_2]
 name=Haming
 desc=A subject of Etceteria.
@@ -35691,6 +35707,12 @@ param=death_anim,human_death
 head1=obj_pickpocket_guide_fremennik_citizen
 wanderrange=5
 respawnrate=50
+// CANDIDATE: standard lvl-1 Etceteria citizen stats (matches 289 respawnrate=50).
+hitpoints=7
+attack=1
+strength=1
+defence=1
+respawnrate=50
 [misc_etc_man_3]
 name=Moldof
 desc=A subject of Etceteria.
@@ -35724,6 +35746,12 @@ param=death_anim,human_death
 head1=idk_man_hair_dreadlocks_head
 head2=idk_man_jaw_long_head
 wanderrange=5
+respawnrate=50
+// CANDIDATE: standard lvl-1 Etceteria citizen stats (matches 289 respawnrate=50).
+hitpoints=7
+attack=1
+strength=1
+defence=1
 respawnrate=50
 [misc_etc_woman_1]
 name=Helga
@@ -35762,6 +35790,12 @@ param=defend_sound,female_hit
 param=death_sound,female_death
 wanderrange=5
 respawnrate=50
+// CANDIDATE: standard lvl-1 Etceteria citizen stats (matches 289 respawnrate=50).
+hitpoints=7
+attack=1
+strength=1
+defence=1
+respawnrate=50
 [misc_etc_woman_2]
 name=Matilda
 desc=A subject of Etceteria.
@@ -35799,6 +35833,12 @@ param=defend_sound,female_hit
 param=death_sound,female_death
 wanderrange=5
 respawnrate=50
+// CANDIDATE: standard lvl-1 Etceteria citizen stats (matches 289 respawnrate=50).
+hitpoints=7
+attack=1
+strength=1
+defence=1
+respawnrate=50
 [misc_etc_woman_3]
 name=Ashild
 desc=A subject of Etceteria.
@@ -35834,6 +35874,12 @@ head1=idk_woman_hair_short_head
 param=defend_sound,female_hit
 param=death_sound,female_death
 wanderrange=5
+respawnrate=50
+// CANDIDATE: standard lvl-1 Etceteria citizen stats (matches 289 respawnrate=50).
+hitpoints=7
+attack=1
+strength=1
+defence=1
 respawnrate=50
 [etc_guard1]
 name=Skraeling
@@ -35889,6 +35935,12 @@ param=death_sound,null
 wanderrange=5
 maxrange=7
 respawnrate=50
+// CANDIDATE: 289 atk/str/def=3, respawnrate=50; lvl-2 citizen hitpoints=7.
+hitpoints=7
+attack=3
+strength=3
+defence=3
+respawnrate=50
 [etc_guard2]
 name=Skraeling
 desc=A warrior of Etceteria.
@@ -35942,6 +35994,12 @@ param=defend_sound,null
 param=death_sound,null
 wanderrange=5
 maxrange=7
+respawnrate=50
+// CANDIDATE: 289 atk/str/def=3, respawnrate=50; lvl-2 citizen hitpoints=7.
+hitpoints=7
+attack=3
+strength=3
+defence=3
 respawnrate=50
 [etc_fish_monger]
 name=Fishmonger
@@ -36602,6 +36660,12 @@ param=death_sound,female_death
 wanderrange=5
 maxrange=7
 respawnrate=50
+// CANDIDATE: 289 atk/str/def=3, respawnrate=50; lvl-2 citizen hitpoints=7.
+hitpoints=7
+attack=3
+strength=3
+defence=3
+respawnrate=50
 [misc_woman_5]
 name=Thora
 desc=A subject of Miscellania.
@@ -36648,6 +36712,12 @@ param=defend_sound,female_hit
 param=death_sound,female_death
 wanderrange=5
 maxrange=7
+respawnrate=50
+// CANDIDATE: 289 atk/str/def=3, respawnrate=50; lvl-2 citizen hitpoints=7.
+hitpoints=7
+attack=3
+strength=3
+defence=3
 respawnrate=50
 [misc_woman_6]
 name=Valgerd
@@ -36697,6 +36767,12 @@ param=defend_sound,female_hit
 param=death_sound,female_death
 wanderrange=5
 maxrange=7
+respawnrate=50
+// CANDIDATE: 289 atk/str/def=3, respawnrate=50; lvl-2 citizen hitpoints=7.
+hitpoints=7
+attack=3
+strength=3
+defence=3
 respawnrate=50
 [misc_man_4]
 name=Skraeling
@@ -36752,6 +36828,12 @@ param=death_sound,null
 wanderrange=5
 maxrange=7
 respawnrate=50
+// CANDIDATE: 289 atk/str/def=3, respawnrate=50; lvl-2 citizen hitpoints=7.
+hitpoints=7
+attack=3
+strength=3
+defence=3
+respawnrate=50
 [misc_man_5]
 name=Broddi
 desc=A subject of Miscellania.
@@ -36800,6 +36882,12 @@ param=defend_sound,human_hit
 param=death_sound,human_death
 wanderrange=5
 maxrange=7
+respawnrate=50
+// CANDIDATE: 289 atk/str/def=3, respawnrate=50; lvl-2 citizen hitpoints=7.
+hitpoints=7
+attack=3
+strength=3
+defence=3
 respawnrate=50
 [misc_man_6]
 name=Skraeling
@@ -36854,6 +36942,12 @@ param=death_sound,human_death
 wanderrange=5
 maxrange=7
 respawnrate=50
+// CANDIDATE: 289 atk/str/def=3, respawnrate=50; lvl-2 citizen hitpoints=7.
+hitpoints=7
+attack=3
+strength=3
+defence=3
+respawnrate=50
 [misc_man_7]
 name=Ragnvald
 desc=A subject of Miscellania.
@@ -36904,6 +36998,12 @@ param=defend_sound,human_hit
 param=death_sound,human_death
 wanderrange=5
 maxrange=7
+respawnrate=50
+// CANDIDATE: 289 atk/str/def=3, respawnrate=50; lvl-2 citizen hitpoints=7.
+hitpoints=7
+attack=3
+strength=3
+defence=3
 respawnrate=50
 [misc_fish_monger]
 name=Fishmonger
@@ -41699,6 +41799,8 @@ strength=62
 defence=38
 head1=npc_1686_head
 param=slayer_category,^slayer_ghost
+// CANDIDATE: OSRS 2007-base Tortured Souls drop nothing.
+param=death_drop,null
 
 [ahoy_ghost_shopkeeper]
 name=Ghost Shopkeeper
@@ -42429,6 +42531,8 @@ hitpoints=6
 attack=1
 strength=1
 defence=1
+// CANDIDATE: matches standard cow category drop table (bones/cowhide/raw_beef).
+category=cow
 
 [cow3]
 name=Cow
@@ -42488,6 +42592,8 @@ hitpoints=6
 attack=1
 strength=1
 defence=1
+// CANDIDATE: matches standard cow category drop table (bones/cowhide/raw_beef).
+category=cow
 
 [wilderness_capeseller_1]
 name=William
@@ -43387,6 +43493,8 @@ hitpoints=100
 attack=100
 strength=80
 defence=65
+// CANDIDATE: OSRS 2007-base Giant frogs drop big_bones.
+param=death_drop,big_bones
 
 [medium_frog]
 name=Big frog
@@ -43421,6 +43529,8 @@ walkanim=cave_littlebug_walk
 readyanim=cave_littlebug_ready
 minimap=no
 vislevel=hide
+// CANDIDATE: OSRS 2007-base Cave bug larvae drop no bones.
+param=death_drop,null
 
 [swamp_candle_guy]
 name=Candle seller
@@ -44633,6 +44743,8 @@ param=damagetype,^stab_style
 param=attack_anim,dog_attack
 param=defend_anim,dog_block
 param=death_anim,dog_death
+// CANDIDATE: OSRS 2007-base Ice wolves drop wolf_bones.
+param=death_drop,wolf_bones
 
 [ice_wolf_2]
 name=Ice wolf
@@ -44665,6 +44777,8 @@ param=damagetype,^stab_style
 param=attack_anim,dog_attack
 param=defend_anim,dog_block
 param=death_anim,dog_death
+// CANDIDATE: OSRS 2007-base Ice wolves drop wolf_bones.
+param=death_drop,wolf_bones
 
 [ice_wolf_3]
 name=Ice wolf
@@ -44697,6 +44811,8 @@ param=damagetype,^stab_style
 param=attack_anim,dog_attack
 param=defend_anim,dog_block
 param=death_anim,dog_death
+// CANDIDATE: OSRS 2007-base Ice wolves drop wolf_bones.
+param=death_drop,wolf_bones
 
 [ice_wolf_4]
 name=Ice wolf
@@ -44729,6 +44845,8 @@ param=damagetype,^stab_style
 param=attack_anim,dog_attack
 param=defend_anim,dog_block
 param=death_anim,dog_death
+// CANDIDATE: OSRS 2007-base Ice wolves drop wolf_bones.
+param=death_drop,wolf_bones
 
 [ice_wolf_5]
 name=Ice wolf
@@ -44761,6 +44879,8 @@ param=damagetype,^stab_style
 param=attack_anim,dog_attack
 param=defend_anim,dog_block
 param=death_anim,dog_death
+// CANDIDATE: OSRS 2007-base Ice wolves drop wolf_bones.
+param=death_drop,wolf_bones
 
 [ice_wolf_6]
 name=Ice wolf
@@ -44793,6 +44913,8 @@ param=damagetype,^stab_style
 param=attack_anim,dog_attack
 param=defend_anim,dog_block
 param=death_anim,dog_death
+// CANDIDATE: OSRS 2007-base Ice wolves drop wolf_bones.
+param=death_drop,wolf_bones
 
 [desert_treasure_invisible_npc]
 model1=trollrescue_blankmodel_8
@@ -44877,6 +44999,8 @@ param=damagetype,^crush_style
 param=attack_anim,deserttreasure_mummy_attack
 param=defend_anim,deserttreasure_mummy_block
 param=death_anim,deserttreasure_mummy_death
+// CANDIDATE: OSRS 2007-base Jaldraocht Pyramid mummies drop ashes, not bones.
+param=death_drop,ashes
 
 [deserttreasure_mummy_3]
 name=Mummy
@@ -44911,6 +45035,8 @@ param=damagetype,^crush_style
 param=attack_anim,deserttreasure_mummy_attack
 param=defend_anim,deserttreasure_mummy_block
 param=death_anim,deserttreasure_mummy_death
+// CANDIDATE: OSRS 2007-base Jaldraocht Pyramid mummies drop ashes, not bones.
+param=death_drop,ashes
 
 [deserttreasure_mummy_4]
 name=Mummy
@@ -44945,6 +45071,8 @@ param=damagetype,^crush_style
 param=attack_anim,deserttreasure_mummy_attack
 param=defend_anim,deserttreasure_mummy_block
 param=death_anim,deserttreasure_mummy_death
+// CANDIDATE: OSRS 2007-base Jaldraocht Pyramid mummies drop ashes, not bones.
+param=death_drop,ashes
 
 [deserttreasure_mummy_5]
 name=Mummy
@@ -44979,6 +45107,8 @@ param=damagetype,^crush_style
 param=attack_anim,deserttreasure_mummy_attack
 param=defend_anim,deserttreasure_mummy_block
 param=death_anim,deserttreasure_mummy_death
+// CANDIDATE: OSRS 2007-base Jaldraocht Pyramid mummies drop ashes, not bones.
+param=death_drop,ashes
 
 [deserttreasure_mummy_2_on_fire]
 name=Mummy
@@ -45005,6 +45135,8 @@ hitpoints=90
 attack=90
 strength=90
 defence=90
+// CANDIDATE: OSRS 2007-base Jaldraocht Pyramid mummies drop ashes, not bones.
+param=death_drop,ashes
 
 [deserttreasure_mummy_3_on_fire]
 name=Mummy
@@ -45031,6 +45163,8 @@ hitpoints=90
 attack=90
 strength=90
 defence=90
+// CANDIDATE: OSRS 2007-base Jaldraocht Pyramid mummies drop ashes, not bones.
+param=death_drop,ashes
 
 [deserttreasure_mummy_4_on_fire]
 name=Mummy
@@ -45057,6 +45191,8 @@ hitpoints=90
 attack=90
 strength=90
 defence=90
+// CANDIDATE: OSRS 2007-base Jaldraocht Pyramid mummies drop ashes, not bones.
+param=death_drop,ashes
 
 [deserttreasure_mummy_5_on_fire]
 name=Mummy
@@ -45083,6 +45219,8 @@ hitpoints=90
 attack=90
 strength=90
 defence=90
+// CANDIDATE: OSRS 2007-base Jaldraocht Pyramid mummies drop ashes, not bones.
+param=death_drop,ashes
 
 [scarab_swarm]
 name=Scarabs
@@ -49603,6 +49741,8 @@ hitpoints=6
 attack=1
 strength=1
 defence=1
+// CANDIDATE: matches standard cow category drop table (bones/cowhide/raw_beef).
+category=cow
 
 [sheepdog]
 name=Sheepdog
@@ -49642,6 +49782,8 @@ resizev=140
 ambient=15
 vislevel=1
 hitpoints=3
+// CANDIDATE: matches standard chicken category drop table (bones/raw_chicken/feather).
+category=chicken
 
 [farm_chicken_dark_brown]
 name=Chicken
@@ -49663,6 +49805,8 @@ resizev=140
 ambient=15
 vislevel=1
 hitpoints=3
+// CANDIDATE: matches standard chicken category drop table (bones/raw_chicken/feather).
+category=chicken
 
 [farm_chicken_tan]
 name=Chicken
@@ -49684,6 +49828,8 @@ resizev=140
 ambient=15
 vislevel=1
 hitpoints=3
+// CANDIDATE: matches standard chicken category drop table (bones/raw_chicken/feather).
+category=chicken
 
 [farm_pig_1]
 name=Pig
@@ -57388,6 +57534,12 @@ op1=Talk-to
 vislevel=94
 head1=obj_pickpocket_guide_fremennik_citizen
 head2=idk_man_jaw_split_head
+// UNKNOWN: Bardur (vislevel=94) combat stats inferred from combat level.
+hitpoints=90
+attack=80
+strength=80
+defence=80
+respawnrate=50
 
 
 
@@ -59195,6 +59347,8 @@ attack=40
 strength=40
 defence=40
 param=slayer_category,^slayer_icegiant
+// CANDIDATE: matches icegiant big_bones drop.
+param=death_drop,big_bones
 
 [icewarrior_low_wanderrange]
 name=Ice warrior
@@ -59227,6 +59381,9 @@ hitpoints=59
 attack=47
 strength=47
 defence=47
+// CANDIDATE: matches icewarrior category & no-bones drop.
+category=ice_warrior
+param=death_drop,null
 
 [devious_monk_hooded]
 walkanim=human_walk_f,human_walk_b,human_walk_l,human_walk_r
@@ -61524,6 +61681,11 @@ op2=Attack
 op3=Pickpocket
 vislevel=3
 head1=obj_pickpocket_guide_farmer
+// CANDIDATE: matches Falador gang peers Narf/Rusty/Jeff (falador_doric_area_man2..4).
+hitpoints=7
+attack=1
+strength=1
+defence=1
 
 [falador_doric_area_man2]
 name=Narf
@@ -63479,6 +63641,8 @@ vislevel=2
 head1=npc_3309_head
 param=slayer_category,^slayer_cow
 hitpoints=8
+// CANDIDATE: matches standard cow category drop table (bones/cowhide/raw_beef).
+category=cow
 
 [fairy_sheep]
 name=Sheep
@@ -63590,6 +63754,8 @@ attack=40
 strength=38
 defence=40
 head1=npc_3313_head
+// CANDIDATE: OSRS 2007-base Baby Tanglefoots drop nothing.
+param=death_drop,null
 
 [fairy_tanglefoot_sml2]
 name=Baby Tanglefoot
@@ -63614,6 +63780,8 @@ attack=40
 strength=38
 defence=40
 head1=npc_3313_head
+// CANDIDATE: OSRS 2007-base Baby Tanglefoots drop nothing.
+param=death_drop,null
 
 [fairy_mindslayer_guard]
 name=Gate Keeper

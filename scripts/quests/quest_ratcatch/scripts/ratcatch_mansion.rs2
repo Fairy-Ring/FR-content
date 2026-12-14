@@ -173,12 +173,12 @@ def_npc_uid $cat = npc_uid;
 while (.npc_findnext = true) {
     if (.npc_type = vc_party_rat & lineofwalk(coord, .npc_coord) = true) {
         // npc_param's compiler intrinsic uses the primary pointer; restore the cat before pouncing.
-        npc_finduid(.npc_uid);
-        def_int $rat = npc_param(ratcatch_mansion_rat_index);
-        npc_finduid($cat);
-        if ($rat > 0 & ~ratcatch_mansion_rat_done($rat) = false) {
-            ~ratcatch_mansion_pounce($rat);
-            return(true);
+        if (npc_finduid(.npc_uid) = true) {
+            def_int $rat = npc_param(ratcatch_mansion_rat_index);
+            if (npc_finduid($cat) = true & $rat > 0 & ~ratcatch_mansion_rat_done($rat) = false) {
+                ~ratcatch_mansion_pounce($rat);
+                return(true);
+            }
         }
     }
 }
@@ -390,3 +390,23 @@ return(false);
 if ($caught < ^ratcatch_mansion_checkpoint_mid_count) return(^ratcatch_mansion_checkpoint_early);
 if ($caught < ^ratcatch_mansion_checkpoint_late_count) return(^ratcatch_mansion_checkpoint_mid);
 return(^ratcatch_mansion_checkpoint_late);
+
+// CANDIDATE: 377 Rat pole iop1=Remove-rat; drops one rat off the pole and keeps mansion bits synced during stage 4.
+[opheld1,vc_rat_pole_1] ~ratcatch_remove_rat(last_slot, vc_rat_pole);
+[opheld1,vc_rat_pole_2] ~ratcatch_remove_rat(last_slot, vc_rat_pole_1);
+[opheld1,vc_rat_pole_3] ~ratcatch_remove_rat(last_slot, vc_rat_pole_2);
+[opheld1,vc_rat_pole_4] ~ratcatch_remove_rat(last_slot, vc_rat_pole_3);
+[opheld1,vc_rat_pole_5] ~ratcatch_remove_rat(last_slot, vc_rat_pole_4);
+[opheld1,vc_rat_pole_6] ~ratcatch_remove_rat(last_slot, vc_rat_pole_5);
+
+[proc,ratcatch_remove_rat](int $slot, namedobj $next_pole)
+inv_setslot(inv, $slot, $next_pole, 1);
+if (%ratcatch_var = 4) {
+    if (%vc_raton_off6 = 1) %vc_raton_off6 = 0;
+    else if (%vc_raton_off5 = 1) %vc_raton_off5 = 0;
+    else if (%vc_raton_off4 = 1) %vc_raton_off4 = 0;
+    else if (%vc_raton_off3 = 1) %vc_raton_off3 = 0;
+    else if (%vc_raton_off2 = 1) %vc_raton_off2 = 0;
+    else if (%vc_raton_off1 = 1) %vc_raton_off1 = 0;
+}
+mes("You remove a rat from the pole.");

@@ -44,6 +44,8 @@ param=crushdefence,5
 param=magicdefence,5
 param=rangedefence,10
 param=slayer_category,^slayer_cavebug
+// CANDIDATE: OSRS 2007-base Cave Bugs drop no bones.
+param=death_drop,null
 
 [slayer_lizard_massive]
 name=Lizard
@@ -1172,6 +1174,8 @@ param=attack_sound,nechrayel_attack
 param=defend_sound,nechrayel_hit
 param=death_sound,nechrayel_death
 param=damagetype,^slash_style
+// CANDIDATE: OSRS 2007-base Death spawns drop nothing.
+param=death_drop,null
 
 [slayer_abyssal]
 name=Abyssal demon
@@ -1379,6 +1383,8 @@ param=defend_sound,rockslug_hit
 param=death_sound,rockslug_death
 param=slayer_category,^slayer_rockslug
 param=damagetype,^crush_style
+// CANDIDATE: OSRS 2007-base Rockslugs drop no bones.
+param=death_drop,null
 
 [slayer_rockslug_baby]
 name=Rockslug
@@ -1405,6 +1411,8 @@ param=defend_sound,rockslug_hit
 param=death_sound,rockslug_death
 param=slayer_category,^slayer_rockslug
 param=damagetype,^crush_style
+// CANDIDATE: OSRS 2007-base Rockslugs drop no bones.
+param=death_drop,null
 
 [slayer_dustdevil]
 name=Dust devil
@@ -1784,6 +1792,8 @@ param=death_sound,jelly_death
 param=slayer_category,^slayer_jelly
 param=damagetype,^magic_style
 category=slayer_jelly
+// CANDIDATE: OSRS 2007-base Jellies drop no bones.
+param=death_drop,null
 
 [slayer_jelly_2]
 name=Jelly
@@ -1820,6 +1830,8 @@ param=death_sound,jelly_death
 param=slayer_category,^slayer_jelly
 param=damagetype,^magic_style
 category=slayer_jelly
+// CANDIDATE: OSRS 2007-base Jellies drop no bones.
+param=death_drop,null
 
 [slayer_jelly_3]
 name=Jelly
@@ -1856,6 +1868,8 @@ param=death_sound,jelly_death
 param=slayer_category,^slayer_jelly
 param=damagetype,^magic_style
 category=slayer_jelly
+// CANDIDATE: OSRS 2007-base Jellies drop no bones.
+param=death_drop,null
 
 [slayer_jelly_4]
 name=Jelly
@@ -1892,6 +1906,8 @@ param=death_sound,jelly_death
 param=slayer_category,^slayer_jelly
 param=damagetype,^magic_style
 category=slayer_jelly
+// CANDIDATE: OSRS 2007-base Jellies drop no bones.
+param=death_drop,null
 
 [slayer_jelly_5]
 name=Jelly
@@ -1928,6 +1944,8 @@ param=death_sound,jelly_death
 param=slayer_category,^slayer_jelly
 param=damagetype,^magic_style
 category=slayer_jelly
+// CANDIDATE: OSRS 2007-base Jellies drop no bones.
+param=death_drop,null
 
 [slayer_jelly_6]
 name=Jelly
@@ -1964,6 +1982,8 @@ param=death_sound,jelly_death
 param=slayer_category,^slayer_jelly
 param=damagetype,^magic_style
 category=slayer_jelly
+// CANDIDATE: OSRS 2007-base Jellies drop no bones.
+param=death_drop,null
 
 [slayer_infernal_mage_1]
 name=Infernal Mage

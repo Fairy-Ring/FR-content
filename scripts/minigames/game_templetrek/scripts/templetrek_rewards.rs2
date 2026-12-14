@@ -23,6 +23,16 @@ if ($token = templetrek_yellow_token) return(2);
 if ($token = templetrek_red_token) return(3);
 return(0);
 
+// UNKNOWN: token Look-at inspection text describing the 377 Burgh de Rott bank redemption route.
+[opheld1,templetrek_blue_token]
+mes("This blue reward token can be exchanged at the Burgh de Rott bank for a reward.");
+
+[opheld1,templetrek_yellow_token]
+mes("This yellow reward token can be exchanged at the Burgh de Rott bank for a reward.");
+
+[opheld1,templetrek_red_token]
+mes("This red reward token can be exchanged at the Burgh de Rott bank for a reward.");
+
 // The shared item-on-loc dispatcher calls this only for Burgh de Rott's bank booth.
 // Its caller owns the location check; no direct token-use or selection UI is added.
 [proc,templetrek_redeem](obj $token)(boolean)

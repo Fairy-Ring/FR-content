@@ -33,3 +33,6 @@ if (~check_protect_prayer(^ranged_style) = false) { // bypasses defence, but che
     return;
 }
 ~playerhit_n_ranged(0, $duration, npc_param(attackrate));
+
+// CANDIDATE: ported from Lost City 289 (death_troll_thrower.rs2).
+[ai_queue3,_troll_thrower] @troll_drop_table;
