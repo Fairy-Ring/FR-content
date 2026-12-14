@@ -444,6 +444,8 @@ jobs:
           run_test tests/wave3a-quest-items/test_wave3a_quest_items.mjs env NODE_MEMBERS=true NODE_XPRATE=1 node --import tsx ../content/tests/wave3a-quest-items/test_wave3a_quest_items.mjs
           run_test tests/wave3b-npcs/test_wave3b_npcs.mjs env NODE_MEMBERS=true NODE_XPRATE=1 node --import tsx ../content/tests/wave3b-npcs/test_wave3b_npcs.mjs
           run_test tests/wave3c-npcs/test_wave3c_npcs.mjs env NODE_MEMBERS=true NODE_XPRATE=1 node --import tsx ../content/tests/wave3c-npcs/test_wave3c_npcs.mjs
+          run_test tests/save-upgrade-289/test_save_upgrade_289.mjs env NODE_MEMBERS=true NODE_XPRATE=1 node --import tsx ../content/tests/save-upgrade-289/test_save_upgrade_289.mjs
+          run_test tests/wave4c-hardening/test_wave4c_hardening.mjs env NODE_MEMBERS=true NODE_XPRATE=1 node --import tsx ../content/tests/wave4c-hardening/test_wave4c_hardening.mjs
           exit "$failed"
 
       - name: Write job summary
