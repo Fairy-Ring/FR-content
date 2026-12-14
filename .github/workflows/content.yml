@@ -441,6 +441,9 @@ jobs:
           run_test tests/cat-c-ui/test_quest_activity_ui.mjs env NODE_MEMBERS=true NODE_XPRATE=1 node --import tsx --test --test-force-exit ../content/tests/cat-c-ui/test_quest_activity_ui.mjs
           run_test tests/wave1-correctness/test_wave1_correctness.mjs env NODE_MEMBERS=true NODE_XPRATE=1 node --import tsx ../content/tests/wave1-correctness/test_wave1_correctness.mjs
           run_test tests/wave2-locs/test_wave2_locs.mjs env NODE_MEMBERS=true NODE_XPRATE=1 node --import tsx ../content/tests/wave2-locs/test_wave2_locs.mjs
+          run_test tests/wave3a-quest-items/test_wave3a_quest_items.mjs env NODE_MEMBERS=true NODE_XPRATE=1 node --import tsx ../content/tests/wave3a-quest-items/test_wave3a_quest_items.mjs
+          run_test tests/wave3b-npcs/test_wave3b_npcs.mjs env NODE_MEMBERS=true NODE_XPRATE=1 node --import tsx ../content/tests/wave3b-npcs/test_wave3b_npcs.mjs
+          run_test tests/wave3c-npcs/test_wave3c_npcs.mjs env NODE_MEMBERS=true NODE_XPRATE=1 node --import tsx ../content/tests/wave3c-npcs/test_wave3c_npcs.mjs
           exit "$failed"
 
       - name: Write job summary
