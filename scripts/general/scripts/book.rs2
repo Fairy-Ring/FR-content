@@ -32,6 +32,21 @@ switch_obj (%open_book) {
     case serum_book : @book_flip_page(^book_direction_backward, 0, 12, serum_book);
     case regicide_alchemy : @book_flip_page(^book_direction_backward, 0, 3, regicide_alchemy);
     case four_diamonds_translation_primer : @book_flip_page(^book_direction_backward, 0, 5, dt_translation_book_page);
+    case castlewars_manual : @book_flip_page(^book_direction_backward, 0, 9, wave3a_castlewars_manual);
+    case misc_ghrimbook : @book_flip_page(^book_direction_backward, 0, 5, wave3a_ghrims_book);
+    case cocktail_guide : @book_flip_page(^book_direction_backward, 0, 6, wave3a_cocktail_guide);
+    case giannes_cook_book : @book_flip_page(^book_direction_backward, 0, 12, wave3a_giannes_cook_book);
+    case book_recipie_pie : @book_flip_page(^book_direction_backward, 0, 2, wave3a_pie_book);
+    case barrows_book_history : @book_flip_page(^book_direction_backward, 0, 1, wave3a_barrows_book);
+    case burgh_efaritay_info_scroll : @book_flip_page(^book_direction_backward, 0, 1, wave3a_efaritay_scroll);
+    case fever_piracy_book : @book_flip_page(^book_direction_backward, 0, 2, wave3a_piracy_book);
+    case mourning_book1 : @book_flip_page(^book_direction_backward, 0, 1, wave3a_mourning_book1);
+    case mourning_book2 : @book_flip_page(^book_direction_backward, 0, 1, wave3a_mourning_book2);
+    case mourning_book3 : @book_flip_page(^book_direction_backward, 0, 1, wave3a_mourning_book3);
+    case mourning_book4 : @book_flip_page(^book_direction_backward, 0, 1, wave3a_mourning_book4);
+    case poh_games_book : @book_flip_page(^book_direction_backward, 0, 1, wave3a_poh_games_book);
+    case roving_cadarn_book : @book_flip_page(^book_direction_backward, 0, 1, wave3a_roving_cadarn_book);
+    case roving_crystal_book : @book_flip_page(^book_direction_backward, 0, 1, wave3a_roving_crystal_book);
 }
 p_delay(0);
 
@@ -66,6 +81,21 @@ switch_obj (%open_book) {
     case serum_book : @book_flip_page(^book_direction_forward, 0, 12, serum_book);
     case four_diamonds_translation_primer : @book_flip_page(^book_direction_forward, 0, 5, dt_translation_book_page);
     case regicide_alchemy : @book_flip_page(^book_direction_forward, 0, 3, regicide_alchemy);
+    case castlewars_manual : @book_flip_page(^book_direction_forward, 0, 9, wave3a_castlewars_manual);
+    case misc_ghrimbook : @book_flip_page(^book_direction_forward, 0, 5, wave3a_ghrims_book);
+    case cocktail_guide : @book_flip_page(^book_direction_forward, 0, 6, wave3a_cocktail_guide);
+    case giannes_cook_book : @book_flip_page(^book_direction_forward, 0, 12, wave3a_giannes_cook_book);
+    case book_recipie_pie : @book_flip_page(^book_direction_forward, 0, 2, wave3a_pie_book);
+    case barrows_book_history : @book_flip_page(^book_direction_forward, 0, 1, wave3a_barrows_book);
+    case burgh_efaritay_info_scroll : @book_flip_page(^book_direction_forward, 0, 1, wave3a_efaritay_scroll);
+    case fever_piracy_book : @book_flip_page(^book_direction_forward, 0, 2, wave3a_piracy_book);
+    case mourning_book1 : @book_flip_page(^book_direction_forward, 0, 1, wave3a_mourning_book1);
+    case mourning_book2 : @book_flip_page(^book_direction_forward, 0, 1, wave3a_mourning_book2);
+    case mourning_book3 : @book_flip_page(^book_direction_forward, 0, 1, wave3a_mourning_book3);
+    case mourning_book4 : @book_flip_page(^book_direction_forward, 0, 1, wave3a_mourning_book4);
+    case poh_games_book : @book_flip_page(^book_direction_forward, 0, 1, wave3a_poh_games_book);
+    case roving_cadarn_book : @book_flip_page(^book_direction_forward, 0, 1, wave3a_roving_cadarn_book);
+    case roving_crystal_book : @book_flip_page(^book_direction_forward, 0, 1, wave3a_roving_crystal_book);
 }
 p_delay(0);
 

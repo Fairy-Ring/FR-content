@@ -430,7 +430,7 @@ const advice = [
   "If you want to make your own sacks and baskets you'll need to use the loom that's near the Farming shop in Falador. If you're a good enough craftsman, that is.",
   "You don't have to buy all your plantpots you know, you can make them yourself on a pottery wheel. If you're a good enough craftsman, that is."
 ];
-function adviceTalk(p, name, index) {
+function adviceTalk(p, name, index, option = 4) {
   const old = [Runner.HANDLERS[ScriptOpcode.RANDOM], Runner.HANDLERS[ScriptOpcode.RANDOMINC]];
   const choose = state => {
     const bound = state.popInt();
@@ -438,7 +438,7 @@ function adviceTalk(p, name, index) {
     state.pushInt(index);
   };
   Runner.HANDLERS[ScriptOpcode.RANDOM] = choose; Runner.HANDLERS[ScriptOpcode.RANDOMINC] = choose;
-  try { return talk(p, name, [4]); }
+  try { return talk(p, name, [option]); }
   finally { [Runner.HANDLERS[ScriptOpcode.RANDOM], Runner.HANDLERS[ScriptOpcode.RANDOMINC]] = old; }
 }
 const gardeners = [...placements.npc.keys()].filter(name => !name.startsWith('farming_shopkeeper_'));
@@ -458,7 +458,7 @@ for (const name of gardeners) test(`${name}: ordinary advice and preserved GAG/e
   p.unlink();
 });
 for (let index = 0; index < advice.length; index++) test(`sourced random advice ${index + 1}`, () => {
-  const p = player(); assert(adviceTalk(p, 'elstan', index).includes(advice[index])); p.unlink();
+  const p = player(); assert(adviceTalk(p, 'elstan', index, 2).includes(advice[index])); p.unlink();
 });
 // Independent caption oracle: each original plot pair and its retained transcript.
 const allotmentCaptions = new Map([
@@ -520,9 +520,9 @@ for (const [name, base] of owners) for (let offset = 0; offset < (base < 8 ? 2 :
     p.unlink();
   });
   test(`${name}: decline and crop-state refusals consume nothing for patch ${patch}`, () => {
-    const p = player();
+    const p = player(), normalChoices = base < 8 ? [1, offset + 1] : [1];
     add(p, sample.payment, sample.quantity); setStage(p, patch, sample.first);
-    assert(talk(p, name, [...choices, 2]).includes("Well, I'm not wasting my time for free."));
+    assert(talk(p, name, [...normalChoices, 2]).includes("Well, I'm not wasting my time for free."));
     const refusals = [
       [0, "You don't have any seeds planted in that patch."],
       [sample.diseased, 'That patch is diseased - you should cure it'],
@@ -531,15 +531,15 @@ for (const [name, base] of owners) for (let offset = 0; offset < (base < 8 ? 2 :
     if (patch < 16) refusals.push([sample.mature, 'That patch is already fully grown!']);
     if (patch >= 12 && patch < 16) refusals.push([sample.claim, 'That patch is already fully grown!']);
     for (const [value, expected] of refusals) {
-      setStage(p, patch, value); assert(talk(p, name, [...choices]).includes(expected));
+      setStage(p, patch, value); assert(talk(p, name, [...normalChoices]).includes(expected));
       assert.equal(count(p, sample.payment), sample.quantity); assert.equal(p.getVar(care), 0);
     }
     if (patch >= 16) {
       setStage(p, patch, sample.mature); p.setVar(care, 0x7fffffff); add(p, 'coins', 200);
-      assert(talk(p, name, [...choices, 2]).includes('Clear my tree for 200 coins.'));
+      assert(talk(p, name, [...normalChoices, 2]).includes('Clear my tree for 200 coins.'));
       assert.equal(stage(p, patch), sample.mature); assert.equal(count(p, 'coins'), 200);
       assert.equal(watched(p, patch), 1);
-      talk(p, name, [...choices, 1]);
+      talk(p, name, [...normalChoices, 1]);
       assert.equal(stage(p, patch), 3); assert.equal(count(p, 'coins'), 0);
       assert.equal(p.getVar(care), 0x7fffffff & ~(1 << patch));
     }
@@ -565,7 +565,7 @@ const invoices = new Map([
   ['hops_jute', 'If you like, but I want 6 barley malt for that.']
 ]);
 for (const [name, first, , , payment, quantity] of crops) test(`${name}: compiled invoice, missing and partial payment wording`, () => {
-  const hops = name.startsWith('hops_'), p = player(), choices = hops ? [3] : [3, 1];
+  const hops = name.startsWith('hops_'), p = player(), choices = hops ? [1] : [1, 1];
   const actor = hops ? 'farming_gardener_hops_1' : 'elstan';
   setStage(p, hops ? 8 : 0, first);
   let text = talk(p, actor, [...choices]);
@@ -581,12 +581,12 @@ for (const [name, first, , , payment, quantity] of crops) test(`${name}: compile
 for (const crop of laterCrops) test(`${crop.name}: compiled invoice, missing, partial and accepted payment via Talk-to`, () => {
   const p = player();
   setStage(p, crop.patch, crop.first);
-  let text = talk(p, crop.actor, [3]);
+  let text = talk(p, crop.actor, [1]);
   assert(text.includes(crop.invoice), `${crop.name} invoice expected "${crop.invoice}", got "${text}"`);
   assert(text.includes("I'm afraid I don't have any of those at the moment."));
   if (crop.quantity > 1) {
     add(p, crop.payment, crop.quantity - 1);
-    text = talk(p, crop.actor, [3]);
+    text = talk(p, crop.actor, [1]);
     assert(text.includes("I'm afraid I don't have enough of those at the moment."));
     assert.equal(count(p, crop.payment), crop.quantity - 1);
     add(p, `cert_${crop.payment}`, 1);
@@ -594,7 +594,7 @@ for (const crop of laterCrops) test(`${crop.name}: compiled invoice, missing, pa
     add(p, `cert_${crop.payment}`, 1);
   }
   assert.equal(p.getVar(care), 0);
-  text = talk(p, crop.actor, [3, 1]);
+  text = talk(p, crop.actor, [1, 1]);
   assert(text.includes("Leave it with me - I'll make sure that patch grows for you."));
   assert.equal(count(p, crop.payment), 0);
   assert.equal(count(p, `cert_${crop.payment}`), 0);
@@ -612,7 +612,7 @@ test('Wave 1 filled basket and sack are accepted by tree and bush gardeners', ()
   assert.equal(count(p, 'basket_orange_5'), 1);
   assert.equal(count(p, 'orange'), 0);
   setStage(p, 16, 24); // maple tree seedling
-  let text = talk(p, 'farming_gardener_tree_1', [3, 1]);
+  let text = talk(p, 'farming_gardener_tree_1', [1, 1]);
   assert(text.includes('If you like, but I want one basket of oranges for that.'));
   assert(text.includes("Leave it with me - I'll make sure that patch grows for you."));
   assert.equal(count(p, 'basket_orange_5'), 0);
@@ -629,7 +629,7 @@ test('Wave 1 filled basket and sack are accepted by tree and bush gardeners', ()
   assert.equal(count(p, 'cabbage'), 0);
   add(p, 'cert_sack_cabbage_10', 3);
   setStage(p, 12, 5); // redberry bush seedling
-  text = talk(p, 'farming_gardener_bush_1', [3, 1]);
+  text = talk(p, 'farming_gardener_bush_1', [1, 1]);
   assert(text.includes('If you like, but I want 4 sacks of cabbages for that.'));
   assert(text.includes("Leave it with me - I'll make sure that patch grows for you."));
   assert.equal(count(p, 'sack_cabbage_10'), 0);
@@ -649,7 +649,7 @@ const sales = [
 const yesSale = 'Yes, that sounds like a fair price.', noSale = 'No thanks, I can get that much cheaper elsewhere.';
 test('native sale pages retain six-item order and never offer the later plant pot', () => {
   const p = player(), packets = [];
-  talk(p, 'kragen', [5, 4, 5], packets);
+  talk(p, 'kragen', [3, 4, 5], packets);
   const options = (root, length) => Array.from({ length }, (_, index) =>
     packets.filter(packet => packet.component === id('Component', `${root}:com_${index + 1}`)).at(-1)?.text);
   assert.deepEqual(options('multi4', 4), ['Some plant cure.', 'A bucket of compost.', 'A rake.', '(See more items)']);
@@ -660,7 +660,7 @@ test('native sale pages retain six-item order and never offer the later plant po
 for (const [item, price, route, request, offer] of sales) {
   test(`${item}: native dialogue buys one plain item for exactly ${price} coins`, () => {
     const p = player(); add(p, 'coins', price);
-    const text = talk(p, 'kragen', [5, ...route, 1]);
+    const text = talk(p, 'kragen', [3, ...route, 1]);
     assert(text.includes("That depends on whether I have it to sell. What is it that you're looking for?"));
     assert(text.includes(request)); assert(text.includes(offer)); assert(text.includes(yesSale));
     assert(text.includes('Kragen hands over your purchase.'));
@@ -672,16 +672,16 @@ for (const [item, price, route, request, offer] of sales) {
   test(`${item}: insufficient funds, decline and full inventory preserve the exchange`, () => {
     for (const money of [0, price - 1]) {
       const p = player(); if (money) add(p, 'coins', money);
-      const text = talk(p, 'kragen', [5, ...route]);
+      const text = talk(p, 'kragen', [3, ...route]);
       assert(text.includes(offer)); assert(text.includes("I don't have enough money for that, I'm afraid."));
       assert(!text.includes('Kragen hands over your purchase.'));
       assert.equal(count(p, 'coins'), money); assert.equal(count(p, item), 0); p.unlink();
     }
     const p = player(); add(p, 'coins', price);
-    const declined = talk(p, 'kragen', [5, ...route, 2]);
+    const declined = talk(p, 'kragen', [3, ...route, 2]);
     assert(declined.includes(noSale)); assert.equal(count(p, 'coins'), price); assert.equal(count(p, item), 0); p.unlink();
     const full = player(); add(full, 'coins', price + 1); add(full, 'rake', 27);
-    const before = count(full, item), refused = talk(full, 'kragen', [5, ...route]);
+    const before = count(full, item), refused = talk(full, 'kragen', [3, ...route]);
     assert(refused.includes("Actually, I don't think I'd be able to carry it."));
     assert.equal(count(full, 'coins'), price + 1); assert.equal(count(full, item), before); full.unlink();
   });
@@ -699,13 +699,13 @@ for (const name of gardeners) test(`${name}: native sell option preserves quest 
 });
 test('native sale previous-items and forget branches do not make a purchase', () => {
   const p = player(); add(p, 'coins', 25);
-  const text = talk(p, 'kragen', [5, 4, 4, 4, 5]);
+  const text = talk(p, 'kragen', [3, 4, 4, 4, 5]);
   assert(text.includes("Forget it, you don't have anything I need."));
   assert.equal(count(p, 'coins'), 25); assert.equal(count(p, 'plant_cure'), 0); p.unlink();
 });
 test('native sale previous-items branch returns to the original purchase menu', () => {
   const p = player(); add(p, 'coins', 25);
-  assert(talk(p, 'kragen', [5, 4, 4, 1, 1]).includes('Kragen hands over your purchase.'));
+  assert(talk(p, 'kragen', [3, 4, 4, 1, 1]).includes('Kragen hands over your purchase.'));
   assert.equal(count(p, 'coins'), 0); assert.equal(count(p, 'plant_cure'), 1); p.unlink();
 });
 console.log(`${checks} gardener compiled checks passed`);

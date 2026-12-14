@@ -30,7 +30,30 @@ if (~forget_elstan_letter = true) return;
 [opnpc1,farming_gardener_fruit_2] @ft1_gag_talk;
 
 [label,ft1_gag_talk]
-def_int $opt = ~p_choice5("Are you a member of the Group of Advanced Gardeners?", 1, "I'll come back another time.", 2, "Would you look after my crops for me?", 3, "Can you give me any farming advice?", 4, "Can you sell me something?", 5);
+def_boolean $ft1_active = false;
+if (%fairy_farmers_quest >= 1 & %fairy_farmers_quest < ^ft1_martin_reported) {
+    $ft1_active = true;
+}
+def_boolean $garden_active = false;
+if (%garden_quest >= 1 & %garden_quest < 50) {
+    if (npc_type = elstan | npc_type = lyra | npc_type = kragen | npc_type = dantaera) {
+        $garden_active = true;
+    } else if (npc_type = farming_gardener_tree_1 & %garden_bernald_varbit = 3) {
+        $garden_active = true;
+    }
+}
+def_int $opt = 0;
+if ($ft1_active = true) {
+    $opt = ~p_choice5("Are you a member of the Group of Advanced Gardeners?", 1, "I'll come back another time.", 2, "Would you look after my crops for me?", 3, "Can you give me any farming advice?", 4, "Can you sell me something?", 5);
+} else if ($garden_active = true) {
+    if (npc_type = farming_gardener_tree_1) {
+        $opt = ~p_choice5("I need to ask you about strong plant cures.", 6, "Would you look after my crops for me?", 3, "Can you give me any farming advice?", 4, "Can you sell me something?", 5, "I'll come back another time.", 2);
+    } else {
+        $opt = ~p_choice5("Queen Ellamaria sent me about some seeds.", 6, "Would you look after my crops for me?", 3, "Can you give me any farming advice?", 4, "Can you sell me something?", 5, "I'll come back another time.", 2);
+    }
+} else {
+    $opt = ~p_choice4("Would you look after my crops for me?", 3, "Can you give me any farming advice?", 4, "Can you sell me something?", 5, "I'll come back another time.", 2);
+}
 if ($opt = 2) {
     ~chatplayer("<p,neutral>I'll come back another time.");
     return;
@@ -47,39 +70,33 @@ if ($opt = 5) {
     @farming_gardener_sales;
     return;
 }
+if ($opt = 6) {
+    if (npc_type ! farming_gardener_tree_1) {
+        ~chatplayer("<p,neutral>Queen Ellamaria sent me about some seeds.");
+    }
+    @garden_pay_branch;
+    return;
+}
 ~chatplayer("<p,quiz>Are you a member of the Group of Advanced Gardeners?");
 ~chatnpc("<p,quiz>Why, yes I am. Why do you ask?");
-// Garden conversations share the GAG Talk-to without changing the chase.
+// Garden conversations share the GAG Talk-to when both quests are active.
 // The original GAG branch remains the fall-through.
-if (%garden_quest >= 1) {
+if ($garden_active = true) {
     if (npc_type = farming_gardener_tree_1) {
-        if (%fairy_farmers_quest >= 1) {
-            def_int $gopt = ~p_choice2("I need to ask you about strong plant cures.", 1, "Martin sent me about the failing crops.", 2);
-            if ($gopt = 1) {
-                @garden_pay_branch;
-                return;
-            }
-        } else {
-            ~chatplayer("<p,neutral>I need to ask you about strong plant cures.");
+        def_int $gopt = ~p_choice2("I need to ask you about strong plant cures.", 1, "Martin sent me about the failing crops.", 2);
+        if ($gopt = 1) {
             @garden_pay_branch;
             return;
         }
-    }
-    if (npc_type = elstan | npc_type = lyra | npc_type = kragen | npc_type = dantaera) {
-        if (%fairy_farmers_quest >= 1) {
-            def_int $gopt = ~p_choice2("Queen Ellamaria sent me about some seeds.", 1, "Martin sent me about the failing crops.", 2);
-            if ($gopt = 1) {
-                @garden_pay_branch;
-                return;
-            }
-        } else {
-            ~chatplayer("<p,neutral>Queen Ellamaria sent me about some seeds.");
+    } else {
+        def_int $gopt = ~p_choice2("Queen Ellamaria sent me about some seeds.", 1, "Martin sent me about the failing crops.", 2);
+        if ($gopt = 1) {
             @garden_pay_branch;
             return;
         }
     }
 }
-if (%fairy_farmers_quest < 1) {
+if ($ft1_active = false) {
     return;
 }
 ~chatplayer("<p,neutral>Martin has asked me to investigate why all the crops are failing.");

@@ -1,0 +1,124 @@
+// Wave 3A: Empty handlers for unhandled 377 emptyable containers.
+// Atomically replaces the clicked inventory slot with the authentic empty vessel
+// so items cannot be duped and slot ordering is preserved.
+
+[proc,wave3a_empty_item](namedobj $empty, string $msg, boolean $liquid)
+inv_setslot(inv, last_slot, $empty, 1);
+if ($liquid = true) {
+    sound_synth(liquid, 0, 0);
+}
+mes($msg);
+
+// Bowls -> bowl_empty (8)
+[opheld1,bowl_egg_burnt] ~wave3a_empty_item(bowl_empty, "You empty the bowl.", false);
+[opheld1,bowl_mushroom_burnt] ~wave3a_empty_item(bowl_empty, "You empty the bowl.", false);
+[opheld1,bowl_onion_burnt] ~wave3a_empty_item(bowl_empty, "You empty the bowl.", false);
+[opheld3,bowl_nettletea] ~wave3a_empty_item(bowl_empty, "You empty the bowl.", true);
+[opheld3,bowl_nettletea_milky] ~wave3a_empty_item(bowl_empty, "You empty the bowl.", true);
+[opheld3,bowl_nettlewater] ~wave3a_empty_item(bowl_empty, "You empty the bowl.", true);
+[opheld4,bowl_hot_water] ~wave3a_empty_item(bowl_empty, "You empty the bowl.", true);
+[opheld4,bowl_water] ~wave3a_empty_item(bowl_empty, "You empty the bowl.", true);
+
+// Buckets -> bucket_empty (9)
+[opheld4,bucket_compost] ~wave3a_empty_item(bucket_empty, "You empty the bucket.", false);
+[opheld4,bucket_ectoplasm] ~wave3a_empty_item(bucket_empty, "You empty the bucket.", true);
+[opheld4,bucket_sand] ~wave3a_empty_item(bucket_empty, "You empty the bucket.", false);
+[opheld4,bucket_supercompost] ~wave3a_empty_item(bucket_empty, "You empty the bucket.", false);
+[opheld4,bucket_water] ~wave3a_empty_item(bucket_empty, "You empty the bucket.", true);
+[opheld4,deal_stagnant_bucket] ~wave3a_empty_item(bucket_empty, "You empty the bucket.", true);
+[opheld4,feud_camel_poison_pooh_bucket] ~wave3a_empty_item(bucket_empty, "You empty the bucket.", false);
+[opheld4,feud_camel_pooh_bucket] ~wave3a_empty_item(bucket_empty, "You empty the bucket.", false);
+[opheld4,chickenquest_milky_mixture] ~wave3a_empty_item(bucket_empty, "You empty the bucket.", true);
+
+// Pots & RFD Amik mixtures -> pot_empty (7)
+[opheld4,pot_flour] ~wave3a_empty_item(pot_empty, "You empty the pot.", false);
+[opheld4,chickenquest_pot_cornflour] ~wave3a_empty_item(pot_empty, "You empty the pot.", false);
+[opheld4,chickenquest_cornflour_milky_mixture] ~wave3a_empty_item(pot_empty, "You empty the pot.", true);
+[opheld4,chickenquest_brulee_mixture] ~wave3a_empty_item(pot_empty, "You empty the pot.", true);
+[opheld4,chickenquest_brulee_mixture_egg] ~wave3a_empty_item(pot_empty, "You empty the pot.", true);
+[opheld4,chickenquest_brulee_mixture_cinamon] ~wave3a_empty_item(pot_empty, "You empty the pot.", true);
+[opheld4,chickenquest_brulee_mixture_supreme] ~wave3a_empty_item(pot_empty, "You empty the pot.", true);
+
+// Bonemeal pots -> pot_empty (24)
+[opheld2,pot_bonemeal] ~wave3a_empty_item(pot_empty, "You empty the pot of bonemeal.", false);
+[opheld2,pot_bonemeal_ancestral_fayg] ~wave3a_empty_item(pot_empty, "You empty the pot of bonemeal.", false);
+[opheld2,pot_bonemeal_ancestral_ourg] ~wave3a_empty_item(pot_empty, "You empty the pot of bonemeal.", false);
+[opheld2,pot_bonemeal_ancestral_raurg] ~wave3a_empty_item(pot_empty, "You empty the pot of bonemeal.", false);
+[opheld2,pot_bonemeal_babydragon] ~wave3a_empty_item(pot_empty, "You empty the pot of bonemeal.", false);
+[opheld2,pot_bonemeal_bat] ~wave3a_empty_item(pot_empty, "You empty the pot of bonemeal.", false);
+[opheld2,pot_bonemeal_bearded_gorilla_monkey] ~wave3a_empty_item(pot_empty, "You empty the pot of bonemeal.", false);
+[opheld2,pot_bonemeal_beast] ~wave3a_empty_item(pot_empty, "You empty the pot of bonemeal.", false);
+[opheld2,pot_bonemeal_big] ~wave3a_empty_item(pot_empty, "You empty the pot of bonemeal.", false);
+[opheld2,pot_bonemeal_burnt] ~wave3a_empty_item(pot_empty, "You empty the pot of bonemeal.", false);
+[opheld2,pot_bonemeal_burnt_jogre] ~wave3a_empty_item(pot_empty, "You empty the pot of bonemeal.", false);
+[opheld2,pot_bonemeal_dagannoth] ~wave3a_empty_item(pot_empty, "You empty the pot of bonemeal.", false);
+[opheld2,pot_bonemeal_dragon] ~wave3a_empty_item(pot_empty, "You empty the pot of bonemeal.", false);
+[opheld2,pot_bonemeal_jogre] ~wave3a_empty_item(pot_empty, "You empty the pot of bonemeal.", false);
+[opheld2,pot_bonemeal_large_zombie_monkey] ~wave3a_empty_item(pot_empty, "You empty the pot of bonemeal.", false);
+[opheld2,pot_bonemeal_medium_ninja_monkey] ~wave3a_empty_item(pot_empty, "You empty the pot of bonemeal.", false);
+[opheld2,pot_bonemeal_normal_gorilla_monkey] ~wave3a_empty_item(pot_empty, "You empty the pot of bonemeal.", false);
+[opheld2,pot_bonemeal_normal_monkey] ~wave3a_empty_item(pot_empty, "You empty the pot of bonemeal.", false);
+[opheld2,pot_bonemeal_skeleton] ~wave3a_empty_item(pot_empty, "You empty the pot of bonemeal.", false);
+[opheld2,pot_bonemeal_small_ninja_monkey] ~wave3a_empty_item(pot_empty, "You empty the pot of bonemeal.", false);
+[opheld2,pot_bonemeal_small_zombie_monkey] ~wave3a_empty_item(pot_empty, "You empty the pot of bonemeal.", false);
+[opheld2,pot_bonemeal_wolf] ~wave3a_empty_item(pot_empty, "You empty the pot of bonemeal.", false);
+[opheld2,pot_bonemeal_wyvern] ~wave3a_empty_item(pot_empty, "You empty the pot of bonemeal.", false);
+[opheld2,pot_bonemeal_zogre] ~wave3a_empty_item(pot_empty, "You empty the pot of bonemeal.", false);
+
+// Porcelain cups -> chinacup_empty (2)
+[opheld3,chinacup_of_nettletea] ~wave3a_empty_item(chinacup_empty, "You empty the cup.", true);
+[opheld3,chinacup_of_nettletea_milky] ~wave3a_empty_item(chinacup_empty, "You empty the cup.", true);
+
+// Regular cups & Guthix rest / One Small Favour tea mixes -> cup_empty (19)
+[opheld3,cup_of_nettletea] ~wave3a_empty_item(cup_empty, "You empty the cup.", true);
+[opheld3,cup_of_nettletea_milky] ~wave3a_empty_item(cup_empty, "You empty the cup.", true);
+[opheld4,cup_guthix_rest_1] ~wave3a_empty_item(cup_empty, "You empty the cup.", true);
+[opheld4,cup_guthix_rest_2] ~wave3a_empty_item(cup_empty, "You empty the cup.", true);
+[opheld4,cup_guthix_rest_3] ~wave3a_empty_item(cup_empty, "You empty the cup.", true);
+[opheld4,cup_guthix_rest_4] ~wave3a_empty_item(cup_empty, "You empty the cup.", true);
+[opheld4,cup_hot_water] ~wave3a_empty_item(cup_empty, "You empty the cup.", true);
+[opheld4,cup_water] ~wave3a_empty_item(cup_empty, "You empty the cup.", true);
+[opheld4,favour_cup_guam] ~wave3a_empty_item(cup_empty, "You empty the cup.", true);
+[opheld4,favour_cup_guam_guam] ~wave3a_empty_item(cup_empty, "You empty the cup.", true);
+[opheld4,favour_cup_guam_guam_harralander] ~wave3a_empty_item(cup_empty, "You empty the cup.", true);
+[opheld4,favour_cup_guam_guam_marrentill] ~wave3a_empty_item(cup_empty, "You empty the cup.", true);
+[opheld4,favour_cup_guam_marrentill] ~wave3a_empty_item(cup_empty, "You empty the cup.", true);
+[opheld4,favour_cup_harralander] ~wave3a_empty_item(cup_empty, "You empty the cup.", true);
+[opheld4,favour_cup_harralander_guam] ~wave3a_empty_item(cup_empty, "You empty the cup.", true);
+[opheld4,favour_cup_harralander_marrentill] ~wave3a_empty_item(cup_empty, "You empty the cup.", true);
+[opheld4,favour_cup_harralander_marrentill_guam] ~wave3a_empty_item(cup_empty, "You empty the cup.", true);
+[opheld4,favour_cup_marrentill] ~wave3a_empty_item(cup_empty, "You empty the cup.", true);
+[opheld4,favour_herbtea_ruined] ~wave3a_empty_item(cup_empty, "You empty the cup.", true);
+
+// Fishbowls -> fishbowl_empty (2)
+[opheld3,fishbowl_water] ~wave3a_empty_item(fishbowl_empty, "You empty the fishbowl.", true);
+[opheld3,fishbowl_water_weed] ~wave3a_empty_item(fishbowl_empty, "You empty the fishbowl.", true);
+
+// Golden bowls -> goldbowl_empty / goldbowlbless_empty (4)
+[opheld4,goldbowl_pure] ~wave3a_empty_item(goldbowl_empty, "You empty the golden bowl.", true);
+[opheld4,goldbowl_water] ~wave3a_empty_item(goldbowl_empty, "You empty the golden bowl.", true);
+[opheld4,goldbowlbless_pure] ~wave3a_empty_item(goldbowlbless_empty, "You empty the golden bowl.", true);
+[opheld4,goldbowlbless_water] ~wave3a_empty_item(goldbowlbless_empty, "You empty the golden bowl.", true);
+
+// Jug -> jug_empty (1)
+[opheld4,jug_water] ~wave3a_empty_item(jug_empty, "You empty the jug.", true);
+
+// POH cups & teapots (18)
+[opheld3,poh_chinacup_tea] ~wave3a_empty_item(poh_chinacup_empty, "You empty the cup.", true);
+[opheld3,poh_chinacup_tea_milky] ~wave3a_empty_item(poh_chinacup_empty, "You empty the cup.", true);
+[opheld3,poh_claycup_tea] ~wave3a_empty_item(poh_claycup_empty, "You empty the cup.", true);
+[opheld3,poh_claycup_tea_milky] ~wave3a_empty_item(poh_claycup_empty, "You empty the cup.", true);
+[opheld3,poh_giltchinacup_tea] ~wave3a_empty_item(poh_giltchinacup_empty, "You empty the cup.", true);
+[opheld3,poh_giltchinacup_tea_milky] ~wave3a_empty_item(poh_giltchinacup_empty, "You empty the cup.", true);
+[opheld4,poh_teapot_clay_1] ~wave3a_empty_item(poh_teapot_clay_empty, "You empty the teapot.", true);
+[opheld4,poh_teapot_clay_2] ~wave3a_empty_item(poh_teapot_clay_empty, "You empty the teapot.", true);
+[opheld4,poh_teapot_clay_3] ~wave3a_empty_item(poh_teapot_clay_empty, "You empty the teapot.", true);
+[opheld4,poh_teapot_clay_4] ~wave3a_empty_item(poh_teapot_clay_empty, "You empty the teapot.", true);
+[opheld4,poh_teapot_porcelain_1] ~wave3a_empty_item(poh_teapot_porcelain_empty, "You empty the teapot.", true);
+[opheld4,poh_teapot_porcelain_2] ~wave3a_empty_item(poh_teapot_porcelain_empty, "You empty the teapot.", true);
+[opheld4,poh_teapot_porcelain_3] ~wave3a_empty_item(poh_teapot_porcelain_empty, "You empty the teapot.", true);
+[opheld4,poh_teapot_porcelain_4] ~wave3a_empty_item(poh_teapot_porcelain_empty, "You empty the teapot.", true);
+[opheld4,poh_teapot_giltporcelain_1] ~wave3a_empty_item(poh_teapot_giltporcelain_empty, "You empty the teapot.", true);
+[opheld4,poh_teapot_giltporcelain_2] ~wave3a_empty_item(poh_teapot_giltporcelain_empty, "You empty the teapot.", true);
+[opheld4,poh_teapot_giltporcelain_3] ~wave3a_empty_item(poh_teapot_giltporcelain_empty, "You empty the teapot.", true);
+[opheld4,poh_teapot_giltporcelain_4] ~wave3a_empty_item(poh_teapot_giltporcelain_empty, "You empty the teapot.", true);

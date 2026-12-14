@@ -435,7 +435,8 @@ function activeLoc(name) {
 // mask is per-player and survives the same native save/load path as quest stages.
 let p = player();
 const gardener = placedNpc('elstan');
-talk(p, 'elstan', [1], { actor: gardener, seedSelector: true });
+talk(p, 'elstan', [4], { actor: gardener, seedSelector: true });
+assert(!packetText(p).includes('Group of Advanced Gardeners'), 'an unstarted account is not offered the GAG option');
 assert.equal(stage(p), 0, 'an unstarted account cannot use the GAG chase');
 const martin = placedNpc('martin_the_master_farmer');
 talk(p, 'martin_the_master_farmer', [3, 2], { actor: martin });

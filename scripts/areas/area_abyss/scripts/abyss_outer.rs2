@@ -215,7 +215,7 @@ if ($pickaxe = null) {
     return;
 }
 mes("You attempt to mine your way through...");
-anim(human_mining_mithril_pickaxe, 0); // TODO: fixme, pickaxe anim
+anim(oc_param($pickaxe, mining_animation), 0);
 sound_synth(mining_3, 1, 0); // guess
 ~rcu_loc_face_center;
 p_delay(7);
@@ -256,19 +256,20 @@ def_obj $axe = ~woodcutting_axe_checker(true);
 if ($axe = null) {
     return;
 }
-anim(human_woodcutting_mithril_axe, 0); // TODO: fixme, correct axe anim
+def_seq $axe_anim = struct_param(oc_param($axe, woodcutting_struct), skill_anim);
+anim($axe_anim, 0);
 sound_synth(woodchop_quick, 1, 0); // guess
 p_delay(1);
 
 if (stat_random(woodcutting, 0, 255) = true) {
-    anim(human_woodcutting_mithril_axe, 0); // TODO: fixme, correct axe anim
+    anim($axe_anim, 0);
     sound_synth(woodchop_quick, 1, 0); // guess
     cam_moveto(coord, 2500, 0, 0);
     cam_lookat(loc_coord, 0, 10, 10);
     p_delay(1);
 
     %rcu_abyssal_generator = 14;
-    anim(human_woodcutting_mithril_axe, 0); // TODO: fixme, correct axe anim
+    anim($axe_anim, 0);
     sound_synth(woodchop_quick, 1, 0); // guess
     p_delay(1);
     

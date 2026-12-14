@@ -1,0 +1,125 @@
+// Wave 3A: Drink (22) and Eat (17) handlers for remaining unhandled 377 consumables.
+// Note: rotten_potato (op2 Eat) is intentionally skipped as an unobtainable J-Mod debug obj.
+
+// --- Nettle teas & nettle-water (7) ---
+// CANDIDATE 2006/OSRS: nettle tea heals 3 Hitpoints and restores 5% run energy (500/10000).
+[opheld2,bowl_nettletea] @player_consume_item(wave3a_drink_nettletea, 2, 3);
+[opheld2,bowl_nettletea_milky] @player_consume_item(wave3a_drink_nettletea, 2, 3);
+[opheld2,chinacup_of_nettletea] @player_consume_item(wave3a_drink_nettletea, 2, 3);
+[opheld2,chinacup_of_nettletea_milky] @player_consume_item(wave3a_drink_nettletea, 2, 3);
+[opheld2,cup_of_nettletea] @player_consume_item(wave3a_drink_nettletea, 2, 3);
+[opheld2,cup_of_nettletea_milky] @player_consume_item(wave3a_drink_nettletea, 2, 3);
+[opheld2,poh_chinacup_tea] @player_consume_item(wave3a_drink_nettletea, 2, 3);
+[opheld2,poh_chinacup_tea_milky] @player_consume_item(wave3a_drink_nettletea, 2, 3);
+[opheld2,poh_claycup_tea] @player_consume_item(wave3a_drink_nettletea, 2, 3);
+[opheld2,poh_claycup_tea_milky] @player_consume_item(wave3a_drink_nettletea, 2, 3);
+[opheld2,poh_giltchinacup_tea] @player_consume_item(wave3a_drink_nettletea, 2, 3);
+[opheld2,poh_giltchinacup_tea_milky] @player_consume_item(wave3a_drink_nettletea, 2, 3);
+
+[label,wave3a_drink_nettletea]
+def_obj $item = last_item;
+def_namedobj $empty = cup_empty;
+def_string $msg = "You drink the nettle tea.";
+switch_obj ($item) {
+    case bowl_nettletea : $empty = bowl_empty;
+    case bowl_nettletea_milky : $empty = bowl_empty; $msg = "You drink the milky nettle tea.";
+    case chinacup_of_nettletea : $empty = chinacup_empty;
+    case chinacup_of_nettletea_milky : $empty = chinacup_empty; $msg = "You drink the milky nettle tea.";
+    case cup_of_nettletea : $empty = cup_empty;
+    case cup_of_nettletea_milky : $empty = cup_empty; $msg = "You drink the milky nettle tea.";
+    case poh_chinacup_tea : $empty = poh_chinacup_empty;
+    case poh_chinacup_tea_milky : $empty = poh_chinacup_empty; $msg = "You drink the milky nettle tea.";
+    case poh_claycup_tea : $empty = poh_claycup_empty;
+    case poh_claycup_tea_milky : $empty = poh_claycup_empty; $msg = "You drink the milky nettle tea.";
+    case poh_giltchinacup_tea : $empty = poh_giltchinacup_empty;
+    case poh_giltchinacup_tea_milky : $empty = poh_giltchinacup_empty; $msg = "You drink the milky nettle tea.";
+}
+anim(human_eat, 0);
+sound_synth(liquid, 1, 0);
+inv_setslot(inv, last_slot, $empty, 1);
+stat_heal(hitpoints, 3, 0);
+healenergy(500);
+mes($msg);
+
+// Unboiled nettle-water cannot be drunk.
+[opheld2,bowl_nettlewater]
+mes("I don't think I want to drink cold nettle-water.");
+
+// Cadava potion (Romeo & Juliet) must not be consumed by the player.
+[opheld2,cadava]
+mes("You shouldn't drink this - it's meant for Juliet!");
+
+// Display tea fallback (if held in inventory, behaves like cup_of_tea).
+[opheld1,display_tea] @player_consume_item(wave3a_drink_display_tea, 2, 3);
+
+[label,wave3a_drink_display_tea]
+inv_setslot(inv, last_slot, cup_empty, 1);
+anim(human_eat, 0);
+~consume_effect_apply(cup_of_tea, true);
+
+// --- POH ales, beer, cider, mead (7) ---
+[opheld1,poh_asgarnian_ale] @player_consume_item(wave3a_drink_poh_ale, 2, 3);
+[opheld1,poh_beer] @player_consume_item(wave3a_drink_poh_ale, 2, 3);
+[opheld1,poh_chefs_delight] @player_consume_item(wave3a_drink_poh_ale, 2, 3);
+[opheld1,poh_cider] @player_consume_item(wave3a_drink_poh_ale, 2, 3);
+[opheld1,poh_dragon_bitter] @player_consume_item(wave3a_drink_poh_ale, 2, 3);
+[opheld1,poh_greenmans_ale] @player_consume_item(wave3a_drink_poh_ale, 2, 3);
+[opheld1,poh_moonlight_mead] @player_consume_item(wave3a_drink_poh_ale, 2, 3);
+
+[label,wave3a_drink_poh_ale]
+def_obj $effect = beer;
+switch_obj (last_item) {
+    case poh_asgarnian_ale : $effect = asgarnian_ale;
+    case poh_beer : $effect = beer;
+    case poh_chefs_delight : $effect = chefs_delight;
+    case poh_cider : $effect = cider;
+    case poh_dragon_bitter : $effect = dragon_bitter;
+    case poh_greenmans_ale : $effect = greenmans_ale;
+    case poh_moonlight_mead : $effect = moonlight_mead;
+}
+inv_setslot(inv, last_slot, beer_glass, 1);
+anim(human_eat, 0);
+~consume_effect_apply($effect, false);
+
+// --- Eat items (17) ---
+[opheld1,chompy_cooked] @player_consume_item(wave3a_eat_item, 2, 3);
+[opheld1,banana_left] @player_consume_item(wave3a_eat_item, 2, 3);
+[opheld1,easter06_egg_01] @player_consume_item(wave3a_eat_item, 2, 3);
+[opheld1,easter06_egg_02] @player_consume_item(wave3a_eat_item, 2, 3);
+[opheld1,easter06_egg_03] @player_consume_item(wave3a_eat_item, 2, 3);
+[opheld1,easter06_egg_04] @player_consume_item(wave3a_eat_item, 2, 3);
+[opheld1,easter06_egg_05] @player_consume_item(wave3a_eat_item, 2, 3);
+[opheld1,easter06_egg_06] @player_consume_item(wave3a_eat_item, 2, 3);
+[opheld1,easter_egg_2005_darkblue] @player_consume_item(wave3a_eat_item, 2, 3);
+[opheld1,easter_egg_2005_green] @player_consume_item(wave3a_eat_item, 2, 3);
+[opheld1,easter_egg_2005_lightblue] @player_consume_item(wave3a_eat_item, 2, 3);
+[opheld1,easter_egg_2005_pink] @player_consume_item(wave3a_eat_item, 2, 3);
+[opheld1,easter_egg_2005_purple] @player_consume_item(wave3a_eat_item, 2, 3);
+[opheld1,easter_egg_2005_red] @player_consume_item(wave3a_eat_item, 2, 3);
+[opheld1,easter_egg_2005_white] @player_consume_item(wave3a_eat_item, 2, 3);
+
+// Evil Bob's fishlike thing: authentic refusal without destroying the random-event item.
+// CANDIDATE: OSRS Fishlike thing oldid 15184369.
+[opheld1,evil_bob_cooked_fish_correct]
+mes("It looks vile and smells even worse. You're not eating that!");
+
+[opheld1,evil_bob_cooked_fish_incorrect]
+mes("It looks vile and smells even worse. You're not eating that!");
+
+[label,wave3a_eat_item]
+def_obj $item = last_item;
+switch_obj ($item) {
+    case chompy_cooked :
+        ~consume_377_food($item, null, 10, 0, "You eat the cooked chompy.");
+    case banana_left :
+        ~consume_377_food($item, null, 2, 0, "You eat the banana.");
+    case easter06_egg_01, easter06_egg_02, easter06_egg_03, easter06_egg_04, easter06_egg_05, easter06_egg_06 :
+        ~consume_377_food($item, null, 1, 0, "You eat the chocolate Easter egg. Yum!");
+    case easter_egg_2005_darkblue, easter_egg_2005_green, easter_egg_2005_lightblue, easter_egg_2005_pink, easter_egg_2005_purple, easter_egg_2005_red, easter_egg_2005_white :
+        anim(human_eat, 0);
+        sound_synth(eat, 0, 0);
+        inv_del(inv, $item, 1);
+        stat_heal(hitpoints, 1, 0);
+        healenergy(500);
+        mes("You eat the sweets. They taste very sweet!");
+}

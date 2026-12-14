@@ -16,7 +16,12 @@
 
 [opnpc1,elid_choc_ice_seller]
 ~chatnpc("<p,neutral>Come one, come all, buy my amazing choc ice invention here! Chocolate on the outside. Iced cream on the inside. Oh I also have some chocolate left over from making choc ices which I'm selling too.");
-def_int $r = ~p_choice4("Cool I'd like to buy some.", 1, "No thanks, I'm not interested.", 2, "How do you stop your icy snacks melting?", 3, "I am trying to find out the cause of this town's curse.", 4);
+def_int $r = 0;
+if (%elidquest >= ^elid_started & %elidquest < ^elid_complete) {
+    $r = ~p_choice4("Cool I'd like to buy some.", 1, "No thanks, I'm not interested.", 2, "How do you stop your icy snacks melting?", 3, "I am trying to find out the cause of this town's curse.", 4);
+} else {
+    $r = ~p_choice3("Cool I'd like to buy some.", 1, "No thanks, I'm not interested.", 2, "How do you stop your icy snacks melting?", 3);
+}
 if ($r = 4) {
     ~chatplayer("<p,neutral>I am trying to find out the cause of this town's curse.");
     ~chatnpc("<p,neutral>I really have no idea. It's most regrettable. Fortunately my innovation with my choc ice invention is helping people stay at least slightly cool.");

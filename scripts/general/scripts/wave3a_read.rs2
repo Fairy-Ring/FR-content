@@ -1,0 +1,226 @@
+// Wave 3A: Read handlers for 19 unhandled 377 books, manuals, scrolls, and letters.
+// Note: 49 unimplemented expansion trail_clue_* cache objs are intentionally skipped
+// because they are not in trail_easy/medium/hard.enum or any drop table.
+
+// --- 1. Castle Wars Manual (VERIFIED: Lost City 289 castlewars_manual.rs2) ---
+[opheld1,castlewars_manual]
+%book_page = 0;
+%open_book = castlewars_manual;
+@book_flip_page(0, 0, 9, wave3a_castlewars_manual);
+
+[proc,wave3a_castlewars_manual]
+switch_int (%book_page) {
+    case 0 : ~book("Castle Wars Manual", "Objective:|The aim is to get into your opponents castle and take their team standard. Then bring that back and capture it on your teams standard.");
+    case 1 : ~book("Castle Wars Manual", "Toolkit:|This useful item allows you to repair broken doors and catapults. Simply use it on the item to be repaired, or have one in your inventory when you select the option, and you'll rebuild it!");
+    case 2 : ~book("Castle Wars Manual", "Bandages:|These can be used to heal some health and restore some of your running energy. You can also use them to heal fellow players.");
+    case 3 : ~book("Castle Wars Manual", "Explosive Potion:|A simple but effective item, use it to blow up your opponents catapult and barricades! It can also be used to clear the tunnels under the arena for a sneak attack into your opponents castle. Don't forget to collapse the tunnels into your own castle though!");
+    case 4 : ~book("Castle Wars Manual", "Barricade:|Use these constructs to block your opponents movement and prevent them accessing your castle. Each team can only have 10 built at any time.");
+    case 5 : ~book("Castle Wars Manual", "Bucket:|Fill a bucket with water and you can use it to put out a burning catapult or barricade, but be quick or it'll be destroyed.");
+    case 6 : ~book("Castle Wars Manual", "Tinderbox:|Logs aren't all that's flammable, use a tinderbox to set light to your opponents catapult and barricades.");
+    case 7 : ~book("Castle Wars Manual", "Pickaxe:|Use a pickaxe to mine your way through the tunnels under the arena for a sneak attack into your opponents castle. Don't forget to collapse the tunnels into your own castle though!");
+    case 8 : ~book("Castle Wars Manual", "Catapult:|Use this war machine to launch rocks at your opponents. Just give it rough coordinates and let the rock fly, just be careful not to hit your team with it!");
+    case 9 : ~book("Castle Wars Manual", "Rock:|Used as ammo for the catapult, and not much else. Brings new meaning to the phrase 'flies like a rock'.");
+}
+
+// --- 2. Ghrim's Book (VERIFIED: Lost City 289 ghrims_book.rs2) ---
+[opheld1,misc_ghrimbook]
+%book_page = 0;
+%open_book = misc_ghrimbook;
+@book_flip_page(0, 0, 5, wave3a_ghrims_book);
+
+[proc,wave3a_ghrims_book]
+switch_int (%book_page) {
+    case 0 : ~book("Managing Thine Kingdom for Noobes", "Managing Thine Kingdom|- for Noobes|- by A. Ghrim ||Wherein is contained the TRUE and TESTED knowledge of the AUTHOR|in matters pertaining to the|RUNNING of one's|KINGDOM.||Collecting Resources||Your loyal subjects will work hard to gather resources for you. When you wish to collect what has been gathered, talk to your Advisor so that they may deliver them to you.||Remember to be patient!");
+    case 1 : ~book("Managing Thine Kingdom for Noobes", "Rather than continually pestering your Advisor to check if more resources have been brought in yet consider what methods you can use to increase the amounts collected, which are set forth in the pages that follow.|||Approval Ratings||Your approval rating has an important effect on the amount of resources gathered by your subjects; the more they love you, the more they will collect. If, Guthix forbid, your approval rating should ever drop");
+    case 2 : ~book("Managing Thine Kingdom for Noobes", "to near 0, your subjects would be loath to gather anything at all!||Your approval rating will drop quite low over time if you do nothing to increase it. The surest way to improve your rating is to go and help your subjects with their resource-gathering tasks.||Even helping a single fisherman fish can be enough, for he will surely tell his friends and family how kind you were.");
+    case 3 : ~book("Managing Thine Kingdom for Noobes", "The Royal Coffers||Your subjects are rewarded for their work straight out of the contents of the royal coffers; should there ever be no money remaining in the coffers, your subjects will have to concentrate on satisfying their own needs and so will not be able to gather anything for you.||Each day, one tenth of the contents of the royal coffers are distributed to your subjects, up to a maximum of 50,000 coins. Of course, the greater this share, the");
+    case 4 : ~book("Managing Thine Kingdom for Noobes", "more they will be eager to work for you, but be careful not to spend your riches too frivolously. The coffers will hold up to 5 million coins.||||||Division of Labour||You may decide at one time or another that you require large amounts of a certain resource above all others; or simply that you do not require any of a certain resource, and do not wish your subjects to gather any of");
+    case 5 : ~book("Managing Thine Kingdom for Noobes", "it. By talking to your advisor, you may decide the amount of time and effort your subjects will devote to gathering each resource.");
+}
+
+// --- 3. Cocktail Guide (VERIFIED: Lost City 289 cocktail_guide.enum) ---
+[opheld1,cocktail_guide]
+%book_page = 0;
+%open_book = cocktail_guide;
+@book_flip_page(0, 0, 6, wave3a_cocktail_guide);
+
+[proc,wave3a_cocktail_guide]
+switch_int (%book_page) {
+    case 0 : ~book("Cocktail Guide", "Blurberry Special||1 shot vodka|1 shot gin|1 shot brandy|Juice 2 lemons|Juice 1 orange||Add diced orange followed by chunks of lemon. Top the glass with a slice of lime and finish with a sprinkling of equa leaves.");
+    case 1 : ~book("Cocktail Guide", "Chocolate Saturday||1 shot whisky|1 sprig of equa leaves|Dash of milk||Add some chocolate and warm it in an oven, then add fresh cream. Finally sprinkle with chocolate dust.");
+    case 2 : ~book("Cocktail Guide", "Drunk Dragon||1 shot vodka|1 shot gin|Dwellberry juice||Add diced pineapple then top with fresh cream. Heat the drink briefly in a warm oven before serving.");
+    case 3 : ~book("Cocktail Guide", "Fruit Blast||Juice 1 pineapple|Juice 1 orange|Juice 1 lemon||Simply top with slices of fresh lemon to finish this light and refreshing mix.");
+    case 4 : ~book("Cocktail Guide", "Pineapple Punch||Juice 1 lemon|Juice 1 orange|Juice 2 pineapples||Add chunks of pineapple followed by diced lime. Finish the drink by placing a single slice of orange on top.");
+    case 5 : ~book("Cocktail Guide", "Short Green Guy (SGG)||1 shot vodka|Juice 3 limes||Add a sprinkling of equa leaves followed by a single lime slice to finish this gnome classic.");
+    case 6 : ~book("Cocktail Guide", "Wizard Blizzard||2 shots vodka|1 shot gin|Juice 1 pineapple|Juice 1 orange|Juice 1 lime|Juice 1 lemon||Add pineapple chunks to the drink. Finally finish this magical concoction with slices of lime.");
+}
+
+// --- 4. Gianne's Cook Book (VERIFIED: Lost City 289 cook_book.enum) ---
+[opheld1,giannes_cook_book]
+%book_page = 0;
+%open_book = giannes_cook_book;
+@book_flip_page(0, 0, 12, wave3a_giannes_cook_book);
+
+[proc,wave3a_giannes_cook_book]
+switch_int (%book_page) {
+    case 0 : ~book("Gianne's Cook Book", "Chocolate Bomb||Shape fresh Gianne dough in a gnomebowl mould and bake until firm. Add four bars of chocolate and one sprig of equa leaves, then bake once more. Mix in two portions of fresh cream and sprinkle with chocolate dust.");
+    case 1 : ~book("Gianne's Cook Book", "Tangled Toad's Legs||Shape fresh Gianne dough in a gnomebowl mould and bake until firm. Add 4 pairs of toad's legs, 2 portions of cheese, 2 sprigs of equa leaves, 2 dashes of gnome spice, and 1 bunch of dwellberries. Bake once more.");
+    case 2 : ~book("Gianne's Cook Book", "Worm Hole||Shape fresh Gianne dough in a gnomebowl mould and bake until firm. Add four king worms, two onions and a dash of gnome spices. Bake once more, then add a topping of equa leaves.");
+    case 3 : ~book("Gianne's Cook Book", "Veg Ball||Shape fresh Gianne dough in a gnomebowl mould and bake until firm. Add two onions, two potatoes and a dash of gnome spices. Bake once more, then add a topping of equa leaves.");
+    case 4 : ~book("Gianne's Cook Book", "Worm Crunchies||Form Gianne dough in a crunchy tray and heat briefly. Mix in two king worms, one sprig of equa leaves and a shake of gnome spices. Bake briefly and finish with gnome spices.");
+    case 5 : ~book("Gianne's Cook Book", "Choc Chip Crunchies||Form Gianne dough in a crunchy tray and heat briefly. Break up two bars of chocolate and mix with the dough, add gnome spice, bake briefly, and top with chocolate dust.");
+    case 6 : ~book("Gianne's Cook Book", "Spicy Crunchies||Form Gianne dough in a crunchy tray and heat briefly. Add three teaspoons of spice and two sprigs of equa leaves. Bake briefly and sprinkle with gnome spice.");
+    case 7 : ~book("Gianne's Cook Book", "Toad Crunchies||Form Gianne dough in a crunchy tray and heat briefly. Mix in two pairs of toad's legs and a shake of gnome spices. Bake briefly and finish with equa leaves.");
+    case 8 : ~book("Gianne's Cook Book", "Worm Batta||Bake Gianne dough in a batta tin until lightly browned. Add one lightly spiced king worm and a little cheese, bake briefly, and finish with equa leaves.");
+    case 9 : ~book("Gianne's Cook Book", "Toad's Legs Batta||Bake Gianne dough in a batta tin until lightly browned. Season prime toad's legs with equa leaves and gnome spice, add to the batta with cheese, and bake once more.");
+    case 10 : ~book("Gianne's Cook Book", "Cheese & Tomato Batta||Bake Gianne dough in a batta tin until lightly browned. Top with equal quantities of cheese and tomato, bake until melted, and finish with equa leaves.");
+    case 11 : ~book("Gianne's Cook Book", "Fruit Batta||Bake Gianne dough in a batta tin until lightly browned. Lay four sprigs of equa leaves on top, bake once more, then top with pineapple, orange, lime, and gnome spices.");
+    case 12 : ~book("Gianne's Cook Book", "Vegetable Batta||Bake Gianne dough in a batta tin until lightly browned. Add two tomatoes, one onion, one cabbage and some dwellberries, top with cheese, bake briefly, and finish with equa leaves.");
+}
+
+// --- 5. Pie Recipe Book (CANDIDATE 2006 rev 377 pies) ---
+[opheld1,book_recipie_pie]
+%book_page = 0;
+%open_book = book_recipie_pie;
+@book_flip_page(0, 0, 2, wave3a_pie_book);
+
+[proc,wave3a_pie_book]
+switch_int (%book_page) {
+    case 0 : ~book("Pie Recipe Book", "Making a Pie Shell||Mix flour and water to make pastry dough, then place the dough into an empty pie dish to form a pie shell.||Redberry Pie (Lvl 10): Add redberries.|Meat Pie (Lvl 20): Add cooked meat.|Apple Pie (Lvl 30): Add cooking apples.");
+    case 1 : ~book("Pie Recipe Book", "Garden Pie (Lvl 34):|Add a tomato, an onion, and a cabbage. Boosts Farming by 3.||Fish Pie (Lvl 47):|Add trout, cod, and a potato. Boosts Fishing by 3.||Admiral Pie (Lvl 70):|Add salmon, tuna, and a potato. Boosts Fishing by 5.");
+    case 2 : ~book("Pie Recipe Book", "Wild Pie (Lvl 85):|Add raw bear meat, raw chompy, and raw rabbit. Boosts Slayer by 5 and Ranged by 4.||Summer Pie (Lvl 95):|Add a strawberry, a watermelon, and a cooking apple. Boosts Agility by 5 and restores run energy.");
+}
+
+// --- 6. Crumbling Tome (Barrows history) ---
+[opheld1,barrows_book_history]
+%book_page = 0;
+%open_book = barrows_book_history;
+@book_flip_page(0, 0, 1, wave3a_barrows_book);
+
+[proc,wave3a_barrows_book]
+switch_int (%book_page) {
+    case 0 : ~book("Crumbling Tome", "The pages are brittle with age. They recount a campaign in Morytania led by six brothers of Saradomin: Ahrim, Dharok, Guthan, Karil, Torag, and Verac.||At the height of their crusade, a shrouded stranger offered the brothers arms and armour of surpassing strength.");
+    case 1 : ~book("Crumbling Tome", "With the stranger's gifts they broke their foes, yet as the years passed their vigour ebbed away. One by one they were laid to rest beneath six earthen mounds in the eastern swamp, bound forever to guard the crypts below.");
+}
+
+// --- 7. Dusty Scroll (In Aid of the Myreque) ---
+[opheld1,burgh_efaritay_info_scroll]
+%book_page = 0;
+%open_book = burgh_efaritay_info_scroll;
+@book_flip_page(0, 0, 1, wave3a_efaritay_scroll);
+
+[proc,wave3a_efaritay_scroll]
+switch_int (%book_page) {
+    case 0 : ~book("Dusty Scroll", "Herein are recorded the deeds of Ivandis Seergaze of Hallowvale, who stood against the vampyres of Lord Drakan when the River Salve was first threatened.||By blessing silver with the power of Saradomin and setting a sapphire into a silver rod, Ivandis fashioned a weapon to hold back the juveniles of the night.");
+    case 1 : ~book("Dusty Scroll", "When weakened by the Rod of Ivandis, a vampyre juvinate may be bound and restored with a Guthix balance potion - brewed from a restore potion, garlic, and silver dust.||Keep faith in the light of the Salve, for one day Hallowvale shall rise again.");
+}
+
+// --- 8. Plaster Fragment (In Aid of the Myreque) ---
+[opheld1,burgh_plaster_inscription_ivandis]
+~mesbox("The plaster impression shows the shape of a silver rod set with a sapphire, bound with rope to a mithril shaft. Beneath the sketch are faint runes describing the blessing of the Rod of Ivandis.");
+
+// --- 9. Weather Report (One Small Favour) ---
+[opheld1,favour_weather_report]
+~mesbox("Phantuwti's Weather Forecast for Catherby:|Clear skies ahead, with some chance of showers, thunderstorms, ice and hail.");
+
+// --- 10. Book o' Piracy (Cabin Fever) ---
+[opheld1,fever_piracy_book]
+%book_page = 0;
+%open_book = fever_piracy_book;
+@book_flip_page(0, 0, 2, wave3a_piracy_book);
+
+[proc,wave3a_piracy_book]
+switch_int (%book_page) {
+    case 0 : ~book("Book o' Piracy", "The Little Book o' Piracy|by Cap'n Hook-Hand Morrisane||Chapter 1: Useful Phrases||'Ahoy!' - A hearty greeting.|'Avast!' - Hold fast or stop at once.|'Arrr!' - Means yes, no, or whatever suits the mood.");
+    case 1 : ~book("Book o' Piracy", "Chapter 2: Life on Mos Le'Harmless||Keep this volume close when dealing with the merchants of Mos Le'Harmless. Proper pirates respect a sailor who speaks the tongue and knows the difference between port and starboard.");
+    case 2 : ~book("Book o' Piracy", "Chapter 3: Rum & Rigging||Never spill good rum on the quarterdeck, never cross Bill Teach on a voyage, and keep your wits about you if you venture into the caves below the island.");
+}
+
+// --- 11. Gardener Letter (Forgettable Tale) ---
+[opheld1,forget_gardener_letter]
+~mesbox("The letter is sealed and addressed to Elstan of Falador. Rind asked you to deliver it to him.");
+
+// --- 12-15. Mourning's End Part II Books ---
+[opheld1,mourning_book1]
+%book_page = 0;
+%open_book = mourning_book1;
+@book_flip_page(0, 0, 1, wave3a_mourning_book1);
+
+[proc,wave3a_mourning_book1]
+switch_int (%book_page) {
+    case 0 : ~book("Prifddinas' History", "In the Third Age, Seren guided the eight elven clans to the western forests of Tirannwn. From a single crystal seed they sang the great city of Prifddinas into being, its spires shining in harmony with the land.");
+    case 1 : ~book("Prifddinas' History", "Each clan tended its own quarter of the crystal city - warriors, smiths, musicians, scholars, and mages living under the Council of Elders until the shadow of war reached the western woods.");
+}
+
+[opheld1,mourning_book2]
+%book_page = 0;
+%open_book = mourning_book2;
+@book_flip_page(0, 0, 1, wave3a_mourning_book2);
+
+[proc,wave3a_mourning_book2]
+switch_int (%book_page) {
+    case 0 : ~book("Eastern Discovery", "Scouts of the Cadarn and Crwys clans first crossed the mountain passes of Arandar to survey the lands beyond Tirannwn. There they found fertile valleys and young human settlements taking root across the eastern plains.");
+    case 1 : ~book("Eastern Discovery", "Though cautious of outsiders, the scouts reported that the eastern peoples traded openly and knew little of the crystal craft of the elves.");
+}
+
+[opheld1,mourning_book3]
+%book_page = 0;
+%open_book = mourning_book3;
+@book_flip_page(0, 0, 1, wave3a_mourning_book3);
+
+[proc,wave3a_mourning_book3]
+switch_int (%book_page) {
+    case 0 : ~book("Eastern Settlement", "A small outpost was established beyond the mountain pass to observe the growing human kingdoms and maintain watch along the frontier. Trade in herbs and woven cloth flourished for a time.");
+    case 1 : ~book("Eastern Settlement", "Yet disputes over the pass and the encroachment of human lords eventually forced the settlers to withdraw back into the shelter of Isafdar.");
+}
+
+[opheld1,mourning_book4]
+%book_page = 0;
+%open_book = mourning_book4;
+@book_flip_page(0, 0, 1, wave3a_mourning_book4);
+
+[proc,wave3a_mourning_book4]
+switch_int (%book_page) {
+    case 0 : ~book("The Great Divide", "When Lord Iorwerth sought to ally with darker powers and bring back the old ways by force, the elven clans fractured. Clan Cadarn and its allies resisted, leading to bitter strife across Tirannwn.");
+    case 1 : ~book("The Great Divide", "To protect the heart of their homeland, the crystal gates of Prifddinas were sealed until the clans can once again stand united in peace.");
+}
+
+// --- 16. Game Book (POH / Party Pete) ---
+[opheld1,poh_games_book]
+%book_page = 0;
+%open_book = poh_games_book;
+@book_flip_page(0, 0, 1, wave3a_poh_games_book);
+
+[proc,wave3a_poh_games_book]
+switch_int (%book_page) {
+    case 0 : ~book("Game Book", "Party Pete's Bumper Book Of Games||A handy collection of parlour games for lively gatherings: Hoop and Stick, Jester Attack, Darts, Archery Targets, and the ever-popular Treasure Hunt!");
+    case 1 : ~book("Game Book", "Rules for a Good Party||Keep plenty of refreshments on hand, play fair in every bout, and remember: whether you win or lose, the real prize is a good laugh with friends!");
+}
+
+// --- 17. Cadarn Lineage (Roving Elves) ---
+[opheld1,roving_cadarn_book]
+%book_page = 0;
+%open_book = roving_cadarn_book;
+@book_flip_page(0, 0, 1, wave3a_roving_cadarn_book);
+
+[proc,wave3a_roving_cadarn_book]
+switch_int (%book_page) {
+    case 0 : ~book("Cadarn Lineage", "Clan Cadarn has served as the martial shield of the elves since the founding of Prifddinas. Masters of both bow and blade, the rangers of Cadarn patrol the dense trails of Isafdar.");
+    case 1 : ~book("Cadarn Lineage", "Even in exile from the crystal city, the clan keeps its ancient oaths to Seren and stands ready to defend the forest against the ambitions of Lord Iorwerth.");
+}
+
+// --- 18. Crystal of Seren (Roving Elves) ---
+[opheld1,roving_crystal_book]
+%book_page = 0;
+%open_book = roving_crystal_book;
+@book_flip_page(0, 0, 1, wave3a_roving_crystal_book);
+
+[proc,wave3a_roving_crystal_book]
+switch_int (%book_page) {
+    case 0 : ~book("Crystal of Seren", "Elven crystal is not forged in flame, but sung into shape from living seeds of Seren's gift. A skilled singer can form a crystal seed into a bow that needs no arrows, or a shield of remarkable resilience.");
+    case 1 : ~book("Crystal of Seren", "With each blow struck or shot loosed, the crystal gradually loses its tune until it reverts to a dormant seed. Only the elven enchanters of Isafdar know the songs to reawaken it.");
+}
+
+// --- 19. Old Man's Message (Wise Old Man task) ---
+[opheld1,wom_message]
+~mesbox("The Wise Old Man of Draynor Village has sealed this message for delivery. It would be best not to tamper with the seal.");
