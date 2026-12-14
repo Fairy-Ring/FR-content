@@ -204,7 +204,7 @@ check('static packed identities and client configs match the published pack', ()
   assert.deepEqual(genie.op, ['Talk-to', null, null, null, null]);
   assert.deepEqual([1, 2, 3, 4].map(i => requiredId(types.LocType, `macro_laf_appendage_${i}`)), [8994, 8995, 8996, 8997]);
   const origin = types.VarPlayerType.get(v('macro_event_origin_coord'));
-  assert.equal(origin.id, 59, 'reuse an original unused client slot rather than append a varp');
+  assert.equal(origin.id, 762, 'use existing free server-only slot 762 (< 770) rather than colliding with 289 autocast_spell slot 59 or appending a varp');
   assert.equal(origin.scope, types.VarPlayerType.SCOPE_PERM);
   assert.equal(origin.transmit, false);
   for (const name of ['macro_event', 'macro_event_target_coord']) assert.equal(types.VarPlayerType.get(v(name)).scope, types.VarPlayerType.SCOPE_PERM);

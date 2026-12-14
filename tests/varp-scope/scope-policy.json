@@ -48,7 +48,7 @@
     "farming_state_temp_3": "UNKNOWN engineering storage: original word 529 bits 8..15 hold four durable bush soil treatments. Retain those preparations across logout and offline crop growth while preserving the original low-byte varbit.",
     "giantdwarf_company_work": "UNKNOWN engineering storage: original slot 250 keeps accepted company orders and completed work across logout; only the online deadline queue is discarded.",
     "giantdwarf_statue_work": "UNKNOWN engineering storage: original slot 249 keeps book, machine, boots and axe work across logout without transmitting new client state.",
-    "macro_event_origin_coord": "U01 lifecycle departure O reuses unused original slot 59; no client reader or varbit base. Kept separately from intended destination D across reconnect.",
+    "macro_event_origin_coord": "U01 lifecycle departure O uses free server-only slot 762 (leaving 289 autocast_spell slot 59 unassigned); no client reader or varbit base. Kept separately from intended destination D across reconnect.",
     "magictraining6": "Original MTA bit bank includes the permanent Bones to Peaches spell entitlement; room counters are reset on entry and exit.",
     "varp625_bits": "MTA completed-maze streak survives leaving and logout, as the 15 April 2006 official guide requires.",
     "varp626_bits": "MTA deposited-coin bank rewards remain owed until leaving or login recovery; transient cupboard rotation fields are reset on entry and cleanup.",
