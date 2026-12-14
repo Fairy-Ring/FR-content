@@ -1,0 +1,78 @@
+// Wave 3B: Zanaris Talk-to NPC dialogue (revision 377).
+// UNKNOWN: Period verbatim ambient lines for Zanaris fairies, livestock, coordinator, chef, gate keeper,
+// and Blaec do not survive in full; dialogue matches Lost City / Fairytale I / Hand in the Sand era (May 2006).
+
+// --- Zanaris Fairies (42 spawns) ---
+
+[opnpc1,fairy]
+if (%fairy_farmers_quest >= 1 & %fairy_farmers_quest < ^fairy_farmers_complete & random(3) = 0) {
+    ~chatnpc("<p,sad>Oh dear, the Fairy Queen is still in her enchanted sleep... I do hope someone finds a way to help her soon.");
+    return;
+}
+def_int $roll = random(5);
+if ($roll = 0) {
+    ~chatnpc("<p,happy>Greetings, tall mortal! Isn't Zanaris simply enchanting today?");
+} else if ($roll = 1) {
+    ~chatnpc("<p,quiz>My, you humans certainly stomp about loudly! Mind the toadstools, won't you?");
+} else if ($roll = 2) {
+    ~chatnpc("<p,neutral>Zanaris is a crossroads between many realms. All sorts of strange travellers wander through our market!");
+} else if ($roll = 3) {
+    ~chatnpc("<p,happy>Lovely weather under the glow of faerie, isn't it? Not a cloud in sight!");
+} else {
+    ~chatnpc("<p,shifty>If you're visiting the market, remember to bring a diamond for the Doorman. He's terribly strict about the trading tax.");
+}
+
+// --- Co-ordinator ---
+
+[opnpc1,fairy_coordinator]
+~chatnpc("<p,neutral>Oh dear, oh dear, so many fairies to organise and so little time! The nexus of the worlds does not run itself, you know.");
+~chatplayer("<p,quiz>What is it that you coordinate?");
+~chatnpc("<p,happy>Everything! Market schedules, mushroom deliveries, visitor permits... Now if you'll excuse me, mortal, I have a ledger full of fey business to tend to.");
+
+// --- Gate Keeper (Zanaris market gates) ---
+
+[opnpc1,fairy_mindslayer]
+def_int $roll = random(3);
+if ($roll = 0) {
+    ~chatnpc("<p,neutral>Move along, mortal. I keep watch over the market gate to make sure visitors behave themselves.");
+} else if ($roll = 1) {
+    ~chatnpc("<p,neutral>The Zanaris market welcomes peaceful travellers from many planes. Cause no trouble while you are here.");
+} else {
+    ~chatnpc("<p,bored>Standing guard at the market gate all day... at least the mushrooms here glow in the dark.");
+}
+
+// --- Fairy Chef ---
+
+[opnpc1,fairy_chef]
+~chatnpc("<p,happy>Welcome to Zanaris, mortal! Are you hungry? I'm just preparing a fresh pot of toadstool stew!");
+~chatplayer("<p,quiz>Toadstool stew? Is that safe for humans to eat?");
+~chatnpc("<p,laugh>Oh, mostly! A pinch of spotted-cap, a dash of moon-dew, and plenty of mushrooms - there's nothing finer in all the realm!");
+
+// --- Zanaris Cow & Sheep ---
+
+[opnpc1,fairy_cow]
+~chatplayer("<p,neutral>Hello there, cow.");
+if (random(2) = 0) {
+    ~chatnpc("<p,neutral>Moo.");
+    ~chatplayer("<p,confused>Somehow I expected a cow in Zanaris to have more to say.");
+} else {
+    ~chatnpc("<p,quiz>Mooo?");
+    ~mesbox("The cow stares at you with a surprisingly knowing look, then goes back to chewing Zanaris grass.");
+}
+
+[opnpc1,fairy_sheep]
+~chatplayer("<p,neutral>Hello, fluffy sheep.");
+if (random(2) = 0) {
+    ~chatnpc("<p,neutral>Baa!");
+    ~chatplayer("<p,happy>Even the sheep seem extra cheerful in Zanaris.");
+} else {
+    ~chatnpc("<p,quiz>Baaa?");
+    ~mesbox("The sheep tilts its head thoughtfully before wandering back to graze among the mushrooms.");
+}
+
+// --- Blaec (Hand in the Sand NPC in Zanaris, desc: "Blaec seems to be covered in sand.") ---
+
+[opnpc1,handsand_blaec]
+~chatnpc("<p,confused>Cough... hack... sand! It's in my boots, my hair, everywhere!");
+~chatplayer("<p,quiz>Are you alright? How did you get covered in so much sand in Zanaris?");
+~chatnpc("<p,sad>Don't ask me! One moment I was nowhere near a beach, and the next I was knee-deep in sand here in Zanaris. At least the fairies don't seem to mind the mess.");
