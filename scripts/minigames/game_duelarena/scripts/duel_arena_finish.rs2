@@ -92,9 +92,6 @@ clearqueue(duel_arena_prepare_start);
 clearqueue(duel_finish);
 
 [if_close,duel_win]
-if (~moveallinv_itemspace(duelwinnings, inv) = false) {
-    inv_dropall(duelwinnings, coord, ^lootdrop_duration);
-    return;
-}
+// Always move what fits into inv and drop only overflow privately to the winner (never public inv_dropall).
 ~moveallinv(duelwinnings, inv);
 inv_stoptransmit(duel_win:spoils);

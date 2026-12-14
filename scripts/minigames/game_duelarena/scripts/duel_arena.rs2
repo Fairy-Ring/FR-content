@@ -4,7 +4,7 @@ inv_stoptransmit(duel_select_type:otherinv);
 inv_stoptransmit(duel_side:inv);
 
 
-if (.finduid(%duel2accept) = true) {
+if (.finduid(%duel2accept) = true & .%duel2accept = uid) {
     .%duel2accept = null;
     .if_close;
     if (%duelstatus ! ^duelstatus_pending_accept & .%duelstatus ! ^duelstatus_pending_accept) {
@@ -21,7 +21,7 @@ inv_stoptransmit(duel_confirm:otherinv);
 if (%duelstatus >= ^duelstatus_confirm) { 
     return; // duel accepted
 }
-if (.finduid(%duel2accept) = true) {
+if (.finduid(%duel2accept) = true & .%duel2accept = uid) {
     .if_close;
     .mes("Other player declined stake and duel options."); // 2006 https://youtu.be/HFp6hOkiCns?t=304
     .%duel2accept = null;
@@ -31,7 +31,7 @@ if (.finduid(%duel2accept) = true) {
 
 [if_button,duel_select_type:accept]
 %duelstatus = ^duelstatus_pending_accept;
-if (.finduid(%duel2accept) = true & ~enough_duel_space = true) { // https://youtu.be/WHpZQ5fbr5w
+if (.finduid(%duel2accept) = true & .%duel2accept = uid & ~enough_duel_space = true) { // https://youtu.be/WHpZQ5fbr5w
     if (.%duelstatus = ^duelstatus_pending_accept & ~.enough_duel_space = true) {
         // Accept stake and move onto second screen!
         inv_stoptransmit(duel_select_type:inv);
@@ -112,6 +112,22 @@ if ($space_needed > inv_freespace(inv)) {
     if_settext(duel_select_type:status, "You do not have enough space for the stake.");
     return(false);
 }
+// Reject combined stack overflow across inv + own dueloffer + opponent dueloffer
+def_int $slot = 0;
+def_int $size = inv_size(dueloffer);
+while ($slot < $size) {
+    def_obj $obj = inv_getobj(dueloffer, $slot);
+    if ($obj ! null & oc_stackable($obj) = true) {
+        def_int $have = inv_total(inv, $obj);
+        def_int $own = inv_getnum(dueloffer, $slot);
+        def_int $other = .inv_total(dueloffer, $obj);
+        if (sub(^max_32bit_int, $have) < $own | sub(sub(^max_32bit_int, $have), $own) < $other) {
+            if_settext(duel_select_type:status, "You do not have enough space for the stake.");
+            return(false);
+        }
+    }
+    $slot = add($slot, 1);
+}
 return(true);
 
 [proc,.enough_duel_space]()(boolean)
@@ -135,13 +151,29 @@ if ($space_needed > .inv_freespace(inv)) {
     .if_settext(duel_select_type:status, "You do not have enough space for the stake.");
     return(false);
 }
+// Reject combined stack overflow across opponent inv + opponent dueloffer + own dueloffer
+def_int $slot = 0;
+def_int $size = .inv_size(dueloffer);
+while ($slot < $size) {
+    def_obj $obj = .inv_getobj(dueloffer, $slot);
+    if ($obj ! null & oc_stackable($obj) = true) {
+        def_int $have = .inv_total(inv, $obj);
+        def_int $own = .inv_getnum(dueloffer, $slot);
+        def_int $other = inv_total(dueloffer, $obj);
+        if (sub(^max_32bit_int, $have) < $own | sub(sub(^max_32bit_int, $have), $own) < $other) {
+            .if_settext(duel_select_type:status, "You do not have enough space for the stake.");
+            return(false);
+        }
+    }
+    $slot = add($slot, 1);
+}
 return(true);
 
 
 [if_button,duel_confirm:accept]
 %duelstatus = ^duelstatus_pending_confirm;
 
-if (.finduid(%duel2accept) = true) {
+if (.finduid(%duel2accept) = true & .%duel2accept = uid) {
     if (.%duelstatus = ^duelstatus_pending_confirm) {
         mes("Accepted stake and duel options.");
         .mes("Accepted stake and duel options.");
@@ -173,13 +205,15 @@ if ($amount <= 0) {
 }
 
 def_obj $obj = inv_getobj(dueloffer, $slot);
+if ($obj = null) return;
 def_int $total = inv_total(dueloffer, $obj);
+if ($total <= 0) return;
 if ($amount < $total) $total = $amount;
 inv_moveitem(dueloffer, inv, $obj, $total);
 
 %duelstatus = ^duelstatus_reset;
 if_settext(duel_select_type:status, "");
-if (.finduid(%duel2accept) = true) {
+if (.finduid(%duel2accept) = true & .%duel2accept = uid) {
     session_log(^log_moderator, "Removed stake <oc_debugname($obj)> x<tostring($total)> to <.name>");
     .%duelstatus = ^duelstatus_reset;
     .if_settext(duel_select_type:status, "");
@@ -200,6 +234,7 @@ if ($amount <= 0) {
 }
 
 def_obj $obj = inv_getobj(inv, $slot);
+if ($obj = null) return;
 
 if (oc_tradeable($obj) = false) {
     mes("You can't stake that item."); // RS3 message: https://archive.org/details/runelibris
@@ -212,12 +247,13 @@ if (oc_members($obj) = true & map_members = ^false) { // cant duel on f2p worlds
 }
 
 def_int $total = inv_total(inv, $obj);
+if ($total <= 0) return;
 if ($amount < $total) $total = $amount;
 inv_moveitem(inv, dueloffer, $obj, $total);
 
 %duelstatus = ^duelstatus_reset;
 if_settext(duel_select_type:status, "");
-if (.finduid(%duel2accept) = true) {
+if (.finduid(%duel2accept) = true & .%duel2accept = uid) {
     session_log(^log_moderator, "Added stake <oc_debugname($obj)> x<tostring($total)> to <.name>");
     .%duelstatus = ^duelstatus_reset;
     .if_settext(duel_select_type:status, "");
@@ -258,10 +294,22 @@ if (~in_duel_arena(coord) = false) {
 ~duel_reset_all;
 
 [proc,duel_arena_logout]
+// Always return any held duel temp inventories (covers pre-teleport confirm gap and duel_win logout too).
 if (~in_duel_arena(coord) = false) {
+    if (%duelstatus >= ^duelstatus_confirm & .finduid(%duel2accept) = true & .%duel2accept = uid) {
+        .%duelstatus = ^duelstatus_reset;
+        .%duel2accept = null;
+        .if_close;
+        .queue(duel_arena_disconnect, 0, 0);
+    }
+    %duelstatus = ^duelstatus_reset;
+    %duel2accept = null;
+    ~moveallinv(dueloffer, inv);
+    ~moveallinv(duelwinnings, inv);
+    ~moveallinv(duelarrows, inv);
     return;
 }
-if (.finduid(%duel2accept) = true) {
+if (.finduid(%duel2accept) = true & .%duel2accept = uid) {
     .%duelstatus = ^duelstatus_reset;
     .%duel2accept = null;
     .if_close;
@@ -270,6 +318,8 @@ if (.finduid(%duel2accept) = true) {
 %duelstatus = ^duelstatus_reset;
 %duel2accept = null;
 ~moveallinv(dueloffer, inv);
+~moveallinv(duelwinnings, inv);
+~moveallinv(duelarrows, inv);
 
 [queue,duel_arena_disconnect]
 ~moveallinv(dueloffer, inv);

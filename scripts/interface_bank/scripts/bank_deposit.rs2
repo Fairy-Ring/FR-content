@@ -8,6 +8,7 @@
 [label,bank_deposit](int $slot, int $requested_number)
 // Check if the slot was empty.
 def_obj $item = inv_getobj(inv, $slot);
+if ($item = null) return;
 // How many did they want to deposit?
 if ($requested_number <= 0) {
     p_countdialog;
@@ -16,6 +17,7 @@ if ($requested_number <= 0) {
 }
 // How many have they got?
 def_int $number = inv_total(inv, $item);
+if ($number <= 0) return;
 // How many should we deposit?
 if ($requested_number < $number) $number = $requested_number;
 // Is it actually bankable?

@@ -29,7 +29,9 @@ if ($amount <= 0) {
     $amount = last_int;
 }
 def_obj $obj = inv_getobj(partyroom_tempinv, $slot);
+if ($obj = null) return;
 def_int $total = inv_total(partyroom_tempinv, $obj);
+if ($total <= 0) return;
 if ($amount < $total) $total = $amount;
 inv_moveitem(partyroom_tempinv, inv, $obj, $total);
 
@@ -48,6 +50,7 @@ if ($amount <= 0) {
 }
 
 def_obj $obj = inv_getobj(inv, $slot);
+if ($obj = null) return;
 if (oc_tradeable($obj) = false) { // also map_members check (after room is moved to f2p probably)
     mes("You can't offer this item.");
     return;
