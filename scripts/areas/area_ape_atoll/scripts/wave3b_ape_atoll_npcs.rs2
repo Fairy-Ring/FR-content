@@ -1,0 +1,869 @@
+// Wave 3B: Ape Atoll Talk-to NPC dialogue (revision 377).
+// CANDIDATE: Ported from era-checked Lost City 289 quest_mm scripts (Dec 2004 era)
+// adapted to FR-content's existing quest_mm varbits, greegree and monkeyspeak helpers.
+// Note: mm_waydar_cutscene, mm_caranock_cutscene, and mm_awowogei_cutscene are spawned
+// on cutscene map squares (m40_71/m41_71); clean Talk-to handlers are wired for completeness.
+
+[proc,wave3b_mm_no_amulet_male]
+~mm_monkeyspeak;
+~mesbox("You cannot understand what he is saying.");
+
+[proc,wave3b_mm_no_amulet_female]
+~mm_monkeyspeak;
+~mesbox("You cannot understand what she is saying.");
+
+// --- Cutscene NPCs (m40_71 / m41_71) ---
+
+[opnpc1,mm_waydar_cutscene]
+// UNKNOWN: Cutscene-only Waydar spawn on m41_71; brief fallback line.
+~chatnpc("<p,neutral>Keep your wits about you - this isn't the place for a long chat.");
+
+[opnpc1,mm_caranock_cutscene]
+// UNKNOWN: Cutscene-only G.L.O. Caranock spawn on m40_71; brief fallback line.
+~chatnpc("<p,angry>I'm in the middle of official business. Leave me be.");
+
+[opnpc1,mm_awowogei_cutscene]
+// CANDIDATE: Awowogei cutscene spawn on m41_71; respects monkeyspeak amulet.
+if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+    ~wave3b_mm_no_amulet_male;
+    return;
+}
+~chatnpc("<p,neutral>We have nothing further to discuss right now, visitor.");
+
+// --- Jailed 10th Squad Gnomes (Lumo, Bunkdo, Carado) ---
+
+[apnpc1,mm_lumo]
+if (npc_range(coord) > 5) {
+    p_aprange(5);
+    return;
+}
+@wave3b_mm_lumo_talk;
+
+[opnpc1,mm_lumo]
+@wave3b_mm_lumo_talk;
+
+[label,wave3b_mm_lumo_talk]
+if (%mm_main = 0) {
+    ~mesbox("Lumo seems too busy to talk.");
+    return;
+}
+if (%mm_main >= ^mm_defeated_demon) {
+    ~chatplayer("<p,quiz>How did you get back in there?");
+    ~chatnpc("<p,neutral>Simple: we got caught again.");
+    ~chatplayer("<p,quiz>Deliberately?");
+    ~chatnpc("<p,quiz>Yes. We are working undercover here. Isn't that right, guys?");
+    ~chatnpc_specific(nc_name(mm_carado), mm_carado, "<p,neutral>Whatever you say, boss.");
+    ~chatnpc("<p,neutral>See.");
+    return;
+}
+if (%mm_lumo = ^lumo_spoken) {
+    ~chatnpc("<p,quiz>What can I do for you, human?");
+} else {
+    ~chatplayer("<p,quiz>Hello?");
+    ~chatnpc("<p,neutral>Hello - Who are you?");
+    ~chatplayer("<p,neutral>I am in the service of King Narnode Shareen.|I have been sent here to locate the missing|10th squad of the Royal Guard.");
+    ~chatnpc("<p,laugh>Well we're certainly missing home, I'll give you that.");
+    ~chatplayer("<p,neutral>How long have you been here?");
+    ~chatnpc("<p,neutral>Oh, not for too long ... The jail guards keep us entertained every now and then too.");
+    ~chatnpc("<p,quiz>Isn't that right Bunkdo?");
+    ~chatnpc_specific(nc_name(mm_bunkdo), mm_bunkdo, "<p,neutral>That's right Lumo. Remember the time when they got all confused when changing shifts?");
+    ~chatnpc("<p,neutral>Oh yeah. Trefaji and Aberab - they're as dense as bricks. They do give mighty punches though.");
+    ~chatnpc_specific(nc_name(mm_bunkdo), mm_bunkdo, "<p,neutral>Indeed. My backside is still a little sore...");
+    ~chatnpc("<p,neutral>Your backside??");
+    ~chatnpc_specific(nc_name(mm_bunkdo), mm_bunkdo, "<p,neutral>I turned around at the wrong time...");
+    ~chatnpc_specific(nc_name(mm_carado), mm_carado, "<p,neutral>Serves you bloody right too.");
+    ~chatnpc("<p,neutral>Now, now lads, watch your language. You'll have to excuse them, human, they're only soldiers!");
+    ~chatnpc_specific(nc_name(mm_carado), mm_carado, "<p,neutral>Excuse me - ");
+    ~chatplayer("<p,laugh>Oh that's quite alright...");
+    %mm_lumo = ^lumo_spoken;
+    ~chatnpc("<p,neutral>So human, what can we do for you?");
+}
+~chatplayer("<p,neutral>Well I suppose I ought to help you escape.");
+~chatnpc_specific(nc_name(mm_bunkdo), mm_bunkdo, "<p,neutral>No it's alright <text_gender("laddy", "lass")>, we quite like it in here.");
+~chatnpc("<p,neutral>Do your best to ignore him...");
+if (inzone(0_43_43_18_41, 0_43_43_24_43, coord) = false) {
+    ~chatnpc("<p,neutral>Not all of us were captured. If you have not done so, you should make contact with those of us who escaped.");
+    ~chatnpc("<p,neutral>I am sure Sergeant Garkor is working on a way to get us out of here.");
+    return;
+}
+~chatnpc("<p,neutral>To be fair human, you're not much help stuck in there.");
+~chatplayer("<p,quiz>Well how do I get out?");
+~chatnpc("<p,neutral>Well, you can try picking the lock on your door. Watch out for the guards though.");
+~chatnpc("<p,neutral>We've been trying to pick ours but we haven't been able to do so yet.");
+
+[apnpc1,mm_bunkdo]
+if (npc_range(coord) > 5) {
+    p_aprange(5);
+    return;
+}
+@wave3b_mm_bunkdo_talk;
+
+[opnpc1,mm_bunkdo]
+@wave3b_mm_bunkdo_talk;
+
+[label,wave3b_mm_bunkdo_talk]
+if (%mm_main = 0) {
+    ~mesbox("Bunkdo seems too busy to talk.");
+    return;
+}
+~chatnpc("<p,neutral>What are you looking at then? Never seen a Gnome in a Monkey jail before?");
+~chatplayer("<p,neutral>Not before I came here, no...");
+
+[apnpc1,mm_carado]
+if (npc_range(coord) > 5) {
+    p_aprange(5);
+    return;
+}
+@wave3b_mm_carado_talk;
+
+[opnpc1,mm_carado]
+@wave3b_mm_carado_talk;
+
+[label,wave3b_mm_carado_talk]
+if (%mm_main = 0) {
+    ~mesbox("Carado seems too busy to talk.");
+    return;
+}
+~chatnpc("<p,neutral>Well I'm not complaining - this jail cell is larger than my room in the Grand Tree! It is a little sparse however...");
+~chatplayer("<p,neutral>We'll get you out of there soon enough.");
+if (%mm_main >= ^mm_defeated_demon) {
+    ~chatnpc("<p,neutral>I'm meant to be here now. We're working undercover.");
+} else {
+    ~chatnpc("<p,neutral>No hurries...");
+}
+
+// --- Karam (10th Squad Assassin) ---
+
+[opnpc1,mm_karam]
+~mesbox("He seems too busy to talk.");
+
+[opnpc1,mm_karam_talker]
+if (%mm_main >= ^mm_defeated_demon) {
+    ~chatplayer("<p,quiz>What are you doing now?");
+    ~chatnpc("<p,neutral>My squad and I are to remain on this island in secret. The monkeys think we are trying to break our friends out of the jail, but we are just biding our time.");
+    return;
+}
+if (%mm_karam ! ^karam_spoken) {
+    ~chatplayer("<p,quiz>Hello? Is anybody there?");
+    ~chatnpc("<p,neutral>That depends on who is asking...");
+    ~chatplayer("<p,neutral>I am in the service of King Narnode Shareen.|I have been sent here to locate the missing|10th squad of the Royal Guard.");
+    ~chatnpc("<p,neutral>I see. As you can see, this is a dangerous place to be.");
+    ~chatplayer("<p,neutral>It certainly is ... who are you?");
+    ~chatnpc("<p,neutral>Karam, 10th squad, Royal Guard. High Assassin at your service.");
+    %mm_karam = ^karam_spoken;
+}
+@wave3b_mm_karam_menu;
+
+[label,wave3b_mm_karam_menu]
+def_int $op = ~p_choice4("What are you doing here?", 1, "How do you remain unseen?", 2, "How can you be everywhere?", 3, "I'll be back later.", 4);
+if ($op = 1) {
+    ~chatplayer("<p,quiz>What are you doing here?");
+    ~chatnpc("<p,neutral>I am thinking of a way to free my friends. In the meantime, I am helping those who further my cause.");
+    @wave3b_mm_karam_menu;
+} else if ($op = 2) {
+    ~chatplayer("<p,quiz>How do you remain unseen?");
+    ~chatnpc("<p,neutral>I have been gifted by Zooknock, our squad mage. I have saved his life on a number of occasions.");
+    ~chatplayer("<p,quiz>Is there any way I could be like that?");
+    ~chatnpc("<p,neutral>Your best chance is to hide in this grass, human.");
+    @wave3b_mm_karam_menu;
+} else if ($op = 3) {
+    ~chatplayer("<p,quiz>How can you be everywhere?");
+    ~chatnpc("<p,neutral>I move quickly.");
+    @wave3b_mm_karam_menu;
+} else {
+    ~chatplayer("<p,neutral>I'll be back later.");
+}
+
+// --- Tunnel Sappers (Bunkwicket & Waymottin) ---
+
+[opnpc1,mm_bunkwicket]
+@wave3b_mm_sapper_talk;
+
+[opnpc1,mm_waymottin]
+@wave3b_mm_sapper_talk;
+
+[label,wave3b_mm_sapper_talk]
+def_int $roll = random(3);
+if ($roll = 0) {
+    ~chatnpcnoturn("<p,neutral>Can't you see I'm busy?");
+} else if ($roll = 1) {
+    ~chatnpcnoturn("<p,neutral>Can't talk now.");
+} else {
+    ~chatnpcnoturn("<p,neutral>I'm too busy to talk, sorry.");
+}
+if (npc_type = mm_waymottin & %mm_main = ^mm_completed_ch3 & %mm_garkor = ^garkor_joined_10th_squad) {
+    if (inv_total(inv, mm_sigil) = 0 & inv_total(worn, mm_sigil) = 0) {
+        ~chatplayer("<p,neutral>Sergeant Garkor has sent me. You are asked to create another replica of the 10th squad sigil so that I may join you for the final battle.");
+        ~chatnpc("<p,neutral>Already made one. Figured it would come in handy.");
+        if (.npc_find(coord, mm_bunkwicket, 5, 0) = true) {
+            ~.chatnpc("<p,neutral>He's cleverer than he looks, is that Waymottin.");
+        }
+        ~chatnpc("<p,neutral>Oi!");
+        ~chatplayer("<p,quiz>Can I have it then?");
+        ~chatnpc("<p,neutral>Of course.");
+        if (inv_freespace(inv) = 0) {
+            mes("You don't have enough inventory space.");
+            return;
+        }
+        inv_add(inv, mm_sigil, 1);
+        ~objbox(mm_sigil, "Waymottin hands you some kind of medallion.", 250, 0, 0);
+    }
+}
+
+// --- Dugopul (Tunnel Entrance Monkey) ---
+
+[opnpc1,mm_dugopul]
+if (~mm_wearing_greegree = false) {
+    if (inv_total(worn, mm_amulet_of_monkey_speak) > 0) {
+        ~chatnpcnoturn("<p,angry>Guards! I've found a human!");
+    } else {
+        ~chatnpcnoturn("<p,neutral><~monkeyspeak_text>");
+    }
+    return;
+}
+if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+    ~chatnpcnoturn("<p,neutral><~monkeyspeak_text>");
+    ~mesbox("You cannot understand what he is saying.");
+    return;
+}
+~chatnpcnoturn("<p,neutral>Not many monkeys come down here...");
+~chatplayer("<p,neutral>That's quite understandable really.");
+~chatnpcnoturn("<p,neutral>I don't really understand it at all. I've spent my life here.");
+
+// --- Jail Guards (Trefaji & Aberab) ---
+
+[opnpc1,mm_trefaji]
+@wave3b_mm_jail_guard_talk;
+
+[opnpc1,mm_aberab]
+@wave3b_mm_jail_guard_talk;
+
+[label,wave3b_mm_jail_guard_talk]
+if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+    ~wave3b_mm_no_amulet_male;
+    return;
+}
+if (~mm_wearing_greegree = false) {
+    ~chatnpc("<p,angry>Grr... A human! Back to your cell!");
+    return;
+}
+~chatnpc("<p,neutral>Grr ... Get out of my way...");
+
+// --- Ape Atoll Shopkeepers (Solihib, Daga, Tutab, Ifaba, Hamab) ---
+
+[opnpc1,mm_solihib]
+if (~mm_wearing_greegree = false) {
+    if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+        ~mm_monkeyspeak;
+    } else {
+        ~chatnpc("<p,angry>Guards! Guards! A human!");
+    }
+    return;
+}
+if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+    ~wave3b_mm_no_amulet_male;
+    return;
+}
+~chatnpc("<p,neutral>Would you like to buy or sell some food?");
+def_int $op = ~p_choice2("Yes, please.", 1, "No, thanks.", 2);
+if ($op = 1) {
+    ~chatplayer("<p,neutral>Yes, please.");
+    ~openshop_activenpc;
+} else {
+    ~chatplayer("<p,neutral>No, thanks.");
+}
+
+[opnpc1,mm_daga]
+if (~mm_wearing_greegree = false) {
+    if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+        ~mm_monkeyspeak;
+    } else {
+        ~chatnpc("<p,angry>Guards! Guards! Remove this human!");
+    }
+    return;
+}
+if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+    ~wave3b_mm_no_amulet_male;
+    return;
+}
+~chatnpc("<p,neutral>Would you like to buy or sell some scimitars?");
+def_int $op = ~p_choice2("Yes, please.", 1, "No, thanks.", 2);
+if ($op = 1) {
+    ~chatplayer("<p,neutral>Yes, please.");
+    if (%mm_main >= ^mm_complete) {
+        ~openshop(mm_scimitar_shop2, 500, 1000, 20, "Daga's Scimitar Smithy");
+    } else {
+        ~openshop_activenpc;
+    }
+} else {
+    ~chatplayer("<p,neutral>No, thanks.");
+}
+
+[opnpc1,mm_tutab]
+if (~mm_wearing_greegree = false) {
+    if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+        ~mm_monkeyspeak;
+    } else {
+        ~chatnpc("<p,angry>Guards! Remove this human!");
+    }
+    return;
+}
+if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+    ~wave3b_mm_no_amulet_male;
+    return;
+}
+~chatnpc("<p,neutral>Would you like to buy or sell some magical items?");
+def_int $op = ~p_choice2("Yes, please.", 1, "No, thanks.", 2);
+if ($op = 1) {
+    ~chatplayer("<p,neutral>Yes, please.");
+    ~openshop(mm_magic_shop, 600, 1000, 1, "Tutab's Magical Market");
+} else {
+    ~chatplayer("<p,neutral>No, thanks.");
+}
+
+[opnpc1,mm_ifaba]
+if (~mm_wearing_greegree = false) {
+    if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+        ~mm_monkeyspeak;
+    } else {
+        ~chatnpc("<p,angry>Guards! I've spotted a human!");
+    }
+    return;
+}
+if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+    ~wave3b_mm_no_amulet_male;
+    return;
+}
+~chatnpc("<p,neutral>Would you like to buy or sell anything?");
+def_int $op = ~p_choice2("Yes, please.", 1, "No, thanks.", 2);
+if ($op = 1) {
+    ~chatplayer("<p,neutral>Yes, please.");
+    ~openshop_activenpc;
+} else {
+    ~chatplayer("<p,neutral>No, thanks.");
+}
+
+[opnpc1,mm_hamab]
+if (~mm_wearing_greegree = false) {
+    if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+        ~mm_monkeyspeak;
+    } else {
+        ~chatnpc("<p,angry>Guards! I've found a human!");
+    }
+    return;
+}
+if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+    ~wave3b_mm_no_amulet_female;
+    return;
+}
+~chatnpc("<p,neutral>Would you like to buy or sell some crafting equipment?");
+def_int $op = ~p_choice2("Yes, please.", 1, "No, thanks.", 2);
+if ($op = 1) {
+    ~chatplayer("<p,neutral>Yes, please.");
+    ~openshop_activenpc;
+} else {
+    ~chatplayer("<p,neutral>No, thanks.");
+}
+
+// --- Temple of Marimbo Priests (Hafuba, Denadu, Lofu) ---
+
+[opnpc1,mm_hafuba]
+if (~mm_wearing_greegree = false) {
+    if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+        ~mm_monkeyspeak;
+        return;
+    }
+    ~chatnpc("<p,angry>I don't know what you think you are doing here human, but I do know that you will not live long enough to leave this place.");
+    return;
+}
+if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+    ~wave3b_mm_no_amulet_male;
+    return;
+}
+~chatnpc("<p,neutral>Welcome to the temple of Marimbo, child. In less busy times I would bless you, but I have not the luxury of free time at the moment.");
+~chatnpc("<p,neutral>However, feel free to stay here as long as you need.");
+~chatplayer("<p,neutral>Thank you.");
+
+[opnpc1,mm_lofu]
+if (~mm_wearing_greegree = false) {
+    if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+        ~mm_monkeyspeak;
+        return;
+    }
+    ~chatnpc("<p,angry>You're one of those humans that everybody has been talking about! The Marimbo Guard will kill you on the spot!");
+    return;
+}
+if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+    ~wave3b_mm_no_amulet_male;
+    return;
+}
+~chatnpc("<p,angry>Get out of my way, you fool! Can't you see I'm busy?");
+~chatplayer("<p,sad>I'm sorry...");
+~chatnpc("<p,neutral>Monkeys these days... you'll be acting like one of those awful Gnomes next...");
+
+[opnpc1,mm_denadu]
+if (~mm_wearing_greegree = false) {
+    if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+        ~mm_monkeyspeak;
+        return;
+    }
+    ~chatnpc("<p,angry>The Marimbo Guard will kill you on the spot, foolish human!");
+    return;
+}
+if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+    ~wave3b_mm_no_amulet_male;
+    return;
+}
+~chatnpc("<p,angry>Get out of my way, you fool! Never again interrupt Denadu!");
+~chatplayer("<p,sad>I'm sorry...");
+~chatnpc("<p,neutral>Monkeys these days... you'll be acting like one of those awful Gnomes next...");
+
+// --- Kruk (Captain of the Monkey Guard) & Padulah ---
+
+[opnpc1,mm_kruk]
+if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+    ~mm_monkeyspeak;
+    ~mesbox("You will need an amulet of monkey speak to talk to him.");
+    return;
+}
+if (~mm_wearing_greegree = false) {
+    ~chatnpc("<p,angry>A human! You have no business on this island!");
+    return;
+}
+~chatplayer("<p,quiz>Hello?");
+if (%mm_kruk = ^kruk_spoken) {
+    ~chatnpc("<p,neutral>Sorry, I am far too busy dealing with the invaders right now.");
+    return;
+}
+~chatnpc("<p,quiz>What brings you up here, monkey?");
+if (%mm_elder_guard = ^elder_guard_spoken) {
+    ~chatplayer("<p,neutral>I have come to seek audience with Awowogei. I am told I need your permission to do so.");
+    ~chatnpc("<p,neutral>That's right - you do. What business have you on our island?");
+    ~chatplayer("<p,neutral>I am envoy from the monkeys of Karamja. I have come to propose an alliance.");
+    if (inv_total(worn, mm_monkey_greegree_for_normal_monkey) = 0) {
+        ~chatnpc("<p,neutral>I don't believe you. You don't look much like any Karamja monkey I've seen.");
+        ~chatnpc("<p,angry>Stop wasting my time.");
+        return;
+    }
+    %mm_kruk = ^kruk_spoken;
+    ~chatnpc("<p,neutral>I see. Very well, you look genuine enough. Follow me.");
+    if_close;
+    p_delay(2);
+    p_telejump(0_43_43_50_10);
+    mes("Kruk escorts you to Awowogei.");
+    return;
+}
+~chatplayer("<p,neutral>Nothing ... I'm just exploring.");
+~chatnpc("<p,neutral>You would do better to explore elsewhere - we are extremely busy at the moment.");
+
+[opnpc1,mm_padulah]
+if (~mm_wearing_greegree = false) {
+    if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+        ~mm_monkeyspeak;
+        return;
+    }
+    ~chatnpc("<p,angry>Come no closer to the sacred statue, human!");
+    return;
+}
+if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+    ~wave3b_mm_no_amulet_male;
+    return;
+}
+~chatnpc("<p,quiz>What do you want?");
+~chatplayer("<p,neutral>Oh, nothing in particular really.");
+~chatnpc("<p,neutral>Well stop distracting me then. I'm meant to be guarding this sacred statue from the temple of Marimbo.");
+def_int $op = ~p_choice3("Where is the temple of Marimbo?", 1, "What is the statue of?", 2, "I'll be back later.", 3);
+if ($op = 1) {
+    ~chatplayer("<p,quiz>Where is the temple of Marimbo?");
+    ~chatnpc("<p,neutral>You're not from around here are you?");
+    ~chatplayer("<p,neutral>Actually, I'm not. I'm a visitor from foreign lands.");
+    ~chatnpc("<p,neutral>Very well. The temple is to the east of the village.");
+} else if ($op = 2) {
+    ~chatplayer("<p,quiz>What is the statue of?");
+    ~chatnpc("<p,angry>It's of Marimbo, you cretin!");
+} else {
+    ~chatplayer("<p,neutral>I'll be back later.");
+    ~chatnpc("<p,neutral>I wouldn't count on it.");
+    ~chatplayer("<p,quiz>What!?");
+    ~chatnpc("<p,neutral>Oh, nothing.");
+}
+
+// --- Awowogei's Advisers (Uwogo & Muruwoi) & Elder Guards ---
+
+[opnpc1,mm_uwogo]
+if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+    ~mm_monkeyspeak;
+    ~mesbox("You will need an amulet of monkey speak to talk to him.");
+    return;
+}
+if (~mm_wearing_greegree = false) {
+    ~chatnpc("<p,angry>Guards! A human has entered the throne room!");
+    return;
+}
+~chatplayer("<p,neutral>Good day, Uwogo.");
+~chatnpc("<p,angry>Get away from me, you foul commoner!");
+
+[opnpc1,mm_murowoi]
+if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+    ~mm_monkeyspeak;
+    ~mesbox("You will need an amulet of monkey speak to talk to him.");
+    return;
+}
+if (~mm_wearing_greegree = false) {
+    ~chatnpc("<p,angry>Guards! A human has entered the throne room!");
+    return;
+}
+~chatplayer("<p,neutral>Good day, Muruwoi.");
+~chatnpc("<p,neutral>Good day, visitor. You should speak to Awowogei.");
+
+[opnpc1,mm_elder_guard_1]
+if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+    ~wave3b_mm_no_amulet_male;
+    return;
+}
+if (~mm_wearing_greegree = false) {
+    ~chatnpc("<p,angry>Grr... A human! You shall not pass!");
+    return;
+}
+if (random(2) = 0) {
+    ~chatnpc("<p,angry>Grr ... Get out of my way...");
+} else {
+    ~chatnpc("<p,angry>Move!");
+}
+
+[opnpc1,mm_elder_guard_2]
+if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+    ~wave3b_mm_no_amulet_male;
+    return;
+}
+if (~mm_wearing_greegree = false) {
+    ~chatnpc("<p,angry>Grr... A human! You shall not pass!");
+    return;
+}
+~chatnpc("<p,quiz>Grrr ... What do you want?");
+if (coordz(coord) > add(coordz(npc_coord), 1)) {
+    ~chatplayer("<p,neutral>I would like to leave now.");
+    ~chatnpc("<p,neutral>As you wish.");
+    if_close;
+    p_teleport(movecoord(coord, 0, 0, -3));
+    return;
+}
+if (%mm_kruk = ^kruk_spoken) {
+    ~chatplayer("<p,neutral>I must speak with Awowogei again.");
+    ~chatnpc("<p,neutral>As you wish.");
+    if_close;
+    p_teleport(movecoord(npc_coord, 1, 0, 2));
+    return;
+}
+if (%mm_garkor = ^garkor_seek_alliance) {
+    ~chatplayer("<p,neutral>I'd like to speak with Awowogei, please.");
+    ~chatnpc("<p,neutral>Only the Captain of the Monkey Guard or those he authorises may enter this building. You will need his permission to enter.");
+    ~chatplayer("<p,quiz>Who is the Captain of the Monkey Guard?");
+    if (%mm_elder_guard < ^elder_guard_spoken) {
+        %mm_elder_guard = ^elder_guard_spoken;
+    }
+    ~chatnpc("<p,neutral>He goes by the name of Kruk.");
+    return;
+}
+~chatplayer("<p,neutral>Oh nothing ... I'm just passing by.");
+
+// --- Sleeping Monkey, Monkey Child, Monkey's Uncle, Monkey's Aunt ---
+
+[opnpc1,mm_sleeping_monkey_guard]
+~mesbox("The monkey looks a little too sleepy to talk to.");
+
+[opnpc1,mm_monkey_child]
+if (%mm_monkey_child = ^mm_not_started) {
+    ~chatplayer("<p,neutral>Hello there little monkey.");
+} else if (%mm_monkey_child = ^monkey_child_spoke) {
+    ~chatplayer("<p,neutral>Hello again little monkey.");
+}
+if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+    ~wave3b_mm_no_amulet_male;
+    return;
+}
+if (%mm_monkey_child = ^mm_not_started) {
+    ~chatnpc("<p,neutral>Hello big-big. Aunty told me not to talk to strangers.");
+    ~chatplayer("<p,shifty>Oh I'm not a stranger...");
+    %mm_monkey_child = ^monkey_child_spoke;
+    ~chatnpc("<p,neutral>You look strange to me!");
+} else if (%mm_monkey_child = ^monkey_child_spoke) {
+    ~chatnpc("<p,neutral>You're strange! Go away!");
+    ~chatplayer("<p,neutral>I'm not a stranger...!");
+    ~chatnpc("<p,quiz>Then what are you?");
+    %mm_monkey_child = ^monkey_child_asked_who;
+    @wave3b_mm_child_who;
+} else if (%mm_monkey_child = ^monkey_child_asked_who) {
+    ~chatnpc("<p,quiz>You never said what you were!");
+    @wave3b_mm_child_who;
+} else if (%mm_monkey_child = ^monkey_child_told_uncle) {
+    ~chatnpc("<p,neutral>You look a lot bigger than last time, Uncle!");
+    ~chatplayer("<p,shifty>I've been ... eating more bananas... just like you should be!");
+    ~chatnpc("<p,bored>I'm bored.");
+    ~chatplayer("<p,quiz>Why are you bored?");
+    %mm_monkey_child = ^monkey_child_learned_toy;
+    ~chatnpc("<p,neutral>Aunty told me to pick loads of bananas. She said if I got bananas, she'd give me a new toy!");
+    @wave3b_mm_child_toy_choice;
+} else if (%mm_monkey_child = ^monkey_child_learned_toy) {
+    @wave3b_mm_child_toy_choice;
+} else if (%mm_monkey_child = ^monkey_child_finding_bananas) {
+    ~chatnpc("<p,quiz>Did you get any bananas, Uncle?");
+    if (inv_total(inv, banana) = 0) {
+        ~chatplayer("<p,neutral>No, not yet. I'm still trying to get them.");
+        return;
+    }
+    ~chatplayer("<p,neutral>Yes, I have some here.");
+    if (inv_total(inv, banana) > 4) {
+        ~chatnpc("<p,happy>Wow that's a lot of bananas! Are there twenty?");
+        ~chatplayer("<p,shifty>Yes, of course there are.");
+        inv_del(inv, banana, ^max_32bit_int);
+        %mm_monkey_child = ^monkey_child_given_bananas;
+        %mm_monkey_child_waiting_for_talisman = ^true;
+        ~objbox(banana, "You give the monkey child your bananas.", 250, 0, 0);
+        ~chatnpc("<p,happy>Aunty will be so happy!");
+    } else {
+        ~chatnpc("<p,sad>That doesn't look like 20 bananas Uncle! Aunty will be so angry with me!");
+        ~chatplayer("<p,neutral>Don't worry, I'll get some more.");
+    }
+} else if (%mm_monkey_child = ^monkey_child_given_bananas) {
+    ~chatplayer("<p,quiz>Has Aunty given you the toy yet?");
+    ~chatnpc("<p,happy>Yeah - it's really neat!");
+    ~chatplayer("<p,quiz>Can I borrow it now then?");
+    ~chatnpc("<p,neutral>But I only just got it!");
+    ~chatplayer("<p,quiz>Please?");
+    ~chatnpc("<p,neutral>Ok then...");
+    if (inv_freespace(inv) = 0) {
+        mes("You don't have enough inventory space.");
+        return;
+    }
+    %mm_monkey_child = ^monkey_child_received_talisman;
+    %mm_monkey_child_waiting_for_talisman = ^true;
+    inv_add(inv, mm_monkey_talisman, 1);
+    ~objbox(mm_monkey_talisman, "The monkey child gives you some kind of talisman.", 250, 0, 0);
+} else if (%mm_monkey_child = ^monkey_child_received_talisman) {
+    def_int $op = ~p_choice2("How are you today?", 1, "I've lost that toy you gave me...", 2);
+    if ($op = 1) {
+        ~chatplayer("<p,quiz>How are you today?");
+        if (%mm_monkey_child_waiting_for_talisman = ^false) {
+            ~chatnpc("<p,happy>I'm good, uncle!");
+            return;
+        }
+        ~chatnpc("<p,neutral>I'm good, uncle! I'd quite like my toy back now...");
+    } else {
+        ~chatplayer("<p,shifty>I've lost that toy you gave me...");
+        ~chatnpc("<p,sad>You lost it!? What am I going to play with now?");
+        %mm_monkey_child = ^monkey_child_lost_toy;
+        mes("The monkey child begins to cry...");
+    }
+} else {
+    ~chatnpc("<p,neutral>I'm feeling a bit better now...");
+    ~chatplayer("<p,quiz>It's good to see you've cheered up then.");
+    ~chatnpc("<p,happy>Yes - Aunty gave me a new toy!");
+    def_int $op = ~p_choice2("That's really sweet of her!", 1, "Wow - can I borrow it?", 2);
+    if ($op = 1) {
+        ~chatplayer("<p,shifty>That's really sweet of her!");
+        return;
+    }
+    ~chatplayer("<p,quiz>Wow - can I borrow it?");
+    ~chatnpc("<p,neutral>Only if you promise to give it back...");
+    def_int $prom = ~p_choice2("Ok, I promise!", 1, "Actually, I don't really need it.", 2);
+    if ($prom = 2) {
+        ~chatplayer("<p,neutral>Actually, I don't really need it.");
+        return;
+    }
+    if (inv_freespace(inv) = 0) {
+        mes("You don't have enough inventory space.");
+        return;
+    }
+    ~chatplayer("<p,neutral>Ok, I promise!");
+    %mm_monkey_child = ^monkey_child_received_talisman;
+    %mm_monkey_child_waiting_for_talisman = ^true;
+    inv_add(inv, mm_monkey_talisman, 1);
+    ~objbox(mm_monkey_talisman, "The monkey child gives you some kind of talisman.", 250, 0, 0);
+}
+
+[label,wave3b_mm_child_who]
+def_int $op = ~p_choice4("I'm a monkey's brother!", 1, "I knew your sister's mother!", 2, "I'm just a monkey lover!", 3, "Well I'll be a monkey's uncle!", 4);
+if ($op = 1) {
+    ~chatplayer("<p,happy>I'm a monkey's brother!");
+    ~chatnpc("<p,neutral>Ook! But I don't have any brothers!");
+} else if ($op = 2) {
+    ~chatplayer("<p,happy>I knew your sister's mother!");
+    ~chatnpc("<p,neutral>But I don't have any sisters! Ook Ook!");
+} else if ($op = 3) {
+    ~chatplayer("<p,happy>I'm just a monkey lover!");
+    ~chatnpc("<p,neutral>Aunty told me not to talk to monkey lovers! Ook!");
+} else {
+    ~chatplayer("<p,happy>Well I'll be a monkey's uncle!");
+    anim(emote_laugh, 0);
+    %mm_monkey_child = ^monkey_child_told_uncle;
+    ~chatnpc("<p,neutral>Uh ah! You do look like my uncle!");
+}
+
+[label,wave3b_mm_child_toy_choice]
+def_int $op = ~p_choice2("What kind of toy did Aunty say she'd give you?", 1, "How many bananas did Aunty want?", 2);
+if ($op = 1) {
+    ~chatplayer("<p,quiz>What kind of toy did Aunty say she'd give you?");
+    ~chatnpc("<p,happy>She said it would be something from the magic shop!");
+} else {
+    ~chatplayer("<p,quiz>How many bananas did Aunty want?");
+    ~chatnpc("<p,happy>Twenty! But I can't count! It's very mean of her, isn't it Uncle?");
+    ~chatplayer("<p,shifty>Yes, very mean ... do you want me to get the bananas for you?");
+    ~chatnpc("<p,happy>Ok! Ook Ook!");
+    ~chatplayer("<p,shifty>But only if you promise to let me borrow your toy...");
+    %mm_monkey_child = ^monkey_child_finding_bananas;
+    ~chatnpc("<p,happy>Ok Uncle!");
+}
+
+[opnpc1,mm_monkeys_uncle]
+if (~mm_wearing_greegree = false) {
+    if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+        ~mm_monkeyspeak;
+    } else {
+        ~chatnpc("<p,angry>Guards! A human!");
+    }
+    return;
+}
+if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+    ~wave3b_mm_no_amulet_male;
+    return;
+}
+~chatnpc("<p,quiz>What are you doing in my house?");
+~chatplayer("<p,neutral>I'm just passing through!");
+~chatnpc("<p,neutral>Well I don't give a monkey's uncle!");
+
+[opnpc1,mm_monkeys_aunt]
+if (~mm_wearing_greegree = false) {
+    if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+        ~chatnpcnoturn("<p,neutral><~monkeyspeak_text>");
+    } else {
+        ~chatnpcnoturn("<p,angry>Guards! Here's a human!");
+    }
+    return;
+}
+if (inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
+    ~chatnpcnoturn("<p,neutral><~monkeyspeak_text>");
+    ~mesbox("You cannot understand what she is saying.");
+    return;
+}
+~chatnpcnoturn("<p,neutral>Hello! What's a monkey like you doing here?");
+~chatplayer("<p,neutral>I'm just passing through actually.");
+~chatnpcnoturn("<p,neutral>Fair enough then.");
+
+// --- Bonzara (Mysterious Dungeon Priest, m37_154) ---
+
+[opnpc1,mm_bonzara]
+~chatnpc("<p,quiz>It looks like you're trying to escape. Would you like some help?");
+def_int $op = ~p_choice2("Yes", 1, "No", 2);
+if ($op = 1) {
+    ~chatplayer("<p,confused>I ... uh ... yes.");
+    ~chatnpc("<p,neutral>Right you are.");
+    if_close;
+    sound_synth(teleport_all, 1, 0);
+    anim(human_castteleport, 0);
+    spotanim_pl(teleport_casting, 92, 0);
+    p_delay(3);
+    p_teleport(map_findsquare(0_42_43_24_32, 0, 7, ^map_findsquare_lineofwalk));
+    anim(null, 0);
+} else {
+    ~chatplayer("<p,confused>No thank you. Who are you by the way?");
+    ~chatnpc("<p,neutral>Never mind that child. You should worry more about who you are and the nature of the forces that have driven you here.");
+    ~chatplayer("<p,confused>I'll ... keep that in mind, thanks.");
+    ~chatnpc("<p,neutral>We WILL meet again, <displayname()>.");
+    ~chatplayer("<p,confused>Ok...");
+}
+
+// --- Monkey Minder (Ardougne Zoo, m40_51) ---
+
+[apnpc1,mm_monkey_minder]
+if (npc_range(coord) > 5) {
+    p_aprange(5);
+    return;
+}
+@wave3b_mm_monkey_minder_talk;
+
+[opnpc1,mm_monkey_minder]
+@wave3b_mm_monkey_minder_talk;
+
+[label,wave3b_mm_monkey_minder_talk]
+if (inzone(0_40_51_38_10, 0_40_51_40_13, coord) = true | inzone(0_40_51_38_12, 0_40_51_40_14, coord) = true | inzone(0_40_51_40_12, 0_40_51_44_18, coord) = true | inzone(0_40_51_45_12, 0_40_51_46_17, coord) = true) {
+    if (~mm_wearing_greegree = true) {
+        if (random(2) = 0) {
+            ~chatnpc("<p,angry>Stop hassling me!");
+        } else {
+            ~chatnpc("<p,angry>Be quiet, you monkey!");
+        }
+        return;
+    }
+    ~chatnpc("<p,shock>My word - what are you doing in there?");
+    ~chatplayer("<p,neutral>I ... er ... I don't know! One minute I was asleep, and the next minute I was here surrounded by monkeys!");
+    ~chatnpc("<p,neutral>Well, don't worry. We'll have you out of there shortly.");
+    if_close;
+    p_delay(2);
+    p_telejump(map_findsquare(npc_coord, 1, 5, ^map_findsquare_lineofwalk));
+    ~chatplayer("<p,neutral>Thank you.");
+    ~chatnpc("<p,neutral>No problem.");
+    return;
+}
+if (~mm_wearing_greegree = true) {
+    ~chatplayer("<p,neutral>Ook Ook!");
+    if (inv_total(worn, mm_monkey_greegree_for_normal_monkey) = 0) {
+        ~chatnpc("<p,angry>I don't know what kind of monkey you think you are, but you're not getting anywhere near my monkeys!");
+        anim(human_spear_spike, 0);
+        return;
+    }
+    ~chatnpc("<p,neutral>Why do you monkeys keep trying to escape? Good thing I've caught you before you got away, you little scoundrel.");
+    ~chatplayer("<p,neutral>Ook!");
+    ~chatnpc("<p,neutral>Let's put you back in your cage where you belong...");
+    ~chatplayer("<p,neutral>Ok!");
+    ~chatnpc("<p,shock>What??");
+    ~chatplayer("<p,shifty>Err ... Ook?");
+    ~chatnpc("<p,confused>I must be imagining things ... monkeys can't talk.");
+    if_close;
+    p_delay(2);
+    p_telejump(0_40_51_44_17);
+    return;
+}
+if (%mm_monkey_minder = 0) {
+    ~chatplayer("<p,neutral>Hello there.");
+    ~chatnpc("<p,neutral>Hello, <text_gender("sir", "madam")>.");
+    ~chatplayer("<p,neutral>I haven't seen Monkey Minders here before...");
+    ~chatnpc("<p,neutral>Yes, you wouldn't have. We have newly been posted here.");
+    ~chatplayer("<p,quiz>But why do we need Monkey Minders?");
+    ~chatnpc("<p,neutral>It's entirely necessary: just take a look at the monkeys. They've been multiplying out of control!");
+    ~chatnpc("<p,neutral>Every time we turn our backs another one of them tries to break free. It's almost as if they're plotting to escape!");
+    %mm_monkey_minder = 1;
+}
+def_int $op;
+if (%mm_awowogei = ^awowogei_sent_mission) {
+    $op = ~p_choice4("Why have the monkeys been multiplying?", 1, "What are you going to do about the monkeys?", 2, "Try to convince the minder to let the monkeys escape...", 3, "Ask the minder for a monkey...", 4);
+} else {
+    $op = ~p_choice2("Why have the monkeys been multiplying?", 1, "What are you going to do about the monkeys?", 2);
+}
+if ($op = 1) {
+    ~chatplayer("<p,quiz>Why have the monkeys been multiplying?");
+    ~chatnpc("<p,neutral>We just don't know. Perhaps it's the weather. Perhaps it's something in the food. Perhaps it's just that time of year.");
+    ~chatnpc("<p,neutral>Your guess is as good as ours.");
+} else if ($op = 2) {
+    ~chatplayer("<p,quiz>What are you going to do about the monkeys?");
+    ~chatnpc("<p,neutral>We're going to post enough men here to be able to contain the monkeys in case they manage to escape.");
+    ~chatplayer("<p,quiz>Is that very likely?");
+    ~chatnpc("<p,quiz>Stranger things have happened in Ardougne.");
+} else if ($op = 3) {
+    ~chatplayer("<p,quiz>Don't you think this is all a bit cruel?");
+    ~chatnpc("<p,quiz>What do you mean?");
+    ~chatplayer("<p,neutral>Keeping so many monkeys locked up in that crowded pen. I bet they dream of being back in the jungle...");
+    ~chatplayer("<p,quiz>Don't you ever dream?");
+    ~chatnpc("<p,neutral>I ... er ... used to dream to be a Monkey Minder when I was young boy...");
+    ~chatplayer("<p,neutral>And look at you now ... all grown up having achieved your dreams! Would you deny me my dreams? Would you deny a monkey its dreams?");
+    ~chatnpc("<p,neutral>Er, look, stop wasting my time.");
+    ~chatplayer("<p,neutral>I - ");
+    ~chatnpc("<p,angry>Leave me alone now. Some of us have work to do.");
+} else {
+    ~chatplayer("<p,neutral>I've just thought of a way to solve your little monkey problem...");
+    ~chatnpc("<p,quiz>Oh, what's that then?");
+    ~chatplayer("<p,neutral>Well, you have too many monkeys, don't you?");
+    ~chatnpc("<p,neutral>Yes...");
+    ~chatplayer("<p,neutral>Well, you could give away your monkeys to people who would look after them. You could even start with me!");
+    ~chatnpc("<p,neutral>I'm sorry, I don't think I'm allowed to do that. I've just been ordered to not let any monkeys escape.");
+}

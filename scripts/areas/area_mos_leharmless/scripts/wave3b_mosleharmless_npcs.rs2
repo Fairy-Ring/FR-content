@@ -1,0 +1,292 @@
+// Wave 3B: Mos Le'Harmless & Braindeath Island (plus pirate_irate_gardener) Talk-to dialogue (revision 377).
+// UNKNOWN: Period verbatim ambient lines for Mos Le'Harmless townsfolk, militia, and Braindeath brewery workers
+// do not survive in full; dialogue matches Rum Deal / Cabin Fever (May 2006) tone and Book o' piracy translation rules.
+// CANDIDATE: Book o' piracy (fever_piracy_book) check matches mos_leharmless_shops.rs2.
+
+// --- Falador Park Gardener (Pirate's Treasure NPC id 1217, bucketed here in manifest) ---
+
+[opnpc1,pirate_irate_gardener]
+// UNKNOWN: Ambient Talk-to line for Falador Park Gardener.
+~chatnpc("<p,angry>Oi! Keep your boots off my flowerbeds! I've spent all morning tending these blooms!");
+~chatplayer("<p,neutral>Sorry, I'm just admiring the park.");
+~chatnpc("<p,neutral>Hmph. Admire from the path then, and don't go waving a spade around here neither.");
+
+// --- Braindeath Island: 50% Luke, Zombie Protesters, Zombie Swabs, Brewers ---
+
+[opnpc1,deal_50luke]
+// CANDIDATE: 50% Luke guards the northern path on Braindeath Island (see deal_travel.rs2).
+if (%deal_quest >= ^deal_complete) {
+    ~chatnpc("<p,bored>Arr, the 'rum' be flowin' again and I'm still stuck watchin' this blasted gate. Move along, landlubber.");
+    return;
+}
+~chatnpc("<p,angry>Ye'll have te do better than just wanderin' up here, landlubber! Nobody gets past 50% Luke to the volcano lake!");
+~chatplayer("<p,quiz>Why do they call you 50% Luke?");
+~chatnpc("<p,angry>Take a good look at me, <text_gender("lad", "lass")>, and guess! Now shove off before I make ye 50% shorter!");
+
+[opnpc1,deal_zombie_protester_1] @wave3b_deal_protester_talk;
+[opnpc1,deal_zombie_protester_2] @wave3b_deal_protester_talk;
+[opnpc1,deal_zombie_protester_3] @wave3b_deal_protester_talk;
+[opnpc1,deal_zombie_protester_4] @wave3b_deal_protester_talk;
+[opnpc1,deal_zombie_protester_5] @wave3b_deal_protester_talk;
+[opnpc1,deal_zombie_protester_6] @wave3b_deal_protester_talk;
+
+[label,wave3b_deal_protester_talk]
+if (%deal_quest >= ^deal_complete) {
+    def_int $after = random(3);
+    if ($after = 0) {
+        ~chatnpc("<p,drunk>Uuurgh... me head... that last batch of 'rum' really packed a wallop...");
+    } else if ($after = 1) {
+        ~chatnpc("<p,drunk>Hic! Alright, alright, we got our 'rum'... just let me lie down a bit...");
+    } else {
+        ~chatnpc("<p,neutral>Still don't trust Captain Braindeath, mind ye, but at least the taps ain't dry no more.");
+    }
+    return;
+}
+def_int $roll = random(4);
+if ($roll = 0) {
+    ~chatnpc("<p,angry>Whadda we want? 'Rum'! When do we want it? Now!");
+} else if ($roll = 1) {
+    ~chatnpc("<p,angry>No 'rum', no peace! Down with Captain Braindeath and his fancy brewery!");
+} else if ($roll = 2) {
+    ~chatnpc("<p,angry>I didn't drag meself up from Davy Jones' locker just to go thirsty! Give us our 'rum'!");
+} else {
+    ~chatnpc("<p,angry>We're stickin' it to 'The Man'! Talk to Cap'n Donnie if ye've got any 'rum' fer us!");
+}
+
+[opnpc1,deal_pirate_a] @wave3b_deal_swab_talk;
+[opnpc1,deal_pirate_b] @wave3b_deal_swab_talk;
+[opnpc1,deal_pirate_c] @wave3b_deal_swab_talk;
+[opnpc1,deal_pirate_d] @wave3b_deal_swab_talk;
+[opnpc1,deal_pirate_e] @wave3b_deal_swab_talk;
+[opnpc1,deal_pirate_f] @wave3b_deal_swab_talk;
+
+[label,wave3b_deal_swab_talk]
+def_int $roll = random(4);
+if ($roll = 0) {
+    ~chatnpc("<p,angry>Arrr! Watch where yer steppin', breathin' type! I could keelhaul ye with one hand tied behind me back... if I still had both hands!");
+} else if ($roll = 1) {
+    ~chatnpc("<p,neutral>Standin' around waitin' fer 'rum' is thirsty work, even when ye ain't got much of a throat left.");
+} else if ($roll = 2) {
+    ~chatnpc("<p,angry>Don't look at me funny, landlubber! I might be a bit rotten round the edges, but I still pack a mean cutlass!");
+} else {
+    ~chatnpc("<p,bored>If Captain Braindeath doesn't get that distillery runnin' soon, we'll be marchin' right through his front doors!");
+}
+
+[opnpc1,deal_brewer_1] @wave3b_deal_brewer_talk;
+[opnpc1,deal_brewer_2] @wave3b_deal_brewer_talk;
+[opnpc1,deal_brewer_3] @wave3b_deal_brewer_talk;
+[opnpc1,deal_brewer_4] @wave3b_deal_brewer_talk;
+[opnpc1,deal_brewer_5] @wave3b_deal_brewer_talk;
+[opnpc1,deal_brewer_6] @wave3b_deal_brewer_talk;
+[opnpc1,deal_brewer_7] @wave3b_deal_brewer_talk;
+[opnpc1,deal_brewer_8] @wave3b_deal_brewer_talk;
+
+[label,wave3b_deal_brewer_talk]
+if (%deal_quest >= ^deal_complete) {
+    def_int $done = random(3);
+    if ($done = 0) {
+        ~chatnpc("<p,happy>Cheers, <text_gender("lad", "lass")>! The vats are bubblin' nicely again now that those undead louts have quieted down.");
+    } else if ($done = 1) {
+        ~chatnpc("<p,neutral>Don't ask what goes into Braindeath 'rum'. Trust me, ye sleep better not knowin'.");
+    } else {
+        ~chatnpc("<p,happy>Another fine batch on the boil! Captain Braindeath'll be pleased.");
+    }
+    return;
+}
+def_int $roll = random(4);
+if ($roll = 0) {
+    ~chatnpc("<p,sad>The whole brewery's gone sideways! Between the protesters outside and the spiders in the cellar, we can't get a drop brewed.");
+} else if ($roll = 1) {
+    ~chatnpc("<p,scared>Stay clear of the controls if ye know what's good fer ye - the whole machine's haunted!");
+} else if ($roll = 2) {
+    ~chatnpc("<p,neutral>Speak to Captain Braindeath if ye want to lend a hand gettin' this batch finished.");
+} else {
+    ~chatnpc("<p,sad>I swear the Fever Spiders down in the basement get bigger every week. Don't go down there without Slayer gloves!");
+}
+
+// --- Mos Le'Harmless: Book o' Piracy Slang Helper ---
+
+[proc,wave3b_mos_unintelligible]
+def_int $roll = random(4);
+if ($roll = 0) {
+    ~chatnpc("<p,neutral>Arrr! Avast ye bilge-scupperin' swabbie, splice the mainbrace an' heave-to on the leeward spritsail!");
+} else if ($roll = 1) {
+    ~chatnpc("<p,quiz>Yarr? Blimey, ye careenin' lubber, keep yer deadlights off me doubloons or it's the yardarm fer ye!");
+} else if ($roll = 2) {
+    ~chatnpc("<p,laugh>Har har! Shiver me belayin' pins, pass the grog an' weigh anchor afore the squall hits!");
+} else {
+    ~chatnpc("<p,angry>Belay that, ye scurvy barnacle! Scuttle the mizzen an' swab the poop deck, savvy?");
+}
+~mesbox("You can't quite understand what they're saying. Carrying a Book o' piracy might help translate.");
+
+// --- Mos Le'Harmless Shopkeepers (with Book o' Piracy gate + Shop Choice) ---
+
+[apnpc1,fever_pirate_two_feet_charley]
+if (npc_range(coord) > 2) {
+    p_aprange(2);
+    return;
+}
+@wave3b_fever_charley_talk;
+
+[opnpc1,fever_pirate_two_feet_charley]
+@wave3b_fever_charley_talk;
+
+[label,wave3b_fever_charley_talk]
+if (inv_total(inv, fever_piracy_book) = 0) {
+    ~wave3b_mos_unintelligible;
+    return;
+}
+~chatnpc("<p,happy>Ahoy there, <text_gender("matey", "lass")>! Two Feet Charley's the name, and fresh fish is my game! Care to browse my catch?");
+def_int $op = ~p_choice2("Yes, let's see what fish you have.", 1, "No thanks, maybe later.", 2);
+if ($op = 1) {
+    ~openshop(charleyshop, 600, 1000, 20, "Two Feet Charley's Fish Shop.");
+} else {
+    ~chatplayer("<p,neutral>No thanks, maybe later.");
+    ~chatnpc("<p,neutral>Suit yerself! Come back when yer belly starts rumblin'.");
+}
+
+[opnpc1,fever_smithing_smith]
+if (inv_total(inv, fever_piracy_book) = 0) {
+    ~wave3b_mos_unintelligible;
+    return;
+}
+~chatnpc("<p,neutral>Ahoy! Need a sharp blade or a sturdy bit of ironwork? Smithing Smith has ye covered.");
+def_int $op = ~p_choice2("Let's see your wares.", 1, "Not right now, thanks.", 2);
+if ($op = 1) {
+    ~openshop(smithsshop, 600, 1000, 20, "Smithing Smith's Shop.");
+} else {
+    ~chatplayer("<p,neutral>Not right now, thanks.");
+    ~chatnpc("<p,neutral>Fair winds to ye then.");
+}
+
+[apnpc1,fever_harpoon_joe]
+if (npc_range(coord) > 2) {
+    p_aprange(2);
+    return;
+}
+@wave3b_fever_joe_talk;
+
+[opnpc1,fever_harpoon_joe]
+@wave3b_fever_joe_talk;
+
+[label,wave3b_fever_joe_talk]
+if (inv_total(inv, fever_piracy_book) = 0) {
+    ~wave3b_mos_unintelligible;
+    return;
+}
+~chatnpc("<p,happy>Welcome to Harpoon Joe's House of 'Rum'! Finest brew on Mos Le'Harmless - don't listen to a word Mama says across the way! Want a drink?");
+def_int $op = ~p_choice2("Sure, show me what you're serving.", 1, "I'm fine for now, thanks.", 2);
+if ($op = 1) {
+    ~openshop(joeshop, 600, 1000, 20, "Harpoon Joe's House of 'Rum'.");
+} else {
+    ~chatplayer("<p,neutral>I'm fine for now, thanks.");
+    ~chatnpc("<p,neutral>Aye, well me bar's always open when yer throat gets parched.");
+}
+
+[apnpc1,fever_mama_la_fiette]
+if (npc_range(coord) > 2) {
+    p_aprange(2);
+    return;
+}
+@wave3b_fever_mama_talk;
+
+[opnpc1,fever_mama_la_fiette]
+@wave3b_fever_mama_talk;
+
+[label,wave3b_fever_mama_talk]
+if (inv_total(inv, fever_piracy_book) = 0) {
+    ~wave3b_mos_unintelligible;
+    return;
+}
+~chatnpc("<p,happy>Welcome to The Other Inn, <text_gender("lad", "lass")>! If ye want proper hospitality instead of Joe's watered-down swill, ye came to the right place. Fancy a drink?");
+def_int $op = ~p_choice2("Yes, let's see what you have.", 1, "No thanks.", 2);
+if ($op = 1) {
+    ~openshop(joeshop, 600, 1000, 20, "The Other Inn.");
+} else {
+    ~chatplayer("<p,neutral>No thanks.");
+    ~chatnpc("<p,neutral>Come back anytime, dearie.");
+}
+
+[apnpc1,fever_dodgy_mike]
+if (npc_range(coord) > 2) {
+    p_aprange(2);
+    return;
+}
+@wave3b_fever_mike_talk;
+
+[opnpc1,fever_dodgy_mike]
+@wave3b_fever_mike_talk;
+
+[label,wave3b_fever_mike_talk]
+if (inv_total(inv, fever_piracy_book) = 0) {
+    ~wave3b_mos_unintelligible;
+    return;
+}
+~chatnpc("<p,shifty>Psst! Lookin' to dress like a proper pirate? Dodgy Mike's got the finest second-hand threads on the island - barely a cutlass hole in 'em!");
+def_int $op = ~p_choice2("Show me your clothing.", 1, "No thanks, Mike.", 2);
+if ($op = 1) {
+    ~openshop(mikeshop, 600, 1000, 20, "Dodgy Mike's Second Hand Clothing.");
+} else {
+    ~chatplayer("<p,neutral>No thanks, Mike.");
+    ~chatnpc("<p,shifty>Suit yerself! No questions asked if ye change yer mind.");
+}
+
+// --- Mos Le'Harmless Townsfolk Pirates (01..10) ---
+
+[opnpc1,fever_pirate_island_01] @wave3b_mos_town_pirate;
+[opnpc1,fever_pirate_island_02] @wave3b_mos_town_pirate;
+[opnpc1,fever_pirate_island_03] @wave3b_mos_town_pirate;
+[opnpc1,fever_pirate_island_04] @wave3b_mos_town_pirate;
+[opnpc1,fever_pirate_island_05] @wave3b_mos_town_pirate;
+[opnpc1,fever_pirate_island_06] @wave3b_mos_town_pirate;
+[opnpc1,fever_pirate_island_07] @wave3b_mos_town_pirate;
+[opnpc1,fever_pirate_island_08] @wave3b_mos_town_pirate;
+[opnpc1,fever_pirate_island_09] @wave3b_mos_town_pirate;
+[opnpc1,fever_pirate_island_10] @wave3b_mos_town_pirate;
+
+[label,wave3b_mos_town_pirate]
+if (inv_total(inv, fever_piracy_book) = 0) {
+    ~wave3b_mos_unintelligible;
+    return;
+}
+def_int $roll = random(5);
+if ($roll = 0) {
+    ~chatnpc("<p,happy>Ahoy, <text_gender("matey", "lass")>! Welcome to Mos Le'Harmless - the finest pirate haven on the seven seas!");
+} else if ($roll = 1) {
+    ~chatnpc("<p,neutral>Heard ye sailed in with Bill Teach on the Adventurous. Takes real nerve to brave those cannonballs!");
+} else if ($roll = 2) {
+    ~chatnpc("<p,drunk>Can't decide whether to drink at Harpoon Joe's or Mama's tonight... reckon I'll just visit both!");
+} else if ($roll = 3) {
+    ~chatnpc("<p,shifty>Keep yer wits about ye if ye head past the north wall. The jungle out there is crawlin' with horrors.");
+} else {
+    ~chatnpc("<p,neutral>It's mostly harmless inside the town walls, long as ye mind yer own business and keep yer hand off another pirate's rum.");
+}
+
+// --- Mos Le'Harmless Militia Pirates (01..10, guarding the north palisade) ---
+
+[opnpc1,fever_pirate_millitia_01] @wave3b_mos_militia_pirate;
+[opnpc1,fever_pirate_millitia_02] @wave3b_mos_militia_pirate;
+[opnpc1,fever_pirate_millitia_03] @wave3b_mos_militia_pirate;
+[opnpc1,fever_pirate_millitia_04] @wave3b_mos_militia_pirate;
+[opnpc1,fever_pirate_millitia_05] @wave3b_mos_militia_pirate;
+[opnpc1,fever_pirate_millitia_06] @wave3b_mos_militia_pirate;
+[opnpc1,fever_pirate_millitia_07] @wave3b_mos_militia_pirate;
+[opnpc1,fever_pirate_millitia_08] @wave3b_mos_militia_pirate;
+[opnpc1,fever_pirate_millitia_09] @wave3b_mos_militia_pirate;
+[opnpc1,fever_pirate_millitia_10] @wave3b_mos_militia_pirate;
+
+[label,wave3b_mos_militia_pirate]
+if (inv_total(inv, fever_piracy_book) = 0) {
+    ~wave3b_mos_unintelligible;
+    return;
+}
+def_int $roll = random(4);
+if ($roll = 0) {
+    ~chatnpc("<p,angry>Keep yer eyes peeled! We're watchin' the jungle line to make sure none of those horrors slip into town.");
+} else if ($roll = 1) {
+    ~chatnpc("<p,neutral>If yer headin' outside the palisade, bring good armour and a sharp blade. The Jungle Horrors don't take kindly to visitors.");
+} else if ($roll = 2) {
+    ~chatnpc("<p,bored>Militia watch duty... all the danger of a sea battle and none of the plunder.");
+} else {
+    ~chatnpc("<p,neutral>Move along, <text_gender("matey", "lass")>. Don't distract a pirate on watch duty.");
+}

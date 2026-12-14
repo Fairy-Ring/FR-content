@@ -1,0 +1,111 @@
+// Wave 3B: H.A.M. Hideout Talk-to NPC dialogue (revision 377).
+// UNKNOWN: Period verbatim ambient lines for H.A.M. guards, members, and Jimmy the Chisel
+// do not survive in full; tone matches Johanhus Ulsbrecht (osf_johanhus.rs2) and Lost Tribe era (May 2006).
+
+[proc,wave3b_ham_robe_count]()(int)
+def_int $count = 0;
+if (inv_total(worn, ham_hood) > 0) $count = add($count, 1);
+if (inv_total(worn, ham_shirt) > 0) $count = add($count, 1);
+if (inv_total(worn, ham_robe) > 0) $count = add($count, 1);
+if (inv_total(worn, ham_cloak) > 0) $count = add($count, 1);
+if (inv_total(worn, ham_badge) > 0) $count = add($count, 1);
+if (inv_total(worn, ham_gloves) > 0) $count = add($count, 1);
+if (inv_total(worn, ham_boots) > 0) $count = add($count, 1);
+return($count);
+
+// --- H.A.M. Guards ---
+
+[opnpc1,favour_guard_male_no_beard] @wave3b_ham_guard_talk;
+[opnpc1,favour_guard_male_bearded] @wave3b_ham_guard_talk;
+[opnpc1,favour_guard_long_beard] @wave3b_ham_guard_talk;
+
+[label,wave3b_ham_guard_talk]
+if (~wave3b_ham_robe_count >= 2) {
+    def_int $roll = random(3);
+    if ($roll = 0) {
+        ~chatnpc("<p,neutral>Greetings, <text_gender("brother", "sister")>. Stay vigilant - monsters could be lurking anywhere.");
+    } else if ($roll = 1) {
+        ~chatnpc("<p,happy>Good to see another proud member of Humans Against Monsters down here!");
+    } else {
+        ~chatnpc("<p,neutral>All quiet in the hideout, <text_gender("brother", "sister")>. Johanhus will be pleased.");
+    }
+    return;
+}
+def_int $susp = random(3);
+if ($susp = 0) {
+    ~chatnpc("<p,angry>Hey! You're not wearing H.A.M. robes! What business do you have snooping around our hideout?");
+} else if ($susp = 1) {
+    ~chatnpc("<p,angry>Watch yourself, outsider. Only loyal members of Humans Against Monsters belong down here.");
+} else {
+    ~chatnpc("<p,shifty>I've got my eye on you. You don't look like one of us - cause any trouble and I'll toss you out!");
+}
+
+// --- H.A.M. Members (standing, floor, chair) ---
+
+[opnpc1,favour_male_ham_civilian] @wave3b_ham_member_talk;
+[opnpc1,favour_female_ham_civilian] @wave3b_ham_member_talk;
+
+[label,wave3b_ham_member_talk]
+if (~wave3b_ham_robe_count >= 2) {
+    def_int $roll = random(4);
+    if ($roll = 0) {
+        ~chatnpc("<p,happy>Welcome, fellow member! Together we will free humanity from the scourge of monsters!");
+    } else if ($roll = 1) {
+        ~chatnpc("<p,neutral>Johanhus speaks so wisely about the future of humankind. Have you heard his latest speech?");
+    } else if ($roll = 2) {
+        ~chatnpc("<p,neutral>Nice robes, <text_gender("brother", "sister")>! Pink really brings out our unity of purpose.");
+    } else {
+        ~chatnpc("<p,angry>Goblins, trolls, ogres... there are far too many monsters roaming our lands!");
+    }
+    return;
+}
+def_int $outsider = random(3);
+if ($outsider = 0) {
+    ~chatnpc("<p,angry>Who let you down here? You're not wearing our robes!");
+} else if ($outsider = 1) {
+    ~chatnpc("<p,shifty>I don't recognise you. If you're not a member of Humans Against Monsters, you shouldn't be here.");
+} else {
+    ~chatnpc("<p,neutral>Outsiders aren't welcome in the hideout. Speak to Johanhus if you're thinking of joining our cause.");
+}
+
+[opnpc1,favour_npc_floor] @wave3b_ham_seated_talk;
+[opnpc1,favour_npc_chair] @wave3b_ham_seated_talk;
+
+[label,wave3b_ham_seated_talk]
+if (~wave3b_ham_robe_count >= 2) {
+    if (random(2) = 0) {
+        ~chatnpcnoturn("<p,neutral>Shh... I'm listening to the meeting, <text_gender("brother", "sister")>. Long live H.A.M.!");
+    } else {
+        ~chatnpcnoturn("<p,happy>Welcome to the gathering! Every human voice makes our cause stronger.");
+    }
+    return;
+}
+~chatnpcnoturn("<p,angry>Hey, don't interrupt! You're not even wearing H.A.M. robes - what are you doing down here?");
+
+// --- Jimmy the Chisel (caged in H.A.M. Hideout; One Small Favour tie-in) ---
+
+[apnpc1,favour_jimmy]
+if (npc_range(coord) > 2) {
+    p_aprange(2);
+    return;
+}
+@wave3b_ham_jimmy_talk;
+
+[opnpc1,favour_jimmy]
+@wave3b_ham_jimmy_talk;
+
+[label,wave3b_ham_jimmy_talk]
+if (%onesmallfavour >= 39) {
+    ~chatnpc("<p,happy>Johanhus finally gave the word to let me go! I'll be heading straight back to Aggie as soon as these guards unlock the cage.");
+    ~chatplayer("<p,happy>Glad to hear it, Jimmy. Stay out of trouble!");
+    return;
+}
+if (%onesmallfavour >= 5) {
+    ~chatnpc("<p,sad>Hey! Are you here to get me out of this cage? These H.A.M. fanatics locked me up in here!");
+    ~chatplayer("<p,neutral>Aggie sent me to find you. I'm trying to get you released.");
+    ~chatnpc("<p,neutral>Talk to their leader, Johanhus! He's the one keeping me locked up down here.");
+    return;
+}
+~chatnpc("<p,shifty>Psst! Keep your voice down. Those H.A.M. lunatics threw me in this cage because I wouldn't join their little club.");
+~chatplayer("<p,quiz>Who are you?");
+~chatnpc("<p,sad>They call me Jimmy the Chisel. I just want to get out of here and head back to Draynor!");

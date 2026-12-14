@@ -1,0 +1,178 @@
+// Wave 3B: Kharidian Desert Talk-to NPC dialogue (revision 377).
+// UNKNOWN: Period verbatim ambient lines for Bandit Camp bandits, Bedabin fighters, Sophanem workers/priests,
+// Neferti, Nardah merchants/Zahur, and Aristarchus do not survive in full; dialogue matches Desert Treasure,
+// Icthlarin's Little Helper, Spirits of the Elid, and Enakhra's Lament era (May 2006).
+// CANDIDATE: God-item checks reuse existing saradominitem/zamorakitem obj params (see dt_eblis.rs2);
+// Neferti reuses camulet worn check (see n620_camel.rs2); Seddu and Kazemde reuse nardah_shops.rs2 shops.
+
+// --- Helper: Check worn Saradomin/Zamorak items for Bandit Camp bandits ---
+
+[proc,wave3b_bandit_god_alignment]()(int)
+def_int $slot = 0;
+def_int $size = inv_size(worn);
+while ($slot < $size) {
+    def_obj $worn = inv_getobj(worn, $slot);
+    if ($worn ! null) {
+        if (oc_param($worn, saradominitem) = ^true) {
+            return(1);
+        }
+        if (oc_param($worn, zamorakitem) = ^true) {
+            return(2);
+        }
+    }
+    $slot = add($slot, 1);
+}
+return(0);
+
+// --- Bedabin Nomad Fighter (Bedabin Camp) ---
+
+[opnpc1,bedabin_fighter]
+def_int $roll = random(4);
+if ($roll = 0) {
+    ~chatnpc("<p,neutral>Greetings, Effendi. Keep your wits about you out in the Kharidian sands.");
+} else if ($roll = 1) {
+    ~chatnpc("<p,angry>We guard the Bedabin camp against the desert bandits to the south. They know better than to test our blades.");
+} else if ($roll = 2) {
+    ~chatnpc("<p,neutral>Speak to our leader, Al Shabim, if you have business with the Bedabin, Effendi.");
+} else {
+    ~chatnpc("<p,neutral>Always carry plenty of waterskins when travelling this desert, Effendi. The heat spares no one.");
+}
+
+// --- Desert Bandit Camp Bandits (standing & seated) ---
+
+[opnpc1,fourdiamonds_sword_bandit_1] @wave3b_desert_bandit_talk(false);
+[opnpc1,fourdiamonds_sword_bandit_free] @wave3b_desert_bandit_talk(false);
+[opnpc1,fourdiamonds_sword_bandit_sitsouth] @wave3b_desert_bandit_talk(true);
+[opnpc1,fourdiamonds_sword_bandit_sitnorth] @wave3b_desert_bandit_talk(true);
+[opnpc1,fourdiamonds_sword_bandit_siteast] @wave3b_desert_bandit_talk(true);
+[opnpc1,fourdiamonds_sword_bandit_sitwest] @wave3b_desert_bandit_talk(true);
+
+[label,wave3b_desert_bandit_talk](boolean $seated)
+def_int $god = ~wave3b_bandit_god_alignment;
+if ($god = 1) {
+    if ($seated = true) {
+        ~chatnpcnoturn("<p,angry>Time to die, Saradominist filth! Get out of our camp!");
+    } else {
+        ~chatnpc("<p,angry>Time to die, Saradominist filth! Get out of our camp!");
+    }
+    return;
+}
+if ($god = 2) {
+    if ($seated = true) {
+        ~chatnpcnoturn("<p,angry>Prepare to suffer, Zamorakian scum! Your kind isn't welcome here!");
+    } else {
+        ~chatnpc("<p,angry>Prepare to suffer, Zamorakian scum! Your kind isn't welcome here!");
+    }
+    return;
+}
+def_int $roll = random(4);
+if ($seated = true) {
+    if ($roll = 0) {
+        ~chatnpcnoturn("<p,angry>Leave me to my drink, outsider. We don't like your sort around here.");
+    } else if ($roll = 1) {
+        ~chatnpcnoturn("<p,shifty>Keep moving, traveller, unless you're looking for trouble.");
+    } else if ($roll = 2) {
+        ~chatnpcnoturn("<p,angry>What are you staring at? Mind your own business!");
+    } else {
+        ~chatnpcnoturn("<p,neutral>If you're after a Bandit's brew, talk to the bartender - not me.");
+    }
+    return;
+}
+if ($roll = 0) {
+    ~chatnpc("<p,angry>Watch yourself, outsider. This camp belongs to us, and we don't take kindly to strangers.");
+} else if ($roll = 1) {
+    ~chatnpc("<p,shifty>You've got nerve wandering into the Bandit Camp. Keep your hands where I can see them.");
+} else if ($roll = 2) {
+    ~chatnpc("<p,angry>Got nothing to say to you. Move along before you lose your coin purse.");
+} else {
+    ~chatnpc("<p,neutral>Don't flash any Saradomin or Zamorak gear round here if you value your skin.");
+}
+
+// --- Sophanem: Slaves, Temple Priest Doormen, Neferti the Camel ---
+
+[opnpc1,ics_little_worker1] @wave3b_sophanem_worker_talk;
+[opnpc1,ics_little_worker2] @wave3b_sophanem_worker_talk;
+
+[label,wave3b_sophanem_worker_talk]
+if (%ics_little_var >= ^ics_little_complete) {
+    if (random(2) = 0) {
+        ~chatnpc("<p,neutral>The air feels a little lighter since the temple ceremony was saved, though the work under this sun never ends.");
+    } else {
+        ~chatnpc("<p,sad>Bless you for helping Sophanem, traveller. We still pray for an end to the plague.");
+    }
+    return;
+}
+def_int $roll = random(3);
+if ($roll = 0) {
+    ~chatnpc("<p,sad>Please... I have no time to talk. There is too much labour to be done and the desert sun is merciless.");
+} else if ($roll = 1) {
+    ~chatnpc("<p,scared>Be careful in Sophanem, stranger. The plague has brought hard times upon our city.");
+} else {
+    ~chatnpc("<p,sad>If you seek answers about the troubles here, speak to the High Priest at the temple.");
+}
+
+[opnpc1,ics_little_priestdoorman]
+if (%ics_little_var >= ^ics_little_complete) {
+    ~chatnpc("<p,happy>May Icthlarin watch over you, friend of Sophanem. You are always welcome within our temple.");
+    return;
+}
+if (random(2) = 0) {
+    ~chatnpc("<p,neutral>Peace be with you, traveller. The High Priest attends to urgent matters within the temple.");
+} else {
+    ~chatnpc("<p,sad>These are dark days for Sophanem. Tread respectfully on sacred ground.");
+}
+
+[opnpc1,neferti_the_camel]
+// CANDIDATE: Camulet enables camel speech (consistent with n620_camel.rs2).
+if (inv_total(worn, camulet) > 0) {
+    ~chatnpc("<p,happy>Oh! A human who speaks camel! Tell me, traveller, what is the world like beyond these walls?");
+    ~chatplayer("<p,happy>It's huge, Neferti - green forests, snowy mountains, bustling cities...");
+    ~chatnpc("<p,neutral>How wonderful! One day I'm going to leave Sophanem and see it all for myself!");
+    return;
+}
+~chatplayer("<p,neutral>Hello there, camel.");
+~mesbox("Neferti lets out a long, wistful snort and gazes out toward the desert horizon. You can't understand what she is saying.");
+
+// --- Nardah: Zahur, Seddu, Kazemde ---
+
+[opnpc1,elid_herbalist]
+if (%elidquest >= ^elid_complete) {
+    ~chatnpc("<p,happy>Greetings, hero! Now that our fountain flows again, my herbs and potions are thriving like never before!");
+    return;
+}
+~chatnpc("<p,neutral>Greetings, traveller. I am Zahur, Nardah's herbalist.");
+~chatplayer("<p,quiz>How is business in the desert?");
+~chatnpc("<p,sad>Difficult, with our town's fountain dried up. Fresh herbs need water, and water is worth its weight in gold around here.");
+
+[opnpc1,elid_shield_seller]
+~chatnpc("<p,happy>Welcome to Seddu's Adventurer's Store! Looking for sturdy armour to survive the Kharidian desert?");
+def_int $op = ~p_choice2("Yes, show me what you have.", 1, "No thanks, just browsing.", 2);
+if ($op = 1) {
+    ~openshop(armourshopnardah, 650, 950, 20, "Seddu's Adventurer's Store.");
+} else {
+    ~chatplayer("<p,neutral>No thanks, just browsing.");
+    ~chatnpc("<p,neutral>Come back whenever you need proper desert protection!");
+}
+
+[opnpc1,elid_general_seller]
+~chatnpc("<p,happy>Welcome to the Nardah General Store! I am Kazemde. Can I interest you in any supplies for your desert travels?");
+def_int $op = ~p_choice2("Yes, let's see your wares.", 1, "No thanks, maybe later.", 2);
+if ($op = 1) {
+    ~openshop(generalshopnardah, 400, 1300, 30, "Nardah General Store.");
+} else {
+    ~chatplayer("<p,neutral>No thanks, maybe later.");
+    ~chatnpc("<p,neutral>May your waterskins never run dry, traveller.");
+}
+
+// --- Aristarchus (Travelling Scholar from Menaphos, near Quarry) ---
+
+[opnpc1,enakh_aristarchus]
+if (%enakh_quest >= ^enakh_complete) {
+    ~chatnpc("<p,happy>Fascinating! Word travels quickly across the sands - I hear you uncovered an ancient Mahjarrat temple beneath the desert!");
+    ~chatplayer("<p,neutral>It was quite an ordeal.");
+    ~chatnpc("<p,neutral>History lives beneath every dune in the Kharidian, my friend.");
+    return;
+}
+~chatnpc("<p,neutral>Greetings, traveller. I am Aristarchus, a scholar out of Menaphos.");
+~chatplayer("<p,quiz>What brings a scholar all the way out to this part of the desert?");
+~chatnpc("<p,happy>These sands hide relics of ancient empires - from the stone quarry nearby to the forgotten temples buried beneath the dunes. There is always more to study!");
