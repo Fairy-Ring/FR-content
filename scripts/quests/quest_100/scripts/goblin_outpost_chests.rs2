@@ -1,0 +1,34 @@
+// Goblin Outpost chests (north of Falador, m46_54.jm2, revision 377).
+// VERIFIED: 377 100.loc defines goblin_outpost_chest_closed (op1=Open) and goblin_outpost_chest_open (op1=Close, op2=Search).
+// CANDIDATE: uses standard ~open_chest (human_openchest + chest_open) and ~close_chest (human_closechest + chest_close).
+// aploc handlers allow interaction across the native south railing since forceapproach=north faces the north wall.
+
+[oploc1,goblin_outpost_chest_closed]
+~open_chest(goblin_outpost_chest_open);
+
+[aploc1,goblin_outpost_chest_closed]
+if (distance(coord, loc_coord) > 1) {
+    p_aprange(1);
+    return;
+}
+~open_chest(goblin_outpost_chest_open);
+
+[oploc1,goblin_outpost_chest_open]
+~close_chest(goblin_outpost_chest_closed);
+
+[aploc1,goblin_outpost_chest_open]
+if (distance(coord, loc_coord) > 1) {
+    p_aprange(1);
+    return;
+}
+~close_chest(goblin_outpost_chest_closed);
+
+[oploc2,goblin_outpost_chest_open]
+mes("You search the chest, but find nothing.");
+
+[aploc2,goblin_outpost_chest_open]
+if (distance(coord, loc_coord) > 1) {
+    p_aprange(1);
+    return;
+}
+mes("You search the chest, but find nothing.");

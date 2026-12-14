@@ -944,6 +944,9 @@ length=2
 mapscene=0
 op1=Chop down
 op3=hidden
+category=tree
+param=next_loc_stage,treestump2
+param=ent,macro_ent_tree1
 
 [pest_tree2]
 name=Tree
@@ -956,6 +959,9 @@ length=2
 mapscene=1
 op1=Chop down
 op3=hidden
+category=tree
+param=next_loc_stage,treestump2
+param=ent,macro_ent_tree1
 
 [pest_void_knight_glow_red]
 model=pest_void_knight_glow_red

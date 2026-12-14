@@ -245,6 +245,12 @@ if (loc_coord ! ^rfd_amik_lair_portal | ~rfd_amik_in_lair(coord) = false) {
 }
 p_teleport(^rfd_amik_shrine_return);
 
+// VERIFIED: 377 m38_68.jm2 Evil Chicken's Lair exit rope (0_38_68_9_29) climbs back to Zanaris Chicken Shrine.
+[oploc1,chickenquest_chamber_exit]
+p_arrivedelay;
+~climb_ladder(^rfd_amik_shrine_return, true);
+mes("You climb up the rope.");
+
 [oploc1,hundred_varze_base]
 @rfd_amik_inspect;
 

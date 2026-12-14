@@ -7,3 +7,21 @@ p_teleport(^pest_outpost_landing);
 [opnpc1,pest_squire_ship_island]
 mes("The Squire takes you to Port Sarim.");
 p_teleport(^pest_sarim_landing);
+
+// VERIFIED: 377 m47_50.jm2 & m41_41.jm2 bridge-shifted ship gangplanks (pier L0 <-> ship deck L1).
+// CANDIDATE: crossing boards/disembarks the moored Void Knight ship without conflicting with Squire travel or lander boarding.
+[oploc1,pest_ship_sarim_on]
+p_telejump(1_47_49_33_63);
+mes("You board the ship.");
+
+[oploc1,pest_ship_sarim_off]
+p_telejump(0_47_50_33_2);
+mes("You disembark the ship.");
+
+[oploc1,pest_ship_island_on]
+p_telejump(1_41_41_38_52);
+mes("You board the ship.");
+
+[oploc1,pest_ship_island_off]
+p_telejump(0_41_41_35_52);
+mes("You disembark the ship.");

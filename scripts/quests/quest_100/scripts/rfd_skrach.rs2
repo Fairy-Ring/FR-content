@@ -194,7 +194,12 @@ if (stat_random(cooking, ^rfd_skrach_chompy_cook_min, ^rfd_skrach_chompy_cook_ma
 
 // VERIFIED native Pile of Rock forms; UNKNOWN ballast yield mapping and quest-only gathering rule.
 [oploc1,swamp_rock1] @rfd_skrach_mine_rock;
+// CANDIDATE: standard mining prospect delay & sound (prospect.rs2); pile of ordinary ballast rock contains no ore.
+[oploc2,swamp_rock1] @prospect_rock(rfd_skrach_finish_prospect);
 [oploc3,swamp_rock1] @rfd_skrach_mine_rock;
+
+[label,rfd_skrach_finish_prospect]
+mes("There is no ore in this rock.");
 [oplocu,swamp_rock1]
 if (oc_category(last_useitem) ! weapon_pickaxe) {
     ~displaymessage(^dm_default);

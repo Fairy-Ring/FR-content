@@ -91,6 +91,11 @@ if (npc_find(coord, arhein, 12, 0) = true) {
     ~chatplayer("<p,sad>Yeah... uh... sorry...");
 }
 
+// VERIFIED: 377 m43_53.jm2 bridge-shifted gangplank (ship deck L1 -> Catherby pier L0).
+[oploc1,arhein_ship_off]
+p_telejump(0_43_53_52_29);
+mes("You disembark the ship.");
+
 [oploc1,_keep_lefaye_door] 
 if(~check_axis(coord, loc_coord, loc_angle) = true) {
     ~mesbox("The door is securely locked. You will have to find another way in.");

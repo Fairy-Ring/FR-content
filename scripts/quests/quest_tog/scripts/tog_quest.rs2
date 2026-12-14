@@ -3,6 +3,14 @@
 [oploc1,tog_blue_stone_rocks2] @tog_mine_magic_stone;
 [oploc1,tog_blue_stone_rocks3] @tog_mine_magic_stone;
 
+// CANDIDATE: standard mining prospect delay & sound (prospect.rs2); UNKNOWN exact prospect wording for magic stone.
+[oploc2,tog_blue_stone_rocks1] @prospect_rock(tog_finish_prospect);
+[oploc2,tog_blue_stone_rocks2] @prospect_rock(tog_finish_prospect);
+[oploc2,tog_blue_stone_rocks3] @prospect_rock(tog_finish_prospect);
+
+[label,tog_finish_prospect]
+mes("This rock contains magic stone.");
+
 [label,tog_mine_magic_stone]
 if (%tog_juna_bowl ! ^tog_quest_started) {
     // UNKNOWN functional refusal; the rock is quest-only.

@@ -1,0 +1,29 @@
+// Slayer Tower spikey chain Agility shortcuts (revision 377, m53_55.jm2).
+// VERIFIED: 61 Agility for L0 <-> L1 (3422, 3550) and 71 Agility for L1 <-> L2 (3447, 3576).
+// CANDIDATE: uses ~climb_ladder (human_reachforladder up / human_pickupfloor down).
+
+[oploc1,spikey_chain]
+p_arrivedelay;
+def_int $req = 61;
+if (loc_coord = 1_53_55_55_56) {
+    $req = 71;
+}
+if (stat(agility) < $req) {
+    mes("You need an Agility level of <tostring($req)> to climb this chain.");
+    return;
+}
+~climb_ladder(movecoord(coord, 0, 1, 0), true);
+mes("You climb up the chain.");
+
+[oploc1,spikey_chain_9320]
+p_arrivedelay;
+def_int $req = 61;
+if (loc_coord = 2_53_55_55_56) {
+    $req = 71;
+}
+if (stat(agility) < $req) {
+    mes("You need an Agility level of <tostring($req)> to climb this chain.");
+    return;
+}
+~climb_ladder(movecoord(coord, 0, -1, 0), false);
+mes("You climb down the chain.");

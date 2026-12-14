@@ -1,0 +1,58 @@
+// Hardwood Grove bamboo doors (Tai Bwo Wannai Cleanup, revision 377).
+// VERIFIED: 377 all.loc ops (op1=Open, op2=Quick-Pay(100)) and 100 trading sticks (village_trade_sticks) entry fee.
+// CANDIDATE: free exit from inside grove (x >= 2817); open/quick-pay from outside (x < 2817).
+
+[oploc1,tbwcu_bamboo_door_l]
+@tbw_grove_door_open;
+
+[oploc1,tbwcu_bamboo_door_r]
+@tbw_grove_door_open;
+
+[oploc2,tbwcu_bamboo_door_l]
+@tbw_grove_door_quickpay;
+
+[oploc2,tbwcu_bamboo_door_r]
+@tbw_grove_door_quickpay;
+
+[label,tbw_grove_door_open]
+if (coordx(coord) >= 2817) {
+    ~tbw_grove_pass_doors(false);
+    return;
+}
+def_int $choice = ~p_choice2_header("Yes, pay 100 trading sticks.", 1, "No, thanks.", 2, "Pay 100 trading sticks to enter the Hardwood Grove?");
+if ($choice ! 1) {
+    return;
+}
+@tbw_grove_door_quickpay;
+
+[label,tbw_grove_door_quickpay]
+if (coordx(coord) >= 2817) {
+    ~tbw_grove_pass_doors(false);
+    return;
+}
+if (inv_total(inv, village_trade_sticks) < 100) {
+    mes("You need 100 trading sticks to enter the Hardwood Grove.");
+    return;
+}
+inv_del(inv, village_trade_sticks, 100);
+mes("You pay 100 trading sticks and enter the Hardwood Grove.");
+~tbw_grove_pass_doors(true);
+
+[proc,tbw_grove_pass_doors](boolean $entering)
+def_coord $door_coord = loc_coord;
+def_coord $dest = $door_coord;
+if ($entering = false) {
+    $dest = movecoord($door_coord, -1, 0, 0);
+}
+sound_synth(bamboodoor_open, 0, 0);
+loc_findallzone(0_44_48_1_11);
+while (loc_findnext = true) {
+    if (loc_coord = 0_44_48_1_11 & loc_type = tbwcu_bamboo_door_l) {
+        loc_change(inviswall, 3);
+        loc_add(0_44_48_0_11, tbwcu_bamboo_door_inactive_l, 3, wall_straight, 3);
+    } else if (loc_coord = 0_44_48_1_12 & loc_type = tbwcu_bamboo_door_r) {
+        loc_change(inviswall, 3);
+        loc_add(0_44_48_0_12, tbwcu_bamboo_door_inactive_r, 1, wall_straight, 3);
+    }
+}
+p_teleport($dest);

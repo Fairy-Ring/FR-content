@@ -1,0 +1,12 @@
+// Wilderness Rogues' Castle chests (m51_61.jm2, revision 377).
+// VERIFIED: 377 wilderness.loc defines wild_chest_closed (op1=Open) and wild_chest_open (op1=Search, op2=Close).
+// CANDIDATE: uses standard ~open_chest (human_openchest + chest_open) and ~close_chest (human_closechest + chest_close).
+
+[oploc1,wild_chest_closed]
+~open_chest(wild_chest_open);
+
+[oploc1,wild_chest_open]
+mes("You search the chest, but find nothing.");
+
+[oploc2,wild_chest_open]
+~close_chest(wild_chest_closed);

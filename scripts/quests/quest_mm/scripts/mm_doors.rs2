@@ -1,0 +1,6 @@
+// Ape Atoll locked bamboo doors (revision 377, m42_43 & m43_42).
+// VERIFIED: lostcity-289 quest_mm.rs2:1019 ("The door is locked.").
+
+[oploc1,mm_bamboo_door]
+sound_synth(lockeddoor, 0, 0);
+mes("The door is locked.");

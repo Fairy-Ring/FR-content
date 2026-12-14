@@ -1,0 +1,71 @@
+// Zanaris fairy mushroom double gates (m38_69.jm2, revision 377).
+// VERIFIED: 377 all.loc defines fairy_mushroom_gate_door_l/r (op1=Open) and fairy_mushroom_gate_door_l_open/r_open (op1=Close).
+// CANDIDATE: standard double-door open/close rotation geometry (doubledoors.rs2) with door_open / door_close synth sounds.
+
+[oploc1,fairy_mushroom_gate_door_l]
+~fairy_mushroom_gate_open_left;
+
+[oploc1,fairy_mushroom_gate_door_r]
+~fairy_mushroom_gate_open_right;
+
+[oploc1,fairy_mushroom_gate_door_l_open]
+~fairy_mushroom_gate_close_left;
+
+[oploc1,fairy_mushroom_gate_door_r_open]
+~fairy_mushroom_gate_close_right;
+
+[proc,fairy_mushroom_gate_open_left]
+def_coord $opposite = ~movecoord_loc_return(~door_close(loc_angle, loc_shape));
+sound_synth(door_open, 0, 0);
+loc_del(500);
+loc_add(~movecoord_loc_return(~door_open(loc_angle, loc_shape)), fairy_mushroom_gate_door_l_open, calc((loc_angle + 3) % 4), wall_straight, 500);
+loc_findallzone($opposite);
+while (loc_findnext = true) {
+    if (loc_coord = $opposite & loc_type = fairy_mushroom_gate_door_r) {
+        loc_del(500);
+        loc_add(~movecoord_loc_return(~door_open(loc_angle, loc_shape)), fairy_mushroom_gate_door_r_open, calc((loc_angle + 1) % 4), wall_straight, 500);
+        return;
+    }
+}
+
+[proc,fairy_mushroom_gate_open_right]
+def_coord $opposite = ~movecoord_loc_return(~multiply2(~door_close(loc_angle, loc_shape), -1));
+sound_synth(door_open, 0, 0);
+loc_del(500);
+loc_add(~movecoord_loc_return(~door_open(loc_angle, loc_shape)), fairy_mushroom_gate_door_r_open, calc((loc_angle + 1) % 4), wall_straight, 500);
+loc_findallzone($opposite);
+while (loc_findnext = true) {
+    if (loc_coord = $opposite & loc_type = fairy_mushroom_gate_door_l) {
+        loc_del(500);
+        loc_add(~movecoord_loc_return(~door_open(loc_angle, loc_shape)), fairy_mushroom_gate_door_l_open, calc((loc_angle + 3) % 4), wall_straight, 500);
+        return;
+    }
+}
+
+[proc,fairy_mushroom_gate_close_left]
+def_coord $opposite = ~movecoord_loc_return(~multiply2(~door_open(loc_angle, loc_shape), -1));
+sound_synth(door_close, 0, 0);
+loc_del(500);
+loc_add(~movecoord_loc_return(~multiply2(~door_close(loc_angle, loc_shape), -1)), fairy_mushroom_gate_door_l, calc((loc_angle + 1) % 4), wall_straight, 500);
+loc_findallzone($opposite);
+while (loc_findnext = true) {
+    if (loc_coord = $opposite & loc_type = fairy_mushroom_gate_door_r_open) {
+        loc_del(500);
+        loc_add(~movecoord_loc_return(~door_close(loc_angle, loc_shape)), fairy_mushroom_gate_door_r, calc((loc_angle + 3) % 4), wall_straight, 500);
+        return;
+    }
+}
+
+[proc,fairy_mushroom_gate_close_right]
+def_coord $opposite = ~movecoord_loc_return(~multiply2(~door_open(loc_angle, loc_shape), -1));
+sound_synth(door_close, 0, 0);
+loc_del(500);
+loc_add(~movecoord_loc_return(~door_close(loc_angle, loc_shape)), fairy_mushroom_gate_door_r, calc((loc_angle + 3) % 4), wall_straight, 500);
+loc_findallzone($opposite);
+while (loc_findnext = true) {
+    if (loc_coord = $opposite & loc_type = fairy_mushroom_gate_door_l_open) {
+        loc_del(500);
+        loc_add(~movecoord_loc_return(~multiply2(~door_close(loc_angle, loc_shape), -1)), fairy_mushroom_gate_door_l, calc((loc_angle + 1) % 4), wall_straight, 500);
+        return;
+    }
+}
