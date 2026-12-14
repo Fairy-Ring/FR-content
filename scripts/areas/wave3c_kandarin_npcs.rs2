@@ -1,0 +1,86 @@
+// Wave 3C: Kandarin / Ardougne / Yanille / Feldip / Gnome Stronghold Talk-to NPC handlers (revision 377).
+
+// CANDIDATE: West Ardougne watchtower Mourners (Biohazard / Plague City wall patrol).
+[opnpc1,mournerwatchtower]
+~chatnpc("<p,angry>Stand back from the quarantine wall! By order of King Lathas, no unauthorised persons are permitted to cross between East and West Ardougne.");
+~chatplayer("<p,neutral>Alright, I'm keeping my distance.");
+
+// CANDIDATE: Mourner guarding West Ardougne near Elena's kidnap house.
+[opnpc1,mourner_elena_guard]
+~chatnpc("<p,angry>Move along, citizen. This house is under quarantine inspection by the Mourners. You have no business snooping around here.");
+
+// CANDIDATE: Robe Store owner in the Wizards' Guild, Yanille; opnpc3 opens magicguildshop2.
+[opnpc1,magic_store_owner2]
+~chatnpc("<p,happy>Welcome to the Magic Guild Robe Store! Would you like to browse our finest mystic robes and hats?");
+switch_int(~p_choice2("Yes please.", 1, "No thank you.", 2)) {
+    case 1 :
+        ~chatplayer("<p,happy>Yes please.");
+        ~openshop(magicguildshop2, 600, 1000, 1, "Magic Guild Store");
+    case 2 :
+        ~chatplayer("<p,neutral>No thank you.");
+        ~chatnpc("<p,neutral>Very well. Come back whenever you need proper magical attire.");
+}
+
+// CANDIDATE: Dying ogres Pilg and Grug afflicted by the Zogre disease outside Jiggig.
+[opnpc1,zogre_dying1]
+~chatnpc("<p,sad>Urrgh... feel so sick... them nasty undead bones in Jiggig cursed us...");
+~chatplayer("<p,sad>Hang in there, Pilg.");
+
+[opnpc1,zogre_dying2]
+~chatnpc("<p,sad>Groan... belly hurts real bad... stay away from them zogres, little human...");
+~chatplayer("<p,neutral>I'll be careful.");
+
+// CANDIDATE: Ogre coffin guard outside Jiggig burial ground.
+[opnpc1,zogre_ogre_coffin_guard]
+~chatnpc("<p,angry>Grr! Watch yourself around Jiggig, human! Bad magic woke up the dead ogres down in them tombs!");
+~chatplayer("<p,neutral>Thanks for the warning.");
+~chatnpc("<p,neutral>Hmph. Don't go poking into ogre coffins unless you want a fight with zogres and skogres!");
+
+// CANDIDATE: Ogre chompy hunters in Feldip Hills (Gargh, Scarg, Gruh).
+[opnpc1,ogre_hunter1]
+~chatnpc("<p,happy>Mmm, chompy birds! You seen any fat chompies flying round here, human?");
+~chatplayer("<p,neutral>If I spot any, I'll let you know.");
+~chatnpc("<p,happy>Good! Just blow up a swamp toad with bellows and wait with an ogre bow - best meal in Feldip!");
+
+[opnpc1,ogre_hunter2]
+~chatnpc("<p,neutral>Shhh! You scare away the chompies stomping round like that! Scarg hungry!");
+
+[opnpc1,ogre_hunter3]
+~chatnpc("<p,happy>Hehe, Rantz showed us good spots to hunt chompy birds. Nothing tastier than roast chompy!");
+
+// CANDIDATE: Irwin Feaselbaum (Necromancer Tower north of Yanille; Zogre Flesh Eaters era).
+[opnpc1,zogre_necromancers_assistant]
+~chatnpc("<p,scared>Er... hello! Please don't bother my master Invrigar right now - he gets terribly cross when strangers interrupt his studies!");
+~chatplayer("<p,quiz>What sort of studies?");
+~chatnpc("<p,shifty>Just ordinary magical research! Nothing to do with ogre tombs or necromancy at all! Good day!");
+
+// CANDIDATE: Gnome Ball Coach at the Tree Gnome Stronghold pitch.
+[opnpc1,gnome_ball_coach]
+~chatnpc("<p,happy>Looking sharp, human! Ready to learn the greatest sport in all of Gielinor - Gnome Ball?");
+def_int $choice = ~p_choice2("How do you play Gnome Ball?", 1, "Maybe later, coach.", 2);
+if ($choice = 1) {
+    ~chatplayer("<p,quiz>How do you play Gnome Ball?");
+    ~chatnpc("<p,happy>Speak to the Referee on the pitch to start a match! Catch the ball, dodge past the opposing gnomes, pass to your wingers to draw the goalie, and shoot into the net!");
+    ~chatnpc("<p,happy>Score five goals to win the game and earn some Agility and Ranged training!");
+} else {
+    ~chatplayer("<p,neutral>Maybe later, coach.");
+    ~chatnpc("<p,happy>Alright, keep those knees high and come back when you're ready to play!");
+}
+
+// CANDIDATE: Gnome Ball Cheerleaders cheering at the pitch.
+[opnpc1,gnomecheerleader]
+~chatnpc("<p,happy>Go, go, go! Give me a G! Give me an N! Give me an O! Go Gnome Ball!");
+~chatplayer("<p,laugh>You've certainly got plenty of team spirit!");
+~chatnpc("<p,happy>Of course! Cheerleading is a real sport too, you know!");
+
+// CANDIDATE: Lieutenant Schepbur (battle tortoise commander at the Khazard Battlefield).
+[opnpc1,gnome_tortoise_commander]
+~chatnpc("<p,angry>At attention, recruit! Lieutenant Schepbur, commanding the gnome battle tortoise detachment!");
+~chatplayer("<p,quiz>How goes the fight against General Khazard?");
+~chatnpc("<p,neutral>We hold the line! Those Khazard troopers are ruthless, but our armoured battle tortoises won't yield an inch!");
+
+// CANDIDATE: Trainer Nacklepen (cruel battle tortoise trainer in Tree Gnome Stronghold).
+[opnpc1,gnome_tortoise_trainer]
+~chatnpc("<p,angry>Out of my way! Can't you see I'm drilling these battle tortoises?! They won't survive Khazard's war-beasts if they're coddled!");
+~chatplayer("<p,sad>They look a bit tired, don't you think?");
+~chatnpc("<p,angry>Mind your own business, human! Move along!");

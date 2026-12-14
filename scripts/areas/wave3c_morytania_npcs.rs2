@@ -1,0 +1,127 @@
+// Wave 3C: Barrows & Burgh de Rott / Morytania Talk-to NPC handlers (revision 377).
+// Authentic May 2006 Morytania / In Aid of the Myreque atmosphere.
+
+// CANDIDATE: Strange Old Man at the Barrows mounds (3565,3288).
+[opnpc1,barrows_oldman]
+~chatnpc("<p,confused>Dig, dig, dig... always digging, never quite finding what I'm looking for...");
+def_int $choice = ~p_choice3("What is this place?", 1, "Who are you?", 2, "I'll leave you to it.", 3);
+switch_int($choice) {
+    case 1 :
+        ~chatplayer("<p,quiz>What is this place?");
+        ~chatnpc("<p,neutral>These are the Barrows! Six mighty brothers lie buried beneath these six mounds - Ahrim, Dharok, Guthan, Karil, Torag, and Verac.");
+        ~chatnpc("<p,scared>Bring a spade and dig atop a mound if you dare disturb their crypts... but beware their restless spirits and the creeping drain of the tombs!");
+    case 2 :
+        ~chatplayer("<p,quiz>Who are you?");
+        ~chatnpc("<p,confused>Just a strange old man with a spade and a terrible memory. I've been digging around these mounds for longer than I care to recall!");
+    case 3 :
+        ~chatplayer("<p,neutral>I'll leave you to it.");
+        ~chatnpc("<p,neutral>Mind the crypts, adventurer... and don't forget your spade!");
+}
+
+// CANDIDATE: Elisabeta, leader of Burgh de Rott (In Aid of the Myreque era).
+[opnpc1,burgh_vilager_leader]
+if (%myreque2_multivar >= ^myreque2_bank) {
+    ~chatnpc("<p,happy>Bless you, stranger. With the buildings repaired and the bank running again, Burgh de Rott finally has a sliver of hope.");
+    ~chatplayer("<p,happy>Stay vigilant against the vampyres.");
+    ~chatnpc("<p,neutral>We always do. May Saradomin watch over you.");
+} else {
+    ~chatnpc("<p,sad>Welcome to Burgh de Rott, stranger... though there is little left to welcome you to. Between the swamp rot and the vampyre tithes, our town is barely hanging on.");
+    ~chatplayer("<p,quiz>Is there anything that can be done?");
+    ~chatnpc("<p,neutral>If you have the heart to help, speak with Veliaf and the Myreque. We desperately need supplies and repairs before the next vampyre patrol arrives.");
+}
+
+// CANDIDATE: Sorin (desc: "A flea infested, pale looking excuse of a man.").
+[opnpc1,burgh_villager_0]
+~chatnpc("<p,sad>*scratch, scratch*... Don't mind me, stranger. Life in the swamp leaves a man ragged and itchy.");
+~chatplayer("<p,neutral>Take care of yourself.");
+~chatnpc("<p,scared>Easier said than done with vampyres watching from the walls of Meiyerditch.");
+
+// CANDIDATE: Teodor, Burgh de Rott farmer.
+[opnpc1,burgh_farmer]
+~chatnpc("<p,sad>Hardly a stalk will grow in this blighted Morytania soil. I spend all day weeding and praying just to coax a few turnips out of the mud.");
+~chatplayer("<p,neutral>I hope the next harvest treats you better.");
+
+// CANDIDATE: Gabriela, Burgh de Rott citizen.
+[opnpc1,burgh_bed_man_wife]
+~chatnpc("<p,scared>Please, keep your voice low! We only want to get through the night without drawing the attention of the vampyres.");
+~chatplayer("<p,neutral>Don't worry, I won't cause any trouble.");
+
+// CANDIDATE: Burgh de Rott walking townsfolk (Luscion, Sergiu, Radu, Grigore, Ileana, Valeria, Emilia).
+[opnpc1,burgh_vilager_1]
+~chatnpc("<p,sad>Not much left of Burgh de Rott these days, is there? Half the roofs have fallen in and the swamp creeps closer every season.");
+
+[opnpc1,burgh_vilager_2]
+~chatnpc("<p,neutral>You look well-armed for a traveller in Morytania. Keep silver close if you head south toward the vampyres.");
+
+[opnpc1,burgh_vilager_3]
+~chatnpc("<p,sad>We used to have a proper tavern and market here once. Now most of us just scrape by on whatever scraps we can trade.");
+
+[opnpc1,burgh_vilager_4]
+~chatnpc("<p,scared>Did you hear wings overhead a moment ago? No? Good... my nerves are worn thin living so close to the blood tithe collectors.");
+
+[opnpc1,burgh_vilager_5]
+~chatnpc("<p,neutral>Hello, outsider. Folks from across the River Salve rarely come this far south. Be careful out in Mort Myre.");
+
+[opnpc1,burgh_vilager_6]
+~chatnpc("<p,sad>Every time we patch a wall, the damp rots the timber again. Still, Burgh de Rott is our home and we won't abandon it.");
+
+[opnpc1,burgh_vilager_7]
+~chatnpc("<p,neutral>If you're heading north to the Barrows, watch yourself. Strange lights flicker over those hills at night.");
+
+// CANDIDATE: Burgh de Rott village children (Catalina, Ivan, Victor, Helena).
+[opnpc1,burgh_villager_child1]
+~wave3c_burgh_child_talk;
+
+[opnpc1,burgh_villager_child2]
+~wave3c_burgh_child_talk;
+
+[opnpc1,burgh_villager_child3]
+~wave3c_burgh_child_talk;
+
+[opnpc1,burgh_villager_child4]
+~wave3c_burgh_child_talk;
+
+[proc,wave3c_burgh_child_talk]
+switch_int(random(4)) {
+    case 0 : ~chatnpc("<p,quiz>Are you really from across the mountains? Is it true the sun actually shines over there?");
+    case 1 : ~chatnpc("<p,scared>Mama says we aren't allowed near the southern gate when the sky gets dark.");
+    case 2 : ~chatnpc("<p,neutral>I wish we had proper toys to play with instead of dodging rats in the mud.");
+    case 3 : ~chatnpc("<p,happy>Whoa, nice gear! When I grow up I'm going to chase all the vampyres out of Morytania!");
+}
+
+// CANDIDATE: Exhausted sitting villagers in Burgh de Rott (Calin, Mihail, Nicoleta, Simona).
+[opnpc1,burgh_vilager_sit1]
+~wave3c_burgh_sitting_talk;
+
+[opnpc1,burgh_vilager_sit2]
+~wave3c_burgh_sitting_talk;
+
+[opnpc1,burgh_vilager_sit3]
+~wave3c_burgh_sitting_talk;
+
+[opnpc1,burgh_vilager_sit4]
+~wave3c_burgh_sitting_talk;
+
+[proc,wave3c_burgh_sitting_talk]
+switch_int(random(3)) {
+    case 0 : ~chatnpc("<p,sad>I'm sorry, stranger... I barely have the strength to stand today. Hunger and swamp fever take their toll.");
+    case 1 : ~chatnpc("<p,bored>Just catching my breath here. There's always rubble to clear and boards to nail, and never enough food to go around.");
+    case 2 : ~chatnpc("<p,sad>Leave an old soul to rest a moment. Morytania wears down even the strongest backs.");
+}
+
+// CANDIDATE: Villagers plagued by rats in Burgh de Rott (Vasile, Razvan, Luminata).
+[opnpc1,burgh_vilager_rat_1]
+~wave3c_burgh_rat_villager_talk;
+
+[opnpc1,burgh_vilager_rat_2]
+~wave3c_burgh_rat_villager_talk;
+
+[opnpc1,burgh_vilager_rat_3]
+~wave3c_burgh_rat_villager_talk;
+
+[proc,wave3c_burgh_rat_villager_talk]
+switch_int(random(3)) {
+    case 0 : ~chatnpc("<p,angry>Blast these wretched rats! They're chewing through the floorboards and stealing what little grain we have left!");
+    case 1 : ~chatnpc("<p,sad>First vampyres, then ghasts, and now rats everywhere in the ruins. We can't catch a break in Burgh de Rott.");
+    case 2 : ~chatnpc("<p,scared>Watch your boots, stranger - the rats around these ruined houses are bold enough to nip at your heels!");
+}

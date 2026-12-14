@@ -1,0 +1,136 @@
+// Wave 3C: Fremennik, Mountain Camp, Piscatoris, Entrana, Rogues' Den, & Misc Talk-to NPC handlers (revision 377).
+
+// CANDIDATE: Mountain Daughter camp guards and dwellers (Hamal's Mountain Camp).
+[opnpc1,mdaughter_rockslide_guard]
+~chatnpc("<p,bored>Move along, lowlander. Yes, I know it looks silly guarding a pile of rocks, but Chieftain Hamal posted me here to watch the pass.");
+
+[opnpc1,mdaughter_ancientrock_guard]
+~chatnpc("<p,neutral>Show respect near the Ancient Rock, outsider. This stone is sacred to the people of the Mountain Camp.");
+
+[opnpc1,mdaughter_camp_male1]
+~wave3c_mdaughter_dweller_talk;
+
+[opnpc1,mdaughter_camp_male2]
+~wave3c_mdaughter_dweller_talk;
+
+[opnpc1,mdaughter_camp_female1]
+~wave3c_mdaughter_dweller_talk;
+
+[opnpc1,mdaughter_camp_female2]
+~wave3c_mdaughter_dweller_talk;
+
+[opnpc1,mdaughter_camp_female3]
+~wave3c_mdaughter_dweller_talk;
+
+[proc,wave3c_mdaughter_dweller_talk]
+switch_int(random(4)) {
+    case 0 : ~chatnpc("<p,neutral>Life up here in the mountains is hard, lowlander, but it keeps us free and self-reliant.");
+    case 1 : ~chatnpc("<p,neutral>Chieftain Hamal leads our camp with wisdom. Speak to him in his tent if you have business with our tribe.");
+    case 2 : ~chatnpc("<p,sad>The wind bites fiercely up on these slopes, and supplies are always scarce.");
+    case 3 : ~chatnpc("<p,neutral>Watch your manners in the camp, outsider, and you'll have no trouble from us.");
+}
+
+// CANDIDATE: Askeladden on Waterbirth Island (desc: "Looks like a wanna be Fremennik.").
+[opnpc1,viking_askelapen_dagganoth_mountain]
+~chatnpc("<p,happy>Hail, outerlander! I am Askeladden! One day I'll pass the Fremennik trials and become a mighty warrior!");
+~chatplayer("<p,quiz>What are you doing out here on Waterbirth Island?");
+~chatnpc("<p,neutral>Scouting the snowy peaks and keeping an eye on the Dagannoth cave entrance! Careful if you go down there - the beasts inside are fierce and you'll need a partner to get past the heavy doors.");
+
+// CANDIDATE: Bardur inside Waterbirth Island Dungeon (desc: "A Fremennik warrior, hard at work.").
+[opnpc1,jb_viking_dude]
+~chatnpc("<p,happy>Well met in the icy depths, warrior! Not many outsiders dare venture this deep into Waterbirth Dungeon.");
+~chatplayer("<p,quiz>How are you holding up down here?");
+~chatnpc("<p,laugh>Hah! Cold stone and fierce monsters keep a Fremennik's blood warm! Watch your back around the rock lobsters and dagannoths!");
+
+// CANDIDATE: Reeso (Rellekka / Hand in the Sand era; desc: "Reeso seems to be covered in sand.").
+[opnpc1,handsand_reeso]
+~chatnpc("<p,confused>Phffft... sorry, got a mouthful of sand again. It gets everywhere out here by the coast!");
+~chatplayer("<p,laugh>You might want to brush off your boots.");
+~chatnpc("<p,neutral>I've tried! Doesn't seem to help a bit.");
+
+// CANDIDATE: Piscatoris Fishing Colony residents (Devin Mendelberg, George Laxmeister, Ramara du Croissant).
+[opnpc1,swan_colonist_1]
+~chatnpc("<p,happy>Hello there! Welcome to the Piscatoris Fishing Colony. Herman Caranos keeps this place running like a well-oiled net.");
+~chatplayer("<p,quiz>How's the fishing?");
+~chatnpc("<p,happy>Best monkfish waters in all of RuneScape, so long as those blasted sea trolls keep their distance!");
+
+[opnpc1,swan_colonist_2]
+~chatnpc("<p,neutral>Good day! Nothing beats the salt air up here in Piscatoris. Just watch the shoreline - sea trolls have been sniffing around the walls lately.");
+
+[opnpc1,swan_colonist_3]
+~chatnpc("<p,happy>Bonjour, traveller! If you catch fresh monkfish along the beach, you'll find a fine cooking range and a bank right inside the colony.");
+
+// CANDIDATE: Murphy treading water after the Fishing Trawler sinks (trawler_sink.rs2).
+[opnpc1,murphy_sunk]
+~chatnpc("<p,shock>Glug... blimey, she went down fast! Hang onto a barrel and swim back to Port Khazard, sailor!");
+
+// VERIFIED: Kennith on the Fishing Platform -> wires directly into existing @kennith_chat (kennith.rs2).
+[opnpc1,kennith]
+@kennith_chat;
+
+// CANDIDATE: Golrie freed from his cage in the Waterfall Dungeon (Roving Elves era).
+[opnpc1,roving_golrie]
+~chatnpc("<p,happy>Ah, hello again, friend! It feels marvellous not to be locked in that damp little cage anymore.");
+~chatplayer("<p,happy>Good to see you well, Golrie.");
+~chatnpc("<p,neutral>I've been studying the ancient elven stonework down here in the cavern. There's so much history hidden beneath Baxtorian Falls!");
+
+// CANDIDATE: Martin Thwait in Rogues' Den (opnpc3 checks 50 Agility & 50 Thieving then ~openshop_activenpc).
+[opnpc1,roguesden_trader]
+~chatnpc("<p,shifty>Psst! Looking for a bargain? I'm Martin Thwait, proprietor of the Lost and Found.");
+def_int $choice = ~p_choice2("Let's see what you're selling.", 1, "No thanks, I'll pass.", 2);
+if ($choice = 1) {
+    ~chatplayer("<p,happy>Let's see what you're selling.");
+    if (stat_base(agility) < 50 | stat_base(thieving) < 50) {
+        ~chatnpc("<p,shifty>Easy there! I only deal with seasoned rogues. Come back once you have at least level 50 Agility and level 50 Thieving.");
+        return;
+    }
+    ~openshop_activenpc;
+} else {
+    ~chatplayer("<p,neutral>No thanks, I'll pass.");
+    ~chatnpc("<p,shifty>Your loss, friend. You know where to find me if you change your mind.");
+}
+
+// CANDIDATE: Non-combat Frog in Frogland random event arena (has head model).
+[opnpc1,macro_frog_noncombat]
+npc_say("Ribbit!");
+~chatnpc("<p,neutral>Ribbit! Croak!");
+
+// VERIFIED: Entrana -> Port Sarim return ferry monks (matches area_entrana/scripts/monk_of_entrana.rs2).
+[opnpc1,shipmonk2_b]
+@wave3c_shipmonk_from_entrana;
+
+[opnpc1,shipmonk2_c]
+@wave3c_shipmonk_from_entrana;
+
+[label,wave3c_shipmonk_from_entrana]
+~chatnpc("<p,happy>Do you wish to leave holy Entrana?");
+def_int $option = ~p_choice2("Yes, I'm ready to go.", 1, "Not just yet.", 2);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Yes, I'm ready to go.");
+    ~chatnpc("<p,happy>Okay, let's board...");
+    ~set_sail("Port Sarim", "The ship takes you to Port Sarim.", 1_47_50_40_31, ^sail_entrana_to_port_sarim, 14);
+} else if ($option = 2) {
+    ~chatplayer("<p,neutral>Not just yet.");
+}
+
+// CANDIDATE: Diango's Workshop pixies (Winter 2005 area).
+[opnpc1,win05_pixie_rosie]
+~chatnpc("<p,happy>Ooh, hello! Isn't Diango's workshop simply sparkling today? So many toys and marionettes to paint!");
+
+[opnpc1,win05_pixie_sorcha]
+~chatnpc("<p,happy>Zip, zoom, paint, carve! No time to sit still when there are presents to finish for Diango!");
+
+[opnpc1,win05_pixie_cait]
+~chatnpc("<p,shock>Quick, quick! Pass the wood shavings, check the strings, check the varnish - oh, hello there!");
+
+[opnpc1,win05_pixie_cormac]
+~chatnpc("<p,angry>Watch your elbows! I nearly spilled my whole pot of red paint over these toy parts!");
+
+[opnpc1,win05_pixie_fionn]
+~chatnpc("<p,happy>Greetings from Diango's workshop! We itinerant pixies travel far and wide to help craft the finest toys in Gielinor.");
+
+[opnpc1,win05_pixie_donnacha]
+~chatnpc("<p,neutral>Busy day in the workshop! If you're looking for Diango's wares, you'll usually find him at his stall in Draynor Village.");
+
+[opnpc1,win05_pixie_ronan]
+~chatnpc("<p,happy>Carving marionettes takes a steady hand and a dash of pixie mischief. Enjoy your visit to the workshop!");

@@ -1,0 +1,85 @@
+// Wave 3C: Tirannwn & Lletya Talk-to NPC handlers (revision 377).
+// Shopkeepers align with scripts/areas/area_lletya/scripts/lletya_shops.rs2.
+
+// CANDIDATE: Elf warrior guarding the Arandar mountain pass between Kandarin and Tirannwn.
+[opnpc1,elf_overpass_guard]
+~chatnpc("<p,neutral>Greetings, traveller. You stand at the pass of Arandar, watching the road into Tirannwn.");
+switch_int(~p_choice2("What lies beyond this pass?", 1, "I'll leave you to your watch.", 2)) {
+    case 1 :
+        ~chatplayer("<p,quiz>What lies beyond this pass?");
+        ~chatnpc("<p,neutral>The dense forests of Isafdar and the elven lands of Tirannwn. Tread carefully - the woods are full of traps set to keep King Lathas's Mourners at bay.");
+    case 2 :
+        ~chatplayer("<p,neutral>I'll leave you to your watch.");
+        ~chatnpc("<p,neutral>Walk safely, outsider.");
+}
+
+// CANDIDATE: Eudav (Lletya General Store; opnpc3 opens lletyageneralshop1).
+[opnpc1,mourning_stores_man]
+~chatnpc("<p,happy>Greetings, outsider. Welcome to Lletya's general store. Would you care to trade?");
+switch_int(~p_choice2("Yes please, show me your wares.", 1, "No thank you.", 2)) {
+    case 1 :
+        ~chatplayer("<p,happy>Yes please, show me your wares.");
+        ~openshop(lletyageneralshop1, 400, 1300, 30, "Lletya General Store");
+    case 2 :
+        ~chatplayer("<p,neutral>No thank you.");
+        ~chatnpc("<p,neutral>Very well. Come back whenever you need supplies.");
+}
+
+// CANDIDATE: Dalldav (Lletya Archery Shop; opnpc3 opens lletyaarcheryshop1).
+[opnpc1,mourning_bow_seller]
+~chatnpc("<p,happy>Greetings! No folk craft finer bows and arrows than the elves. Would you like to see my archery shop?");
+switch_int(~p_choice2("Yes, let's see your bows.", 1, "Not right now, thanks.", 2)) {
+    case 1 :
+        ~chatplayer("<p,happy>Yes, let's see your bows.");
+        ~openshop(lletyaarcheryshop1, 400, 1300, 30, "Lletya Archery Shop");
+    case 2 :
+        ~chatplayer("<p,neutral>Not right now, thanks.");
+        ~chatnpc("<p,neutral>May your aim stay true.");
+}
+
+// CANDIDATE: Gethin (Lletya Food Store; opnpc3 opens lletyafoodshop1).
+[opnpc1,mourning_elven_cook]
+~chatnpc("<p,happy>Hello there! Travelling through Isafdar works up an appetite. Would you like to buy some provisions?");
+switch_int(~p_choice2("Yes please, what food do you have?", 1, "No thanks, I'm not hungry.", 2)) {
+    case 1 :
+        ~chatplayer("<p,happy>Yes please, what food do you have?");
+        ~openshop(lletyafoodshop1, 400, 1300, 30, "Lletya Food Store");
+    case 2 :
+        ~chatplayer("<p,neutral>No thanks, I'm not hungry.");
+        ~chatnpc("<p,happy>Very well. The kitchen is always open if you change your mind.");
+}
+
+// CANDIDATE: Lletya rebel-town elves (hidden refuge in Isafdar under Arianwyn).
+[opnpc1,mourning_town_elf_1]
+~chatnpc("<p,neutral>Greetings, human. It is rare to see an outsider who has earned trust enough to walk in Lletya.");
+~chatplayer("<p,quiz>How are things in the village?");
+~chatnpc("<p,neutral>Quiet for now, thanks to the trees hiding us. So long as the Mourners remain in West Ardougne, we stay vigilant.");
+
+[opnpc1,mourning_town_elf_2]
+~chatnpc("<p,neutral>Hello there. Have you come from beyond the mountains?");
+~chatplayer("<p,happy>Yes, from Kandarin.");
+~chatnpc("<p,sad>We long for the day Prifddinas is restored and our people no longer need to shelter in the woods. Until then, Lletya is our home.");
+
+[opnpc1,mourning_town_elf_3]
+~chatnpc("<p,neutral>Good day, traveller. Mind the traps if you venture back out into Isafdar.");
+~chatplayer("<p,neutral>I've already learned to watch my step around those tripwires.");
+~chatnpc("<p,laugh>Heh, most humans learn that lesson the hard way!");
+
+[opnpc1,mourning_town_elf_4]
+~chatnpc("<p,neutral>Peace to you, friend. Arianwyn leads our resistance well, though the shadow over our eastern kin weighs heavy on all of us.");
+~chatplayer("<p,neutral>Stay strong.");
+
+[opnpc1,mourning_town_elf_5]
+~chatnpc("<p,happy>Welcome to Lletya, outsider! Our little town may be hidden away, but you'll find a bank, an altar, and honest traders here.");
+~chatplayer("<p,happy>Thank you for the warm welcome.");
+
+// CANDIDATE: Elven children of Lletya (Eoin & Iona).
+[opnpc1,mourning_elf_kid_1]
+~chatnpc("<p,quiz>Ooh, a human! Your ears are so round and tiny!");
+~chatplayer("<p,laugh>Well, your ears are awfully pointy to me.");
+~chatnpc("<p,happy>Hehe! Don't go wandering into the woods without a map - even the grown-ups watch out for dire wolves!");
+
+[opnpc1,mourning_elf_kid_2]
+~chatnpc("<p,happy>Hi! Are you an adventurer from outside the forest?");
+~chatplayer("<p,happy>I am indeed.");
+~chatnpc("<p,quiz>Have you ever seen a real dragon? Eoin says they're bigger than the whole treehouse!");
