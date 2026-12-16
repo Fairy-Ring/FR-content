@@ -791,15 +791,7 @@ type=inv
 x=26
 y=7
 width=1
-height=30
-
-[levelinv2]
-layer=back
-type=inv
-x=26
-y=967
-width=1
-height=10
+height=40
 
 [level]
 type=text
@@ -1299,7 +1291,7 @@ y=122
 width=88
 height=180
 
-[com_136]
+[com_135]
 layer=guide8
 type=graphic
 x=0
@@ -1308,7 +1300,7 @@ width=88
 height=60
 graphic=tradebacking,0
 
-[com_137]
+[com_136]
 layer=guide8
 type=graphic
 x=-15
@@ -1317,7 +1309,7 @@ width=36
 height=36
 graphic=miscgraphics,2
 
-[com_138]
+[com_137]
 layer=guide8
 type=graphic
 x=0
@@ -1326,7 +1318,7 @@ width=25
 height=30
 graphic=steelborder,2
 
-[com_139]
+[com_138]
 layer=guide8
 type=graphic
 x=63
@@ -1335,7 +1327,7 @@ width=25
 height=30
 graphic=steelborder,3
 
-[com_140]
+[com_139]
 layer=guide8
 type=graphic
 x=25
@@ -1344,7 +1336,7 @@ width=36
 height=36
 graphic=miscgraphics,3
 
-[com_141]
+[com_140]
 layer=guide8
 type=graphic
 x=67
@@ -1353,7 +1345,7 @@ width=36
 height=36
 graphic=steelborder2,1
 
-[com_142]
+[com_141]
 layer=guide8
 type=graphic
 x=44
@@ -1362,7 +1354,7 @@ width=36
 height=36
 graphic=miscgraphics,3
 
-[com_143]
+[com_142]
 layer=guide8
 type=graphic
 x=9
@@ -1394,7 +1386,7 @@ y=70
 width=88
 height=232
 
-[com_146]
+[com_145]
 layer=guide9
 type=graphic
 x=9
@@ -1426,7 +1418,7 @@ y=70
 width=88
 height=232
 
-[com_149]
+[com_148]
 layer=guide10
 type=graphic
 x=9
@@ -1447,6 +1439,165 @@ center=yes
 font=p12_full
 shadowed=yes
 text=Op 10
+colour=0xFFFFFF
+activecolour=0xFF0000
+overcolour=0xFF0000
+
+[com_150]
+type=layer
+x=413
+y=176
+width=88
+height=180
+
+[com_151]
+layer=com_150
+type=graphic
+x=0
+y=68
+width=88
+height=60
+graphic=tradebacking,0
+
+[com_152]
+layer=com_150
+type=graphic
+x=-15
+y=62
+width=36
+height=36
+graphic=miscgraphics,2
+
+[com_153]
+layer=com_150
+type=graphic
+x=0
+y=98
+width=25
+height=30
+graphic=steelborder,2
+
+[com_154]
+layer=com_150
+type=graphic
+x=63
+y=98
+width=25
+height=30
+graphic=steelborder,3
+
+[com_155]
+layer=com_150
+type=graphic
+x=25
+y=107
+width=36
+height=36
+graphic=miscgraphics,3
+
+[com_156]
+layer=com_150
+type=graphic
+x=67
+y=62
+width=36
+height=36
+graphic=steelborder2,1
+
+[com_157]
+layer=com_150
+type=graphic
+x=44
+y=107
+width=36
+height=36
+graphic=miscgraphics,3
+
+[com_158]
+layer=com_150
+type=graphic
+x=9
+y=52
+width=72
+height=36
+graphic=combatboxes,2
+
+[com_159]
+layer=com_150
+type=text
+x=10
+y=62
+buttontype=normal
+width=70
+height=18
+center=yes
+font=p12_full
+shadowed=yes
+text=Op 11
+colour=0xFFFFFF
+activecolour=0xFF0000
+overcolour=0xFF0000
+
+[com_160]
+type=layer
+x=413
+y=108
+width=88
+height=232
+
+[com_161]
+layer=com_160
+type=graphic
+x=9
+y=139
+width=72
+height=36
+graphic=combatboxes,2
+
+[com_162]
+layer=com_160
+type=text
+x=10
+y=149
+buttontype=normal
+width=70
+height=18
+center=yes
+font=p12_full
+shadowed=yes
+text=Op 12
+colour=0xFFFFFF
+activecolour=0xFF0000
+overcolour=0xFF0000
+
+[com_163]
+type=layer
+x=413
+y=127
+width=88
+height=232
+
+[com_164]
+layer=com_163
+type=graphic
+x=9
+y=139
+width=72
+height=36
+graphic=combatboxes,2
+
+[com_165]
+layer=com_163
+type=text
+x=10
+y=149
+buttontype=normal
+width=70
+height=18
+center=yes
+font=p12_full
+shadowed=yes
+text=Op 13
 colour=0xFFFFFF
 activecolour=0xFF0000
 overcolour=0xFF0000

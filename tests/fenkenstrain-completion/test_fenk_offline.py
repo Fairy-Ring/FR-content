@@ -417,7 +417,7 @@ def main() -> int:
     must_contain(jewellery, r"craft_fenk_conductor", "conductor craft label")
     must_contain(jewellery, r"fenk_lightning_mould", "conductor mould gate")
     must_contain(jewellery, r"stat_advance\s*\(\s*crafting\s*,\s*500\s*\)", "50 craft XP tenths")
-    must_contain(jewellery, r"silver_casting:com_113", "IF lightning button")
+    must_contain(jewellery, r"silver_casting:com_112", "IF lightning button")
     must_contain(
         quests,
         r"send_quest_progress_colour\s*\(\s*questlist:creatureoffenkenstrain\s*,\s*%fenk_quest\s*,\s*\^creatureoffenkenstrain_complete\s*\)",

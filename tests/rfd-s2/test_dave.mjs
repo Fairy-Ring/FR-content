@@ -186,9 +186,9 @@ function follower(p) {
 function chase(p, choices = []) {
   const actor = follower(p);
   stand(p, actor); showNpc(p, actor); p.clearPendingAction();
-  const op = actor.type === id('NpcType', 'growncat_hell') ? 4 : 5;
-  assert(new OpNpcHandler().handle(new OpNpc(op, actor.nid), p));
-  return capture(p, () => p.processInteraction(), choices);
+  const isHellcat = actor.type === id('NpcType', 'growncat_hell');
+  assert(new OpNpcHandler().handle(new OpNpc(4, actor.nid), p));
+  return capture(p, () => p.processInteraction(), [isHellcat ? 1 : 2, ...choices]);
 }
 roll([0.99], () => chase(hunter));
 assert(rat.isActive, 'failed catch leaves the real Hell-Rat alive');
@@ -196,7 +196,7 @@ assert.equal(bit(hunter, 'hundred_dave_hellrats_caught'), 0);
 for (let catches = 1; catches <= 16; catches++) {
   if (!rat.isActive) World.addNpc(rat, -1, false); // Unit fixture respawn preserves the reserved NPC ID.
   const colour = (catches - 1) % 4, dose = Math.floor((catches - 1) / 4) + 1;
-  roll([0, (colour + 0.1) / 4, (dose - 0.9) / 4], () => chase(hunter, catches > 15 ? [1] : []));
+  roll([0, (colour + 0.1) / 4, (dose - 0.9) / 4], () => chase(hunter));
   assert.equal(rat.isActive, false, 'successful native action removes the prey');
   assert.equal(bit(hunter, 'hundred_dave_hellrats_caught'), Math.min(7, catches));
   assert.equal((hunter.getVar(id('VarPlayerType', 'cat_growth')) >>> 27) & 15, Math.min(15, catches));

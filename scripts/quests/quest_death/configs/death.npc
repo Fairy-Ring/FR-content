@@ -1109,7 +1109,6 @@ param=rangedefence,-12
 param=damagetype,^crush_style
 param=defend_sound,female_hit
 param=death_sound,female_death
-op2=Attack
 moverestrict=indoors
 wanderrange=5
 maxrange=7

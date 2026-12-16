@@ -153,8 +153,7 @@ param=defend_anim,swarm_attack
 param=death_drop,null
 param=combat_xp_multiplier,25
 param=max_dealt,0
-// TODO
-op2=Attack
+// Authentic 377 macro_swarm is unattackable (no op2=Attack).
 param=damagetype,^stab_style
 param=attack_anim,swarm_attack
 param=defend_anim,swarm_block

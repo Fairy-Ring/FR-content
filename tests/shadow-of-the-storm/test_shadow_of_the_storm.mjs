@@ -925,8 +925,8 @@ function castSigil(player) {
   assert(furnace, 'an original ordinary furnace exists');
   nativeUseLoc(player, furnace, 'silver_bar', 'silver bar on an original furnace');
   assert.equal(types.Component.get(player.modalMain)?.comName, 'silver_casting', 'the real furnace opens silver casting');
-  const button = id('Component', 'silver_casting:com_135');
-  assert(buttonHandler.handle(new IfButton(button), player), 'the native demonic-sigil casting button is accepted');
+  const slot = id('Component', 'silver_casting:com_134');
+  assert(new InvButtonHandler().handle(new InvButton(1, id('ObjType', 'agrith_sigil'), 0, slot), player), 'the native demonic-sigil casting slot is accepted');
   finishInteraction(player, [], 'native sigil casting');
 }
 function unrelatedNativeCopy(player) {

@@ -58,7 +58,7 @@ function catchRat(p, spec, randomValue) {
   World.addNpc(prey, -1);
   const owned = cat(p);
   [owned.level, owned.x, owned.z] = spec.stand;
-  return withRandom(randomValue, () => interact(p, { entity: owned, stand: spec.stand }, T.OPNPC5));
+  return withRandom(randomValue, () => interact(p, { entity: owned, stand: spec.stand }, T.OPNPC4, null, [2]));
 }
 
 function caughtCount(p) {
@@ -131,16 +131,16 @@ assert.equal(stage(p), 4, 'ordinary mansion door remains traversable during the 
 // The actual cat menu action handles misses, kitten chance, per-player rat bits and pole variants.
 const byIndex = new Map(ratSpecs.map(spec => [spec.index, spec]));
 const first = byIndex.get(5);
-assert.equal(catchRat(p, first, 0.1), '[opnpc5,_petcat]');
+assert.equal(catchRat(p, first, 0.1), '[opnpc4,_petcat]');
 assert.equal(caughtCount(p), 0, 'kitten miss changes no mansion progress');
 assert.equal(count(p, 'vc_rat_pole'), 1, 'miss does not advance the pole');
-assert.equal(catchRat(p, first, 0), '[opnpc5,_petcat]');
+assert.equal(catchRat(p, first, 0), '[opnpc4,_petcat]');
 assert.equal(p.getVarBit(b('vc_raton_off5')), 1, `first real rat catch: ${p.messages.slice(-8).join(' | ')}`);
 assert.equal(count(p, 'vc_rat_pole_1'), 1);
 
 for (const index of [6, 4, 1, 3, 2]) {
   const spec = byIndex.get(index);
-  assert.equal(catchRat(p, spec, 0), '[opnpc5,_petcat]', `${spec.name} is caught through the real cat action`);
+  assert.equal(catchRat(p, spec, 0), '[opnpc4,_petcat]', `${spec.name} is caught through the real cat action`);
   assert.equal(p.getVarBit(b(`vc_raton_off${index}`)), 1, `${spec.name} writes its own player bit`);
   assert.equal(count(p, `vc_rat_pole_${caughtCount(p)}`), 1, 'pole variant follows successful catch count');
 }
@@ -202,7 +202,7 @@ assert.deepEqual(early, [mansionLadder.row.level, mansionLadder.row.x - 1, mansi
 assert.notDeepEqual(early, observerTile);
 assert.deepEqual(tile(observer), observerTile, "one player's guard reset cannot move another player");
 
-for (const index of [5, 6]) assert.equal(catchRat(p2, byIndex.get(index), 0), '[opnpc5,_petcat]');
+for (const index of [5, 6]) assert.equal(catchRat(p2, byIndex.get(index), 0), '[opnpc4,_petcat]');
 assert.equal(caughtCount(p2), 2);
 assert.equal(p.getVarBit(b('vc_raton_off5')), 1, 'first player progress persists');
 assert.equal(p2.getVarBit(b('vc_raton_off5')), 1, 'second player catches its own rat');
@@ -210,7 +210,7 @@ const middle = triggerGuard('two catches');
 assert.deepEqual(middle, byIndex.get(1).stand, 'middle checkpoint is beside the native upper-west-room rat');
 assert.notDeepEqual(middle, early, 'two catches select the middle checkpoint');
 
-for (const index of [4, 1]) assert.equal(catchRat(p2, byIndex.get(index), 0), '[opnpc5,_petcat]');
+for (const index of [4, 1]) assert.equal(catchRat(p2, byIndex.get(index), 0), '[opnpc4,_petcat]');
 assert.equal(caughtCount(p2), 4);
 const late = triggerGuard('four catches');
 assert.deepEqual(late, byIndex.get(3).stand, 'late checkpoint is beside the native upper-east-room rat');

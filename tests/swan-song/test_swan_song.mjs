@@ -261,7 +261,7 @@ assert.equal(id('VarPlayerType', 'swansong_combat_uid'), 310);
 const uidType = types.VarPlayerType.get(id('VarPlayerType', 'swansong_combat_uid'));
 assert.equal(uidType.transmit, false); assert.equal(uidType.scope, types.VarPlayerType.SCOPE_TEMP);
 const clientConfig = fs.readFileSync(path.join(process.env.HARNESS_ENGINE_DIR ?? path.resolve(contentRoot, '../engine'), 'data/pack/client/config'));
-assert.equal(crypto.createHash('sha256').update(clientConfig).digest('hex'), 'b6ec704421650ee5527e77c635b8b3a8036f6eb042c572516ac0696cfbce19a8');
+assert.equal(crypto.createHash('sha256').update(clientConfig).digest('hex'), '055623c6cf8390501fd4421e82805f24dd15374db9efdd88eb616bf2486efc1f');
 
 // Fail closed at QP and both quest prerequisites, including the exact 100-QP pass.
 for (const missing of ['qp', 'onesmallfavour', 'garden_quest']) {
@@ -493,6 +493,7 @@ assert(button(p, 'bank_main:com_91'));
   talk(a, 'swan_arnold', [], 4);
   assert(invButton(a, 'bank_main:bank', 'swan_army', 1, slotOf(a, 'swan_army', id('InvType', 'bank'))));
   assert(button(a, 'bank_main:com_91'));
+  a.closeModal();
   remove(a, 'pot_empty'); remove(a, 'potlid');
   const mages = [...World.npcs].filter(n => n.isActive && n.type === id('NpcType', 'swan_skeleton_battle')).length;
   heldOption(a, 'swan_army', 'Open');

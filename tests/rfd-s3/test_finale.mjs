@@ -323,6 +323,7 @@ const coins = count(p, 'coins');
 capture(p, () => assert(new InvButtonHandler().handle(new InvButton(2, gloves, slot, com('shop_template:inv')), p)));
 assert.equal(count(p, 'hundred_gauntlets_level_10'), 1, 'native Buy 1 delivers Barrows gloves');
 assert(count(p, 'coins') < coins);
+p.closeModal();
 for (const [component, title] of [[8, 'Sir Amik Varze'], [9, 'King Awowogei']]) {
   assert.equal(types.Component.get(com(`recipe_for_disaster:com_${component}`)).buttonType, types.Component.BUTTON);
   button(p, 'questlist:hundred_main'); assert.match(text(p), /Quest complete/);

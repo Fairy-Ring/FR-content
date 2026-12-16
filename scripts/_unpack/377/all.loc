@@ -1117,7 +1117,6 @@ multivar=ernestdoor_1to2
 multiloc=0,ernest_doorclosed
 multiloc=1,ernest_doorajar
 category=haunted_door
-op1=Open
 param=dir,1
 
 [2to3]
@@ -1126,7 +1125,6 @@ multivar=ernestdoor_2to3
 multiloc=0,ernest_doorclosed
 multiloc=1,ernest_doorajar
 category=haunted_door
-op1=Open
 param=dir,1
 
 [4to5]
@@ -1135,7 +1133,6 @@ multivar=ernestdoor_4to5
 multiloc=0,ernest_doorclosed
 multiloc=1,ernest_doorajar
 category=haunted_door
-op1=Open
 param=dir,1
 
 [5to6]
@@ -1144,7 +1141,6 @@ multivar=ernestdoor_5to6
 multiloc=0,ernest_doorclosed
 multiloc=1,ernest_doorajar
 category=haunted_door
-op1=Open
 param=dir,1
 
 [8to9]
@@ -1153,7 +1149,6 @@ multivar=ernestdoor_8to9
 multiloc=0,ernest_doorclosed
 multiloc=1,ernest_doorajar
 category=haunted_door
-op1=Open
 param=dir,1
 
 [2to5]
@@ -1162,7 +1157,6 @@ multivar=ernestdoor_2to5
 multiloc=0,ernest_doorclosed
 multiloc=1,ernest_doorajar
 category=haunted_door
-op1=Open
 param=dir,0
 
 [3to6]
@@ -1171,7 +1165,6 @@ multivar=ernestdoor_3to6
 multiloc=0,ernest_doorclosed
 multiloc=1,ernest_doorajar
 category=haunted_door
-op1=Open
 param=dir,0
 
 [4to7]
@@ -1180,7 +1173,6 @@ multivar=ernestdoor_4to7
 multiloc=0,ernest_doorclosed
 multiloc=1,ernest_doorajar
 category=haunted_door
-op1=Open
 param=dir,0
 
 [5to8]
@@ -1189,7 +1181,6 @@ multivar=ernestdoor_5to8
 multiloc=0,ernest_doorclosed
 multiloc=1,ernest_doorajar
 category=haunted_door
-op1=Open
 param=dir,0
 
 [levera]
@@ -1198,8 +1189,6 @@ multivar=ernestlever_a
 multiloc=0,levera_up
 multiloc=1,levera_down
 category=haunted_lever
-op1=Pull
-op2=Inspect
 
 [leverb]
 active=yes
@@ -1207,8 +1196,6 @@ multivar=ernestlever_b
 multiloc=0,leverb_up
 multiloc=1,leverb_down
 category=haunted_lever
-op1=Pull
-op2=Inspect
 
 [leverc]
 active=yes
@@ -1216,8 +1203,6 @@ multivar=ernestlever_c
 multiloc=0,leverc_up
 multiloc=1,leverc_down
 category=haunted_lever
-op1=Pull
-op2=Inspect
 
 [leverd]
 active=yes
@@ -1225,8 +1210,6 @@ multivar=ernestlever_d
 multiloc=0,leverd_up
 multiloc=1,leverd_down
 category=haunted_lever
-op1=Pull
-op2=Inspect
 
 [levere]
 active=yes
@@ -1234,8 +1217,6 @@ multivar=ernestlever_e
 multiloc=0,levere_up
 multiloc=1,levere_down
 category=haunted_lever
-op1=Pull
-op2=Inspect
 
 [leverf]
 active=yes
@@ -1243,8 +1224,6 @@ multivar=ernestlever_f
 multiloc=0,leverf_up
 multiloc=1,leverf_down
 category=haunted_lever
-op1=Pull
-op2=Inspect
 
 [hauntedcompostheap]
 name=Compost heap
@@ -8279,7 +8258,6 @@ model=ice_throne
 width=2
 length=3
 
-blockrange=no
 [chair_dark]
 name=Chair
 desc=The ideal thing to sit on.
@@ -12440,7 +12418,7 @@ multiloc=27,millbase_flour
 multiloc=28,millbase_flour
 multiloc=29,millbase_flour
 multiloc=30,millbase_flour
-op1=Empty
+
 [millbase_flour]
 name=Flour bin
 desc=I'll need an empty pot so I can collect my flour.
@@ -24846,7 +24824,6 @@ recol1d=19014
 width=2
 blockrange=no
 
-anim=roast
 [chompybird_spitroast_cooked]
 name=Ogre spit-roast
 desc=Useful for ogre dinners.
@@ -24856,7 +24833,6 @@ recol1d=14690
 width=2
 blockrange=no
 
-anim=roast
 [chompybird_spitroast_ruined]
 name=Ogre spit-roast
 desc=Useful for ogre dinners.
@@ -24866,7 +24842,6 @@ recol1d=6273
 width=2
 blockrange=no
 
-anim=roast
 [chompybird_spitroast_empty]
 name=Ogre spit-roast
 desc=Useful for ogre dinners.
@@ -24874,7 +24849,6 @@ model=chompybird_spitroast_empty
 width=2
 blockrange=no
 
-anim=spit_fire
 [chompybird_rockbench]
 name=Ogre bench
 desc=An ogre bench, useful for taking all that weight off their legs.
@@ -24935,7 +24909,6 @@ recol1d=22098
 width=2
 blockrange=no
 
-anim=roast
 [chompybird_spitroast_chicken_c]
 name=Ogre spit-roast
 desc=Useful for ogre dinners.
@@ -24945,7 +24918,6 @@ recol1d=13472
 width=2
 blockrange=no
 
-anim=roast
 [cavewall_top_mudtogrey]
 model=cavewall_top_lightdark
 recol1s=2114
@@ -28749,15 +28721,6 @@ resizey=34
 resizez=64
 active=no
 
-[tracks]
-name=Tracks
-desc=Tracks in the soil.
-model=loc_3941
-hillskew=yes
-shadow=no
-op1=Follow
-blockwalk=no
-
 [regicide_hollowlog]
 model=hollowlog
 recol1s=18823
@@ -30795,8 +30758,7 @@ name=Iron ladder
 desc=I could climb this if I wanted.
 model=horror_ladder_down
 sharelight=yes
-active=yes
-op1=Climb
+
 [horror_ladder_top]
 name=Iron ladder
 desc=I could climb this if I wanted.
@@ -33962,7 +33924,7 @@ desc=A dirty little swamp boat.
 model=route_rowboat
 width=3
 length=3
-op1=Board
+
 [thrttavernbasementfalsewall]
 name=Wall
 desc=If it had paint on it, you'd probably watch it dry.
@@ -39365,10 +39327,8 @@ model2=loc_5631i2
 anim=embers
 width=2
 length=2
-
-blockrange=no
-blockwalk=no
 category=cooking_fire
+
 [fire_5632]
 name=Fire
 desc=Glowing embers.
@@ -64395,7 +64355,7 @@ desc=A decorated tree.
 model=loc_10654
 model2=loc_10658
 model3=loc_10659
-model4=evergreen_10660
+model4=loc_10660
 width=5
 length=5
 
@@ -64422,7 +64382,7 @@ desc=A decorated tree.
 model=loc_10657
 model2=loc_10661
 model3=loc_10662
-model4=evergreen_10663
+model4=loc_10663
 width=6
 length=6
 
@@ -66055,10 +66015,7 @@ name=Trawler net
 desc=Smells like fish.
 model=hollow_tree_big
 sharelight=yes
-op1=Chop down
-op3=hidden
-category=tree
-param=next_loc_stage,hollow_tree_stump_big
+
 [willow_tree3]
 name=Trawler net
 desc=Smells like fish.
@@ -66094,8 +66051,7 @@ name=Trawler net
 desc=Smells like fish.
 model=coal_truck
 sharelight=yes
-active=yes
-op1=Remove-coal
+
 [pier_edge_mirror]
 model=pier_edge
 sharelight=yes

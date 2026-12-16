@@ -134,44 +134,52 @@ inv_add(inv, npc_param(pet_item_id), 1);
 sound_synth(pick, 1, 0);
 npc_del;
 
+// VERIFIED rev 377 cat menu: op1=Pick-up, op3=Talk-to, op4=Interact-with (Stroke / Chase-vermin / Shoo-away).
 [opnpc3,_petcat]
 if (%npc_attacking_uid ! uid | %follower_uid ! npc_uid) {
     mes("This is not your cat.");
     return;
 }
-if(getbit_range(%cat_growth, 5, 10) = 28) { 
-    %cat_growth = setbit_range_toint(%cat_growth, 23, 5, 10); 
+if (inv_total(worn, ics_little_amulet_of_catspeak) >= 1 | inv_total(worn, twocats_amuletofcatspeak) >= 1) {
+    ~chatnpc("<p,happy>Purr... what can I do for you?");
 } else {
-    %cat_growth = setbit_range_toint(%cat_growth, 28, 5, 10); 
+    npc_say("Meow!");
+    mes("Your cat meows at you.");
 }
-mes("You softly stroke your cat.");
-anim(human_pickupfloor, 0);
-npc_anim(cat_rollingover, 0);
-p_delay(2);
-npc_say("Purr...purr...");
-~chatplayer("<p,happy>That cat sure loves to be stroked.");
 
 [opnpc4,_petcat]
 if (%npc_attacking_uid ! uid | %follower_uid ! npc_uid) {
     mes("This is not your cat.");
     return;
 }
-def_int $choice = ~p_choice2_header("Yes I am.", 1, "No I'm not.", 2, "Are you sure you want to shoo away the cat?");
-if ($choice = 2) {
-    mes("You choose not to shoo away the cat."); //osrs
+def_int $action = ~p_choice3("Stroke", 1, "Chase-vermin", 2, "Shoo-away", 3);
+if ($action = 1) {
+    if (getbit_range(%cat_growth, 5, 10) = 28) {
+        %cat_growth = setbit_range_toint(%cat_growth, 23, 5, 10);
+    } else {
+        %cat_growth = setbit_range_toint(%cat_growth, 28, 5, 10);
+    }
+    mes("You softly stroke your cat.");
+    anim(human_pickupfloor, 0);
+    npc_anim(cat_rollingover, 0);
+    p_delay(2);
+    npc_say("Purr...purr...");
+    ~chatplayer("<p,happy>That cat sure loves to be stroked.");
     return;
 }
-if_close;
-say("Shoo cat!");
-npc_say("Meeeooow!");
-npc_setmode(playerescape);
-p_delay(4); //guessed delay
-mes("The cat has run away."); //after or before delay?
-~follower_death;
-
-[opnpc5,_petcat]
-if (%npc_attacking_uid ! uid | %follower_uid ! npc_uid) {
-    mes("This is not your cat.");
+if ($action = 3) {
+    def_int $choice = ~p_choice2_header("Yes I am.", 1, "No I'm not.", 2, "Are you sure you want to shoo away the cat?");
+    if ($choice = 2) {
+        mes("You choose not to shoo away the cat."); //osrs
+        return;
+    }
+    if_close;
+    say("Shoo cat!");
+    npc_say("Meeeooow!");
+    npc_setmode(playerescape);
+    p_delay(4); //guessed delay
+    mes("The cat has run away."); //after or before delay?
+    ~follower_death;
     return;
 }
 if (oc_category(nc_param(npc_type, pet_item_id)) = overgrown) {

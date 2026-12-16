@@ -76,17 +76,50 @@ while ($b < 10) {
 }
 return(15);
 
-[proc,osf_key_ring_stored_at](int $index)(namedobj)
-def_int $seen = 0;
+[proc,osf_key_ring_stored_count]()(int)
+def_int $count = 0;
 def_int $b = 0;
 while ($b < 10) {
     if (testbit(%favour_key_ring, $b) = 1) {
-        if ($seen = $index) return(~osf_key_ring_obj($b));
-        $seen = add($seen, 1);
+        $count = add($count, 1);
     }
     $b = add($b, 1);
 }
+return($count);
+
+[proc,osf_key_ring_stored_from](int $start_bit, int $offset)(namedobj)
+def_int $total = ~osf_key_ring_stored_count;
+if ($total = 0 | $offset >= $total) return(null);
+def_int $seen = 0;
+def_int $step = 0;
+while ($step < 10) {
+    def_int $b = modulo(add($start_bit, $step), 10);
+    if (testbit(%favour_key_ring, $b) = 1) {
+        if ($seen = $offset) return(~osf_key_ring_obj($b));
+        $seen = add($seen, 1);
+    }
+    $step = add($step, 1);
+}
 return(null);
+
+[proc,osf_key_ring_rotate](int $dir)
+def_int $sel = ~osf_key_ring_sel;
+if ($sel > 9 | testbit(%favour_key_ring, $sel) = 0) {
+    $sel = ~osf_key_ring_first_stored;
+    ~osf_key_ring_setsel($sel);
+    ~osf_key_ring_paint;
+    return;
+}
+def_int $step = 1;
+while ($step <= 10) {
+    def_int $cand = modulo(add(add($sel, multiply($dir, $step)), 10), 10);
+    if (testbit(%favour_key_ring, $cand) = 1) {
+        ~osf_key_ring_setsel($cand);
+        ~osf_key_ring_paint;
+        return;
+    }
+    $step = add($step, 1);
+}
 
 [proc,osf_key_ring_sel]()(int)
 return(getbit_range(%favour_key_ring, 16, 19));
@@ -94,8 +127,8 @@ return(getbit_range(%favour_key_ring, 16, 19));
 [proc,osf_key_ring_setsel](int $bit)
 %favour_key_ring = setbit_range_toint(%favour_key_ring, $bit, 16, 19);
 
-[proc,osf_key_ring_paint_slot](component $com, int $scale, int $index)
-def_namedobj $slotkey = ~osf_key_ring_stored_at($index);
+[proc,osf_key_ring_paint_slot](component $com, int $scale, int $start_bit, int $offset)
+def_namedobj $slotkey = ~osf_key_ring_stored_from($start_bit, $offset);
 if ($slotkey = null) {
     if_sethide($com, true);
     return;
@@ -104,20 +137,24 @@ if_sethide($com, false);
 if_setobject($com, $slotkey, $scale);
 
 [proc,osf_key_ring_paint]
-// Leftover dummy slots (unique positions). com_4 is stacked on com_2 — hide.
-// Scales match remove_this_key.if native descending perspective (zoom=238..700 for 2dzoom=700 keys).
-if_sethide(remove_this_key:com_4, true);
-~osf_key_ring_paint_slot(remove_this_key:com_2, 294, 0);
-~osf_key_ring_paint_slot(remove_this_key:com_5, 227, 1);
-~osf_key_ring_paint_slot(remove_this_key:com_6, 159, 2);
-~osf_key_ring_paint_slot(remove_this_key:com_7, 114, 3);
-~osf_key_ring_paint_slot(remove_this_key:com_8, 100, 4);
-~osf_key_ring_paint_slot(remove_this_key:com_9, 100, 5);
 def_int $sel = ~osf_key_ring_sel;
 if ($sel > 9 | testbit(%favour_key_ring, $sel) = 0) {
     $sel = ~osf_key_ring_first_stored;
     ~osf_key_ring_setsel($sel);
 }
+// Authentic rev 377 remove_this_key carousel: com_2 is the selected front key, com_5..com_9 trail around the ring,
+// and com_24 (left) / com_10 (right) rotate the selection. com_4 overlaps com_2 and stays hidden.
+if_sethide(remove_this_key:com_4, true);
+def_int $start = $sel;
+if ($start > 9) {
+    $start = 0;
+}
+~osf_key_ring_paint_slot(remove_this_key:com_2, 294, $start, 0);
+~osf_key_ring_paint_slot(remove_this_key:com_5, 227, $start, 1);
+~osf_key_ring_paint_slot(remove_this_key:com_6, 159, $start, 2);
+~osf_key_ring_paint_slot(remove_this_key:com_7, 114, $start, 3);
+~osf_key_ring_paint_slot(remove_this_key:com_8, 100, $start, 4);
+~osf_key_ring_paint_slot(remove_this_key:com_9, 100, $start, 5);
 if_settext(remove_this_key:com_11, "Steel key ring");
 def_string $list = "";
 def_int $b = 0;
@@ -150,12 +187,6 @@ if (string_length($list) = 0) {
 ~osf_key_ring_paint;
 if_openmain(remove_this_key);
 
-[proc,osf_key_ring_click_slot](int $index)
-def_namedobj $clicked = ~osf_key_ring_stored_at($index);
-if ($clicked = null) return;
-~osf_key_ring_setsel(~osf_key_ring_store_bit($clicked));
-~osf_key_ring_paint;
-
 [proc,osf_key_ring_remove]
 if (inv_total(inv, favour_key_ring) < 1) {
     ~displaymessage(^dm_default);
@@ -180,11 +211,7 @@ mes("You remove the <$remname> from your key ring.");
 ~osf_key_ring_setsel(~osf_key_ring_first_stored);
 ~osf_key_ring_paint;
 
-[if_button,remove_this_key:com_2] ~osf_key_ring_click_slot(0);
-[if_button,remove_this_key:com_5] ~osf_key_ring_click_slot(1);
-[if_button,remove_this_key:com_6] ~osf_key_ring_click_slot(2);
-[if_button,remove_this_key:com_7] ~osf_key_ring_click_slot(3);
-[if_button,remove_this_key:com_8] ~osf_key_ring_click_slot(4);
-[if_button,remove_this_key:com_9] ~osf_key_ring_click_slot(5);
+[if_button,remove_this_key:com_24] ~osf_key_ring_rotate(-1);
+[if_button,remove_this_key:com_10] ~osf_key_ring_rotate(1);
 [if_button,remove_this_key:com_17] ~osf_key_ring_remove;
 [if_button,remove_this_key:com_20] ~osf_key_ring_remove;

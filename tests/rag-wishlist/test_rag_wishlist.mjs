@@ -104,7 +104,7 @@ assert.equal(configs.VarPlayerType.get(ragWishlist).transmit, false, 'wish-list 
 const clientConfigHash = createHash('sha256')
   .update(fs.readFileSync(path.join(packDir, 'client/config')))
   .digest('hex');
-assert.equal(clientConfigHash, 'b6ec704421650ee5527e77c635b8b3a8036f6eb042c572516ac0696cfbce19a8',
+assert.equal(clientConfigHash, '055623c6cf8390501fd4421e82805f24dd15374db9efdd88eb616bf2486efc1f',
   'adding the wish-list must leave published client/config bytes unchanged');
 
 const wishBones = [

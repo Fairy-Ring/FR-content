@@ -29,7 +29,7 @@ function runNpc(name, npc) {
   assert.equal(state.execution, ScriptState.FINISHED, `${name} finishes`);
 }
 function useCatAction(p, follower) {
-  return interact(p, { entity: follower, stand: tile(p) }, T.OPNPC5);
+  return interact(p, { entity: follower, stand: tile(p) }, T.OPNPC4, null, [2]);
 }
 
 const p = player({ cat: 'kittenpet1' });

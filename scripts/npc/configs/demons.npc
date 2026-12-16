@@ -415,7 +415,7 @@ huntmode=cowardly
 // 289 mm_demon has no huntmode/huntrange — keep that shape.
 [mm_demon]
 name=Jungle Demon
-desc=It's a large green Greater Jungle Demon. An aura of magic emanates from its hide.
+desc=A Greater Jungle Demon. A magical aura emanates from its hide.
 model1=npc_greater_demon
 recol1s=11264
 recol1d=7460

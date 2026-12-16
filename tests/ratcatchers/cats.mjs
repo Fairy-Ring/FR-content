@@ -93,7 +93,7 @@ for (const [kind, expected] of [['kittenpet1', 0], ['growncat', 1]]) {
   const prey = new Npc(row.level, row.x, row.z, 1, 1, EntityLifeCycle.RESPAWN, World.getNextNid(), row.id, BlockWalk.NONE);
   World.addNpc(prey, -1);
   const rat = target('npc', 'rat', () => row); const owned = cat(q); [owned.level, owned.x, owned.z] = rat.stand;
-  withRandom(0.15, () => assert.equal(interact(q, { entity: owned, stand: rat.stand }, T.OPNPC5), '[opnpc5,_petcat]'));
+  withRandom(0.15, () => assert.equal(interact(q, { entity: owned, stand: rat.stand }, T.OPNPC4, null, [2]), '[opnpc4,_petcat]'));
   assert.equal((q.getVar(v('cat_growth')) >>> 20) & 127, expected, `${kind} keeps its original 10%/50% roll`);
 }
 

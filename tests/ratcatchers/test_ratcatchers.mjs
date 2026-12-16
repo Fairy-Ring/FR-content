@@ -174,13 +174,13 @@ function chase(p, row, randomValue) {
   World.addNpc(prey, -1);
   const rat = target('npc', 'rat', () => row);
   const owned = cat(p); [owned.level, owned.x, owned.z] = rat.stand;
-  return withRandom(randomValue, () => interact(p, { entity: owned, stand: rat.stand }, T.OPNPC5));
+  return withRandom(randomValue, () => interact(p, { entity: owned, stand: rat.stand }, T.OPNPC4, null, [2]));
 }
 const p = player(); talk(p, 'gertrude', [1]); talk(p, 'vc_grimesquit');
 assert.equal(stage(p), 2);
 chase(p, sewerRows[0], 0.999999); assert.equal(p.getVarBit(b('ratcatch_ometer')), 0, 'failed catch earns nothing');
 for (let n = 0; n < 8; n++) {
-  assert.equal(chase(p, sewerRows[n % sewerRows.length], 0), '[opnpc5,_petcat]');
+  assert.equal(chase(p, sewerRows[n % sewerRows.length], 0), '[opnpc4,_petcat]');
   assert.equal(p.getVarBit(b('ratcatch_ometer')), n + 1);
 }
 fill(p); talk(p, 'vc_phingspet'); assert.equal(stage(p), 2, 'full inventory does not lose the pole');

@@ -179,7 +179,7 @@ param=revert_sound,gorilla_into_human
 
 [mm_monkey_greegree_for_ancient_monkey_skull]
 name=Monkey greegree
-desc=A magical talisman in the shape of an ancient monkey skull.
+desc=A magical talisman in the shape of a mysterious monkey head.
 recol1s=17969
 recol1d=31
 recol2s=32767
@@ -232,7 +232,7 @@ param=revert_sound,zombiemonkey_into_human
 
 [mm_monkey_greegree_for_large_zombie_monkey]
 name=Monkey greegree
-desc=A magical talisman in the shape of a large zombie monkey head.
+desc=A magical talisman in the shape of a big zombie monkey head.
 recol1s=17969
 recol1d=7592
 recol2s=32767

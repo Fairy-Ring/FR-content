@@ -10192,7 +10192,6 @@ param=defend_anim,human_unarmedblock
 param=rangeattack_sound,longbow
 param=damagetype,^ranged_style
 
-members=yes
 [cert_willow_longbow]
 certlink=willow_longbow
 certtemplate=template_for_cert
@@ -10224,7 +10223,7 @@ param=defend_anim,human_unarmedblock
 param=rangeattack_sound,arrowlaunch2
 param=damagetype,^ranged_style
 param=rangeattack_sound,longbow
-members=yes
+
 [cert_willow_shortbow]
 certlink=willow_shortbow
 certtemplate=template_for_cert
@@ -10258,7 +10257,6 @@ param=defend_anim,human_unarmedblock
 param=rangeattack_sound,longbow
 param=damagetype,^ranged_style
 
-members=yes
 [cert_maple_longbow]
 certlink=maple_longbow
 certtemplate=template_for_cert
@@ -10290,7 +10288,6 @@ param=defend_anim,human_unarmedblock
 param=rangeattack_sound,arrowlaunch2
 param=damagetype,^ranged_style
 
-members=yes
 [cert_maple_shortbow]
 certlink=maple_shortbow
 certtemplate=template_for_cert
@@ -11251,7 +11248,6 @@ param=weapon_poisoned,mithril_arrow_p
 param=weapon_poisoned_message,You poison some arrows.
 param=next_obj_stage,mithril_unlitarrow
 
-members=yes
 [mithril_arrow_p]
 name=Mithril arrow(p)
 desc=Venomous looking arrows.
@@ -11313,7 +11309,6 @@ param=weapon_poisoned,adamant_arrow_p
 param=weapon_poisoned_message,You poison some arrows.
 param=next_obj_stage,adamant_unlitarrow
 
-members=yes
 [adamant_arrow_p]
 name=Adamant arrow(p)
 desc=Venomous looking arrows.
